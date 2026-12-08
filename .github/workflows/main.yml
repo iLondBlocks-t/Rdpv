@@ -25,7 +25,7 @@ jobs:
           sudo useradd -m -s /bin/bash RDP
           echo "RDP:$PASS" | sudo chpasswd
           sudo usermod -aG sudo RDP
-          printf '%s\n' '#!/bin/sh' 'unset DBUS_SESSION_BUS_ADDRESS' 'unset XDG_RUNTIME_DIR' 'exec dbus-launch --exit-with-session startxfce4 > $HOME/xfce-session.log 2>&1' | sudo tee /home/RDP/.xsession
+          printf '%s\n' '#!/bin/sh' 'unset DBUS_SESSION_BUS_ADDRESS' 'unset XDG_RUNTIME_DIR' 'export XDG_CONFIG_HOME="$HOME/.config"' 'eval "$(dbus-launch --sh-syntax --exit-with-session)"' 'xfsettingsd > $HOME/xfce-session.log 2>&1 &' 'sleep 1' 'xfwm4 >> $HOME/xfce-session.log 2>&1 &' 'xfce4-panel >> $HOME/xfce-session.log 2>&1 &' 'xfdesktop >> $HOME/xfce-session.log 2>&1 &' 'wait' | sudo tee /home/RDP/.xsession
           sudo chmod +x /home/RDP/.xsession
           sudo chown RDP:RDP /home/RDP/.xsession
           echo "RDP_CREDS=User: RDP | Password: $PASS" >> "$GITHUB_ENV"
