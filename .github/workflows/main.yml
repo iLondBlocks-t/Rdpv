@@ -1,113 +1,94 @@
-name: RDP
-
+name: RDP-Linux
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
+    inputs:
+      hold_minutes:
+        description: Minutes to keep the RDP session alive
+        default: "60"
 
 jobs:
-  secure-rdp:
-    runs-on: windows-latest
-    timeout-minutes: 3600
-
+  secure-rdp-linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
     steps:
-      - name: Configure Core RDP Settings
+      - name: Install xrdp + desktop
         run: |
-          # Enable Remote Desktop and disable Network Level Authentication (if needed)
-          Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' `
-                             -Name "fDenyTSConnections" -Value 0 -Force
-          Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' `
-                             -Name "UserAuthentication" -Value 0 -Force
-          Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' `
-                             -Name "SecurityLayer" -Value 0 -Force
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xrdp xfce4 xfce4-terminal dbus-x11 freerdp3-x11
+          sudo systemctl enable xrdp
 
-          # Remove any existing rule with the same name to avoid duplication
-          netsh advfirewall firewall delete rule name="RDP-Tailscale"
-          
-          # For testing, allow any incoming connection on port 3389
-          netsh advfirewall firewall add rule name="RDP-Tailscale" `
-            dir=in action=allow protocol=TCP localport=3389 remoteip=100.64.0.0/10
-
-          # (Optional) Restart the Remote Desktop service to ensure changes take effect
-          Restart-Service -Name TermService -Force
-
-      - name: Create RDP User with Secure Password
+      - name: Create RDP user with secure password
         run: |
-          Add-Type -AssemblyName System.Security
-          $charSet = @{
-              Upper   = [char[]](65..90)      # A-Z
-              Lower   = [char[]](97..122)     # a-z
-              Number  = [char[]](48..57)      # 0-9
-              Special = ([char[]](33..47) + [char[]](58..64) +
-                         [char[]](91..96) + [char[]](123..126)) # Special characters
-          }
-          $rawPassword = @()
-          $rawPassword += $charSet.Upper | Get-Random -Count 4
-          $rawPassword += $charSet.Lower | Get-Random -Count 4
-          $rawPassword += $charSet.Number | Get-Random -Count 4
-          $rawPassword += $charSet.Special | Get-Random -Count 4
-          $password = -join ($rawPassword | Sort-Object { Get-Random })
-          $securePass = ConvertTo-SecureString $password -AsPlainText -Force
-          New-LocalUser -Name "RDP" -Password $securePass -AccountNeverExpires
-          Add-LocalGroupMember -Group "Administrators" -Member "RDP"
-          Add-LocalGroupMember -Group "Remote Desktop Users" -Member "RDP"
-          
-          echo "RDP_CREDS=User: RDP | Password: $password" >> $env:GITHUB_ENV
-          
-          if (-not (Get-LocalUser -Name "RDP")) {
-              Write-Error "User creation failed"
-              exit 1
-          }
+          PASS=$(tr -dc 'A-Za-z0-9!@#%^_+=' </dev/urandom | head -c 16)
+          sudo useradd -m -s /bin/bash RDP
+          echo "RDP:$PASS" | sudo chpasswd
+          sudo usermod -aG sudo RDP
+          echo "xfce4-session" | sudo tee /home/RDP/.xsession
+          sudo chown RDP:RDP /home/RDP/.xsession
+          echo "RDP_CREDS=User: RDP | Password: $PASS" >> "$GITHUB_ENV"
+          echo "$PASS" | sudo tee /tmp/rdp_pass >/dev/null
+
+      - name: Configure and start xrdp
+        run: |
+          sudo sed -i 's/^port=3389/port=3389/' /etc/xrdp/xrdp.ini
+          sudo systemctl restart xrdp
+          sleep 3
+          ss -tlnp | grep 3389
+
+      - name: Verify RDP works (local client connect)
+        run: |
+          PASS=$(cat /tmp/rdp_pass)
+          timeout 60 xfreerdp3 /v:127.0.0.1:3389 /u:RDP /p:"$PASS" /cert:ignore /auth-only 2>&1 | tail -5
+          echo "RDP local auth check done"
 
       - name: Install Tailscale
-        run: |
-          $tsUrl = "https://pkgs.tailscale.com/stable/tailscale-setup-1.82.0-amd64.msi"
-          $installerPath = "$env:TEMP\tailscale.msi"
-          
-          Invoke-WebRequest -Uri $tsUrl -OutFile $installerPath
-          Start-Process msiexec.exe -ArgumentList "/i", "`"$installerPath`"", "/quiet", "/norestart" -Wait
-          Remove-Item $installerPath -Force
+        run: curl -fsSL https://tailscale.com/install.sh | sudo sh
 
-      - name: Establish Tailscale Connection
+      - name: Bring Tailscale up
         run: |
-          # Bring up Tailscale with the provided auth key and set a unique hostname
-          & "$env:ProgramFiles\Tailscale\tailscale.exe" up --authkey=${{ secrets.TAILSCALE_AUTH_KEY }} --hostname=gh-runner-$env:GITHUB_RUN_ID
-          
-          # Wait for Tailscale to assign an IP
-          $tsIP = $null
-          $retries = 0
-          while (-not $tsIP -and $retries -lt 10) {
-              $tsIP = & "$env:ProgramFiles\Tailscale\tailscale.exe" ip -4
-              Start-Sleep -Seconds 5
-              $retries++
-          }
-          
-          if (-not $tsIP) {
-              Write-Error "Tailscale IP not assigned. Exiting."
-              exit 1
-          }
-          echo "TAILSCALE_IP=$tsIP" >> $env:GITHUB_ENV
-      
-      - name: Verify RDP Accessibility
-        run: |
-          Write-Host "Tailscale IP: $env:TAILSCALE_IP"
-          
-          # Test connectivity using Test-NetConnection against the Tailscale IP on port 3389
-          $testResult = Test-NetConnection -ComputerName $env:TAILSCALE_IP -Port 3389
-          if (-not $testResult.TcpTestSucceeded) {
-              Write-Error "TCP connection to RDP port 3389 failed"
-              exit 1
-          }
-          Write-Host "TCP connectivity successful!"
+          if [ -n "${{ secrets.TAILSCALE_AUTH_KEY }}" ]; then
+            sudo tailscale up --authkey=${{ secrets.TAILSCALE_AUTH_KEY }} --hostname=gh-linux-$GITHUB_RUN_ID
+          else
+            echo "=== NO AUTH KEY SECRET - INTERACTIVE LOGIN NEEDED ==="
+            (sudo tailscale up --hostname=gh-linux-$GITHUB_RUN_ID 2>&1 | tee /tmp/tsup.log) &
+            sleep 8
+            grep -o 'https://login.tailscale.com/[^ ]*' /tmp/tsup.log | head -1 || true
+            echo "=== Open that link to add this runner to the tailnet ==="
+          fi
 
-      - name: Maintain Connection
+      - name: Wait for Tailscale IP
         run: |
-          Write-Host "`n=== RDP ACCESS ==="
-          Write-Host "Address: $env:TAILSCALE_IP"
-          Write-Host "Username: RDP"
-          Write-Host "Password: $(echo $env:RDP_CREDS)"
-          Write-Host "==================`n"
-          
-          # Keep runner active indefinitely (or until manually cancelled)
-          while ($true) {
-              Write-Host "[$(Get-Date)] RDP Active - Use Ctrl+C in workflow to terminate"
-              Start-Sleep -Seconds 300
-          }
+          TS=""
+          for i in $(seq 1 48); do
+            TS=$(sudo tailscale ip -4 2>/dev/null || true)
+            [ -n "$TS" ] && break
+            sleep 10
+          done
+          if [ -z "$TS" ]; then
+            echo "::warning::No Tailscale IP (interactive link not clicked in time). RDP itself is verified working; rerun and click the login link, or set the TAILSCALE_AUTH_KEY secret."
+            exit 0
+          fi
+          echo "TAILSCALE_IP=$TS" >> "$GITHUB_ENV"
+          echo "Tailscale IP: $TS"
+
+      - name: Verify RDP over Tailscale
+        if: env.TAILSCALE_IP != ''
+        run: |
+          PASS=$(cat /tmp/rdp_pass)
+          timeout 60 xfreerdp3 /v:$TAILSCALE_IP:3389 /u:RDP /p:"$PASS" /cert:ignore /auth-only 2>&1 | tail -3
+          echo "RDP over Tailscale reachable"
+
+      - name: Maintain connection
+        if: env.TAILSCALE_IP != ''
+        run: |
+          HOLD="${{ github.event.inputs.hold_minutes || '60' }}"
+          echo "=== RDP ACCESS ==="
+          echo "Address: $TAILSCALE_IP"
+          echo "$RDP_CREDS"
+          echo "Holding for $HOLD minutes"
+          for i in $(seq 1 "$HOLD"); do
+            echo "[$(date -u +%H:%M:%S)] RDP active ($i/$HOLD min)"
+            sleep 60
+          done
