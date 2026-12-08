@@ -19,6 +19,16 @@ jobs:
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xrdp xorgxrdp xvfb x11-apps netpbm xserver-xorg-core xserver-xorg-input-all xfce4 xfce4-terminal dbus-x11 freerdp3-x11
           sudo systemctl enable xrdp
 
+      - name: Install Firefox from the official Mozilla apt repo (no snap on runners)
+        run: |
+          sudo install -d -m 0755 /etc/apt/keyrings
+          wget -q https://packages.mozilla.org/apt/repo-signing-key.gpg -O- | sudo tee /etc/apt/keyrings/packages.mozilla.org.asc > /dev/null
+          echo "deb [signed-by=/etc/apt/keyrings/packages.mozilla.org.asc] https://packages.mozilla.org/apt mozilla main" | sudo tee /etc/apt/sources.list.d/mozilla.list > /dev/null
+          printf 'Package: *\nPin: origin packages.mozilla.org\nPin-Priority: 1000\n' | sudo tee /etc/apt/preferences.d/mozilla > /dev/null
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq firefox
+          firefox --version
+
       - name: Create RDP user with secure password
         run: |
           PASS=$(tr -dc 'A-Za-z0-9!@#%^_+=' </dev/urandom | head -c 16)
@@ -28,6 +38,9 @@ jobs:
           printf '%s\n' '#!/bin/sh' 'unset DBUS_SESSION_BUS_ADDRESS' 'unset XDG_RUNTIME_DIR' 'export XDG_CONFIG_HOME="$HOME/.config"' 'eval "$(dbus-launch --sh-syntax --exit-with-session)"' 'xfsettingsd > $HOME/xfce-session.log 2>&1 &' 'sleep 1' 'xfwm4 >> $HOME/xfce-session.log 2>&1 &' 'xfce4-panel >> $HOME/xfce-session.log 2>&1 &' 'xfdesktop >> $HOME/xfce-session.log 2>&1 &' 'wait' | sudo tee /home/RDP/.xsession
           sudo chmod +x /home/RDP/.xsession
           sudo chown RDP:RDP /home/RDP/.xsession
+          sudo -u RDP mkdir -p /home/RDP/.config/xfce4
+          printf '[DefaultApplications]\nWebBrowser=firefox.desktop\n' | sudo tee /home/RDP/.config/xfce4/helpers.rc > /dev/null
+          sudo chown -R RDP:RDP /home/RDP/.config
           echo "RDP_CREDS=User: RDP | Password: $PASS" >> "$GITHUB_ENV"
           echo "$PASS" | sudo tee /tmp/rdp_pass >/dev/null
 
