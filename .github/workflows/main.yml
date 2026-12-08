@@ -6,7 +6,7 @@ on:
     inputs:
       hold_minutes:
         description: Minutes to keep the RDP session alive
-        default: "330"
+        default: "360"
 
 jobs:
   secure-rdp-linux:
@@ -138,7 +138,7 @@ jobs:
 
       - name: Maintain connection
         run: |
-          HOLD="${{ github.event.inputs.hold_minutes || '330' }}"
+          HOLD="${{ github.event.inputs.hold_minutes || '360' }}"
           echo "=== RDP ACCESS ==="
           echo "Address: $TAILSCALE_IP"
           echo "$RDP_CREDS"
