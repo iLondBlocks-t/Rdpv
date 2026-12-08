@@ -47,25 +47,30 @@ jobs:
       - name: Verify full X session starts (real client connect)
         run: |
           PASS=$(cat /tmp/rdp_pass)
-          timeout 100 xvfb-run -a xfreerdp3 /v:127.0.0.1:3389 /u:RDP /p:"$PASS" /cert:ignore /size:1024x768 +clipboard > /tmp/xf.log 2>&1 &
+          timeout 200 xvfb-run -a xfreerdp3 /v:127.0.0.1:3389 /u:RDP /p:"$PASS" /cert:ignore /size:1024x768 +clipboard > /tmp/xf.log 2>&1 &
           XFPID=$!
-          sleep 40
+          for i in $(seq 1 12); do sleep 10; pgrep -a Xorg >/dev/null && break; done
           tail -8 /tmp/xf.log || true
           pgrep -a Xorg && echo "XORG SESSION UP" || { echo "XORG SESSION FAILED"; sudo tail -30 /var/log/xrdp-sesman.log /home/RDP/.xsession-errors 2>/dev/null; exit 1; }
-          sleep 15
-          if pgrep -u RDP -f 'x-session-manager|xfce4-session' >/dev/null && pgrep -u RDP -f xfconfd >/dev/null; then
-            echo "DESKTOP UP (session manager + xfconfd running as RDP)"
-          else
-            echo "DESKTOP FAILED"
-            ps aux | grep -E 'RDP|xfce|dbus' | head -25
-            sudo tail -40 /home/RDP/.xsession-errors /var/log/xrdp-sesman.log 2>/dev/null
-            exit 1
-          fi
+          OK=""
+          for i in $(seq 1 12); do
+            sleep 10
+            if pgrep -u RDP -f xfce4-panel >/dev/null && pgrep -u RDP -f 'x-session-manager|xfce4-session' >/dev/null; then OK=1; break; fi
+          done
           DISP=$(pgrep -a Xorg | grep -oE ':[0-9]+' | head -1)
           echo "session display: $DISP"
           sudo XAUTHORITY=/home/RDP/.Xauthority xwd -display "$DISP" -root -silent > /tmp/desk.xwd
-          xwdtopnm /tmp/desk.xwd | pnmtopng > rdp-desktop.png
+          xwdtopnm /tmp/desk.xwd > /tmp/desk.ppm && pnmtopng /tmp/desk.ppm > rdp-desktop.png
+          ppmtopgm /tmp/desk.ppm | pnmtopnm -plain | awk '/^P2/{next} /^#/{next} {for(i=1;i<=NF;i++){if(c>=3){s+=$i;n++}else{c++}}} END{print "desktop mean brightness:", s/n}'
           ls -la rdp-desktop.png
+          if [ -n "$OK" ]; then
+            echo "DESKTOP UP (xfce4-panel + session manager running as RDP)"
+          else
+            echo "DESKTOP FAILED"
+            ps aux | grep -E 'RDP' | head -25
+            sudo tail -40 /home/RDP/.xsession-errors /var/log/xrdp-sesman.log 2>/dev/null
+            exit 1
+          fi
           kill $XFPID 2>/dev/null || true
 
       - name: Upload desktop screenshot
