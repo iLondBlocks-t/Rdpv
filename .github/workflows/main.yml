@@ -16,7 +16,7 @@ jobs:
       - name: Install xrdp + desktop
         run: |
           sudo apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xrdp xorgxrdp xvfb xserver-xorg-core xserver-xorg-input-all xfce4 xfce4-terminal dbus-x11 freerdp3-x11
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xrdp xorgxrdp xvfb x11-apps netpbm xserver-xorg-core xserver-xorg-input-all xfce4 xfce4-terminal dbus-x11 freerdp3-x11
           sudo systemctl enable xrdp
 
       - name: Create RDP user with secure password
@@ -52,15 +52,27 @@ jobs:
           sleep 40
           tail -8 /tmp/xf.log || true
           pgrep -a Xorg && echo "XORG SESSION UP" || { echo "XORG SESSION FAILED"; sudo tail -30 /var/log/xrdp-sesman.log /home/RDP/.xsession-errors 2>/dev/null; exit 1; }
-          if pgrep -u RDP xfce4-session >/dev/null && pgrep -u RDP xfconfd >/dev/null; then
-            echo "DESKTOP UP (xfce4-session + xfconfd running as RDP)"
+          sleep 15
+          if pgrep -u RDP -f 'x-session-manager|xfce4-session' >/dev/null && pgrep -u RDP -f xfconfd >/dev/null; then
+            echo "DESKTOP UP (session manager + xfconfd running as RDP)"
           else
             echo "DESKTOP FAILED"
-            ps aux | grep -E 'RDP|xfce|dbus' | head -20
+            ps aux | grep -E 'RDP|xfce|dbus' | head -25
             sudo tail -40 /home/RDP/.xsession-errors /var/log/xrdp-sesman.log 2>/dev/null
             exit 1
           fi
+          DISP=$(pgrep -a Xorg | grep -oE ':[0-9]+' | head -1)
+          echo "session display: $DISP"
+          sudo XAUTHORITY=/home/RDP/.Xauthority xwd -display "$DISP" -root -silent > /tmp/desk.xwd
+          xwdtopnm /tmp/desk.xwd | pnmtopng > rdp-desktop.png
+          ls -la rdp-desktop.png
           kill $XFPID 2>/dev/null || true
+
+      - name: Upload desktop screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: rdp-desktop
+          path: rdp-desktop.png
 
       - name: Install Tailscale
         run: curl -fsSL https://tailscale.com/install.sh | sudo sh
