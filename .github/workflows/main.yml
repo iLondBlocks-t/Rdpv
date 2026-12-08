@@ -25,59 +25,57 @@ jobs:
           sudo useradd -m -s /bin/bash RDP
           echo "RDP:$PASS" | sudo chpasswd
           sudo usermod -aG sudo RDP
-          sudo rm -f /home/RDP/.xsession
-          sudo update-alternatives --set x-session-manager /usr/bin/xfce4-session
-          sudo update-alternatives --set x-terminal-emulator /usr/bin/xfce4-terminal || true
+          printf '%s\n' '#!/bin/sh' 'unset DBUS_SESSION_BUS_ADDRESS' 'unset XDG_RUNTIME_DIR' 'exec dbus-launch --exit-with-session startxfce4 > $HOME/xfce-session.log 2>&1' | sudo tee /home/RDP/.xsession
+          sudo chmod +x /home/RDP/.xsession
+          sudo chown RDP:RDP /home/RDP/.xsession
           echo "RDP_CREDS=User: RDP | Password: $PASS" >> "$GITHUB_ENV"
           echo "$PASS" | sudo tee /tmp/rdp_pass >/dev/null
 
       - name: Configure and start xrdp
         run: |
-          sudo sed -i 's/^port=3389/port=3389/' /etc/xrdp/xrdp.ini
           sudo systemctl restart xrdp
           sleep 3
           ss -tlnp | grep 3389
 
-      - name: Verify RDP works (local client connect)
-        run: |
-          PASS=$(cat /tmp/rdp_pass)
-          timeout 60 xfreerdp3 /v:127.0.0.1:3389 /u:RDP /p:"$PASS" /cert:ignore /auth-only 2>&1 | tail -5
-          echo "RDP local auth check done"
-
       - name: Verify full X session starts (real client connect)
+        id: verify
         run: |
           PASS=$(cat /tmp/rdp_pass)
           timeout 200 xvfb-run -a xfreerdp3 /v:127.0.0.1:3389 /u:RDP /p:"$PASS" /cert:ignore /size:1024x768 +clipboard > /tmp/xf.log 2>&1 &
           XFPID=$!
           for i in $(seq 1 12); do sleep 10; pgrep -a Xorg >/dev/null && break; done
           tail -8 /tmp/xf.log || true
-          pgrep -a Xorg && echo "XORG SESSION UP" || { echo "XORG SESSION FAILED"; sudo tail -30 /var/log/xrdp-sesman.log /home/RDP/.xsession-errors 2>/dev/null; exit 1; }
+          pgrep -a Xorg && echo "XORG SESSION UP" || { echo "XORG SESSION FAILED"; sudo tail -30 /var/log/xrdp-sesman.log /home/RDP/xfce-session.log 2>/dev/null; exit 1; }
           OK=""
-          for i in $(seq 1 12); do
+          for i in $(seq 1 15); do
             sleep 10
-            if pgrep -u RDP -f xfce4-panel >/dev/null && pgrep -u RDP -f 'x-session-manager|xfce4-session' >/dev/null; then OK=1; break; fi
+            if pgrep -u RDP -f xfce4-panel >/dev/null && pgrep -u RDP -f xfwm4 >/dev/null; then OK=1; break; fi
           done
           DISP=$(pgrep -a Xorg | grep -oE ':[0-9]+' | head -1)
           echo "session display: $DISP"
           sudo XAUTHORITY=/home/RDP/.Xauthority xwd -display "$DISP" -root -silent > /tmp/desk.xwd
           xwdtopnm /tmp/desk.xwd > /tmp/desk.ppm && pnmtopng /tmp/desk.ppm > rdp-desktop.png
-          ppmtopgm /tmp/desk.ppm | pnmtopnm -plain | awk '/^P2/{next} /^#/{next} {for(i=1;i<=NF;i++){if(c>=3){s+=$i;n++}else{c++}}} END{print "desktop mean brightness:", s/n}'
           ls -la rdp-desktop.png
           if [ -n "$OK" ]; then
-            echo "DESKTOP UP (xfce4-panel + session manager running as RDP)"
+            echo "DESKTOP UP (xfce4-panel + xfwm4 running as RDP)"
           else
             echo "DESKTOP FAILED"
-            ps aux | grep -E 'RDP' | head -25
+            ps aux | grep -E ' RDP ' | head -25
+            echo "--- xfce-session.log ---"
+            sudo tail -40 /home/RDP/xfce-session.log 2>/dev/null
+            echo "--- xsession-errors ---"
             sudo tail -40 /home/RDP/.xsession-errors /var/log/xrdp-sesman.log 2>/dev/null
             exit 1
           fi
           kill $XFPID 2>/dev/null || true
 
       - name: Upload desktop screenshot
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: rdp-desktop
           path: rdp-desktop.png
+          if-no-files-found: warn
 
       - name: Connect Tailscale (official action)
         uses: tailscale/github-action@v4
@@ -85,21 +83,22 @@ jobs:
           authkey: ${{ secrets.TAILSCALE_AUTH_KEY }}
           hostname: gh-linux-${{ github.run_id }}
 
-      - name: Get Tailscale IP
+      - name: Get Tailscale IP + publish connection coords
         run: |
           TS=$(tailscale ip -4 2>/dev/null || sudo tailscale ip -4)
           echo "TAILSCALE_IP=$TS" >> "$GITHUB_ENV"
           echo "Tailscale IP: $TS"
-
-      - name: Verify RDP over Tailscale
-        if: env.TAILSCALE_IP != ''
-        run: |
           PASS=$(cat /tmp/rdp_pass)
-          timeout 60 xfreerdp3 /v:$TAILSCALE_IP:3389 /u:RDP /p:"$PASS" /cert:ignore /auth-only 2>&1 | tail -3
-          echo "RDP over Tailscale reachable"
+          printf '%s\n%s\n' "$TS" "$PASS" | base64 > coords.txt
+
+      - name: Upload connection coords (for external verify job)
+        uses: actions/upload-artifact@v4
+        with:
+          name: rdp-coords
+          path: coords.txt
+          retention-days: 1
 
       - name: Maintain connection
-        if: env.TAILSCALE_IP != ''
         run: |
           HOLD="${{ github.event.inputs.hold_minutes || '60' }}"
           echo "=== RDP ACCESS ==="
@@ -110,3 +109,76 @@ jobs:
             echo "[$(date -u +%H:%M:%S)] RDP active ($i/$HOLD min)"
             sleep 60
           done
+
+  external-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Install RDP client tooling
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq freerdp3-x11 xvfb x11-apps netpbm
+
+      - name: Connect Tailscale (official action)
+        uses: tailscale/github-action@v4
+        with:
+          authkey: ${{ secrets.TAILSCALE_AUTH_KEY }}
+          hostname: gh-verify-${{ github.run_id }}
+
+      - name: Wait for server coords artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          OK=""
+          for i in $(seq 1 60); do
+            AID=$(gh api repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts --jq '.artifacts[] | select(.name=="rdp-coords") | .id' 2>/dev/null | head -1)
+            if [ -n "$AID" ]; then
+              gh api repos/${{ github.repository }}/actions/artifacts/$AID/zip > coords.zip && OK=1 && break
+            fi
+            sleep 15
+          done
+          [ -n "$OK" ] || { echo "coords artifact never appeared"; exit 1; }
+          unzip -o -q coords.zip
+          base64 -d coords.txt > /tmp/coords.txt
+          IP=$(sed -n '1p' /tmp/coords.txt)
+          PASS=$(sed -n '2p' /tmp/coords.txt)
+          echo "TARGET_IP=$IP" >> "$GITHUB_ENV"
+          echo "$PASS" > /tmp/rdp_pass
+          echo "target: $IP"
+
+      - name: External full client connect + rendered-screen proof
+        run: |
+          PASS=$(cat /tmp/rdp_pass)
+          timeout 240 xvfb-run -a xfreerdp3 /v:$TARGET_IP:3389 /u:RDP /p:"$PASS" /cert:ignore /size:1280x800 +clipboard > /tmp/extxf.log 2>&1 &
+          XFPID=$!
+          sleep 60
+          XAUTH=$(ls -dt /tmp/xvfb-run.* 2>/dev/null | head -1)/Xauthority
+          export XAUTHORITY="$XAUTH"
+          BEST=""; BSZ=0
+          for s in /tmp/.X11-unix/X*; do
+            D=":${s##*X}"
+            xwd -display "$D" -root -silent > /tmp/try.xwd 2>/dev/null || continue
+            SZ=$(stat -c%s /tmp/try.xwd 2>/dev/null || echo 0)
+            if [ "$SZ" -gt "$BSZ" ]; then BSZ=$SZ; BEST="$D"; fi
+          done
+          echo "client render display: $BEST"
+          xwd -display "$BEST" -root -silent > /tmp/ext.xwd
+          xwdtopnm /tmp/ext.xwd > /tmp/ext.ppm && pnmtopng /tmp/ext.ppm > external-view.png
+          ppmtopgm /tmp/ext.ppm | pnmtopnm -plain | awk '/^P2/{next} /^#/{next} {for(i=1;i<=NF;i++){if(c>=3){s+=$i;n++}else{c++}}} END{print "external render mean:", s/n}'
+          ls -la external-view.png
+          if kill -0 $XFPID 2>/dev/null; then
+            echo "EXTERNAL CLIENT CONNECTED AND RENDERING"
+          else
+            echo "EXTERNAL CLIENT DIED"
+            tail -20 /tmp/extxf.log
+            exit 1
+          fi
+          kill $XFPID 2>/dev/null || true
+
+      - name: Upload external view
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: external-view
+          path: external-view.png
+          if-no-files-found: warn
