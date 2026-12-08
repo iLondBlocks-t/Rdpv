@@ -25,8 +25,9 @@ jobs:
           sudo useradd -m -s /bin/bash RDP
           echo "RDP:$PASS" | sudo chpasswd
           sudo usermod -aG sudo RDP
-          echo "startxfce4" | sudo tee /home/RDP/.xsession
-          sudo chown RDP:RDP /home/RDP/.xsession
+          sudo rm -f /home/RDP/.xsession
+          sudo update-alternatives --set x-session-manager /usr/bin/xfce4-session
+          sudo update-alternatives --set x-terminal-emulator /usr/bin/xfce4-terminal || true
           echo "RDP_CREDS=User: RDP | Password: $PASS" >> "$GITHUB_ENV"
           echo "$PASS" | sudo tee /tmp/rdp_pass >/dev/null
 
@@ -51,6 +52,14 @@ jobs:
           sleep 40
           tail -8 /tmp/xf.log || true
           pgrep -a Xorg && echo "XORG SESSION UP" || { echo "XORG SESSION FAILED"; sudo tail -30 /var/log/xrdp-sesman.log /home/RDP/.xsession-errors 2>/dev/null; exit 1; }
+          if pgrep -u RDP xfce4-session >/dev/null && pgrep -u RDP xfconfd >/dev/null; then
+            echo "DESKTOP UP (xfce4-session + xfconfd running as RDP)"
+          else
+            echo "DESKTOP FAILED"
+            ps aux | grep -E 'RDP|xfce|dbus' | head -20
+            sudo tail -40 /home/RDP/.xsession-errors /var/log/xrdp-sesman.log 2>/dev/null
+            exit 1
+          fi
           kill $XFPID 2>/dev/null || true
 
       - name: Install Tailscale
