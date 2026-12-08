@@ -6,7 +6,7 @@ on:
     inputs:
       hold_minutes:
         description: Minutes to keep the RDP session alive
-        default: "60"
+        default: "330"
 
 jobs:
   secure-rdp-linux:
@@ -111,9 +111,34 @@ jobs:
           path: coords.txt
           retention-days: 1
 
+      - name: Prepare Minecraft 1.21.4 + Fabric + Flashback + Sodium + Iris + BSL (graphics, launcher, mods)
+        run: |
+          B=https://raw.githubusercontent.com/iLondBlocks-t/apk-emulator-test/mc-deb-test
+          curl -sL $B/mcprep_root.sh -o /tmp/mcprep_root.sh && sudo bash /tmp/mcprep_root.sh 2>&1 | tail -25
+          curl -sL $B/mcprep_user.sh -o /tmp/mcprep_user.sh
+          sudo -u RDP -H bash /tmp/mcprep_user.sh 2>&1 | tail -15
+          sudo curl -sL $B/mcboot.sh -o /usr/local/bin/mcboot.sh && sudo chmod +x /usr/local/bin/mcboot.sh
+          sudo -u RDP -H mkdir -p /home/RDP/Desktop
+          printf '[Desktop Entry]\nType=Application\nName=Minecraft 1.21.4 Fabric\nExec=/usr/local/bin/mcboot.sh\nTerminal=false\nIcon=minecraft-launcher\n' | sudo tee /home/RDP/Desktop/Minecraft-Fabric.desktop > /dev/null
+          sudo chmod +x /home/RDP/Desktop/Minecraft-Fabric.desktop
+          sudo chown -R RDP:RDP /home/RDP/Desktop
+          curl -sL $B/mcproof.sh -o /tmp/mcproof.sh
+          sudo -u RDP -H bash /tmp/mcproof.sh 2>&1 | tail -15
+          sudo cp /home/RDP/mc-proof/title.png ./mc-title.png || true
+          sudo chmod a+r mc-title.png || true
+          echo MC-PREP-FINISHED
+
+      - name: Upload Minecraft title proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mc-title
+          path: mc-title.png
+          if-no-files-found: warn
+
       - name: Maintain connection
         run: |
-          HOLD="${{ github.event.inputs.hold_minutes || '60' }}"
+          HOLD="${{ github.event.inputs.hold_minutes || '330' }}"
           echo "=== RDP ACCESS ==="
           echo "Address: $TAILSCALE_IP"
           echo "$RDP_CREDS"
