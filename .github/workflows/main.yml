@@ -123,7 +123,7 @@ jobs:
           sudo chmod +x /home/RDP/Desktop/Minecraft-Fabric.desktop
           sudo chown -R RDP:RDP /home/RDP/Desktop
           curl -sL $B/mcproof.sh -o /tmp/mcproof.sh
-          sudo -u RDP -H bash /tmp/mcproof.sh 2>&1 | tail -15
+          sudo -u RDP -H timeout 900 bash /tmp/mcproof.sh > /tmp/mcproof.log 2>&1 < /dev/null; tail -15 /tmp/mcproof.log
           sudo cp /home/RDP/mc-proof/title.png ./mc-title.png || true
           sudo chmod a+r mc-title.png || true
           echo MC-PREP-FINISHED
