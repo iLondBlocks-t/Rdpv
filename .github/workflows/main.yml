@@ -74,33 +74,15 @@ jobs:
           name: rdp-desktop
           path: rdp-desktop.png
 
-      - name: Install Tailscale
-        run: curl -fsSL https://tailscale.com/install.sh | sudo sh
+      - name: Connect Tailscale (official action)
+        uses: tailscale/github-action@v4
+        with:
+          authkey: ${{ secrets.TAILSCALE_AUTH_KEY }}
+          hostname: gh-linux-${{ github.run_id }}
 
-      - name: Bring Tailscale up
+      - name: Get Tailscale IP
         run: |
-          if [ -n "${{ secrets.TAILSCALE_AUTH_KEY }}" ]; then
-            sudo tailscale up --authkey=${{ secrets.TAILSCALE_AUTH_KEY }} --hostname=gh-linux-$GITHUB_RUN_ID
-          else
-            echo "=== NO AUTH KEY SECRET - INTERACTIVE LOGIN NEEDED ==="
-            (sudo tailscale up --hostname=gh-linux-$GITHUB_RUN_ID 2>&1 | tee /tmp/tsup.log) &
-            sleep 8
-            grep -o 'https://login.tailscale.com/[^ ]*' /tmp/tsup.log | head -1 || true
-            echo "=== Open that link to add this runner to the tailnet ==="
-          fi
-
-      - name: Wait for Tailscale IP
-        run: |
-          TS=""
-          for i in $(seq 1 48); do
-            TS=$(sudo tailscale ip -4 2>/dev/null || true)
-            [ -n "$TS" ] && break
-            sleep 10
-          done
-          if [ -z "$TS" ]; then
-            echo "::warning::No Tailscale IP (interactive link not clicked in time). RDP itself is verified working; rerun and click the login link, or set the TAILSCALE_AUTH_KEY secret."
-            exit 0
-          fi
+          TS=$(tailscale ip -4 2>/dev/null || sudo tailscale ip -4)
           echo "TAILSCALE_IP=$TS" >> "$GITHUB_ENV"
           echo "Tailscale IP: $TS"
 
