@@ -16,7 +16,7 @@ jobs:
       - name: Install xrdp + desktop
         run: |
           sudo apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xrdp xorgxrdp xserver-xorg-core xserver-xorg-input-all xfce4 xfce4-terminal dbus-x11 freerdp3-x11
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xrdp xorgxrdp xvfb xserver-xorg-core xserver-xorg-input-all xfce4 xfce4-terminal dbus-x11 freerdp3-x11
           sudo systemctl enable xrdp
 
       - name: Create RDP user with secure password
@@ -46,9 +46,12 @@ jobs:
       - name: Verify full X session starts (real client connect)
         run: |
           PASS=$(cat /tmp/rdp_pass)
-          timeout 90 xfreerdp3 /v:127.0.0.1:3389 /u:RDP /p:"$PASS" /cert:ignore /size:1024x768 +clipboard 2>&1 | tail -8 || true
-          sleep 5
-          pgrep -a Xorg && echo "XORG SESSION UP" || { echo "XORG SESSION FAILED"; exit 1; }
+          timeout 100 xvfb-run -a xfreerdp3 /v:127.0.0.1:3389 /u:RDP /p:"$PASS" /cert:ignore /size:1024x768 +clipboard > /tmp/xf.log 2>&1 &
+          XFPID=$!
+          sleep 40
+          tail -8 /tmp/xf.log || true
+          pgrep -a Xorg && echo "XORG SESSION UP" || { echo "XORG SESSION FAILED"; sudo tail -30 /var/log/xrdp-sesman.log /home/RDP/.xsession-errors 2>/dev/null; exit 1; }
+          kill $XFPID 2>/dev/null || true
 
       - name: Install Tailscale
         run: curl -fsSL https://tailscale.com/install.sh | sudo sh
