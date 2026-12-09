@@ -24,7 +24,7 @@ jobs:
           Xvfb :99 -screen 0 1280x720x24 >/dev/null 2>&1 &
           sleep 2
           export VKDRV=/usr/lib/x86_64-linux-gnu/GL/default/vulkan/icd.d/lvp_icd.x86_64.json
-          setsid flatpak run --env=VK_DRIVER_FILES=$VKDRV --env=VK_ICD_FILENAMES=$VKDRV --env=LIBGL_ALWAYS_SOFTWARE=1 --env=GALLIUM_DRIVER=llvmpipe --env=MESA_LOADER_DRIVER_OVERRIDE=llvmpipe --env=MESA_GL_VERSION_OVERRIDE=4.5 --env=MESA_GLSL_VERSION_OVERRIDE=450 --env=EGL_PLATFORM=x11 --env=__GLX_VENDOR_LIBRARY_NAME=mesa org.vinegarhq.Sober > /tmp/sober.log 2>&1 < /dev/null &
+          setsid flatpak run --env=VK_DRIVER_FILES=$VKDRV --env=VK_ICD_FILENAMES=$VKDRV --env=LIBGL_ALWAYS_SOFTWARE=1 --env=GALLIUM_DRIVER=llvmpipe --env=MESA_LOADER_DRIVER_OVERRIDE=llvmpipe --env=MESA_GL_VERSION_OVERRIDE=4.5 --env=MESA_GLSL_VERSION_OVERRIDE=450 --env=EGL_PLATFORM=x11 --env=__GLX_VENDOR_LIBRARY_NAME=mesa --env=LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu/GL/default/lib --env=__EGL_VENDOR_LIBRARY_FILENAMES=/usr/lib/x86_64-linux-gnu/GL/default/share/glvnd/egl_vendor.d/50_mesa.json org.vinegarhq.Sober > /tmp/sober.log 2>&1 < /dev/null &
           sleep 25
           xdotool mousemove 233 500 click 1; sleep 8
           xdotool mousemove 233 598 click 1; sleep 20
