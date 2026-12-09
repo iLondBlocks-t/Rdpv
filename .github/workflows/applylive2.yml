@@ -1,0 +1,52 @@
+name: Apply-Live-Mods-SSH
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        required: true
+        default: "48341834404"
+permissions:
+  actions: read
+  contents: read
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq sshpass netcat-openbsd imagemagick x11-apps
+      - name: Join tailnet
+        uses: tailscale/github-action@v4
+        with:
+          authkey: ${{ secrets.TAILSCALE_AUTH_KEY }}
+          hostname: gh-ssh-${{ github.run_id }}
+      - name: Probe and apply
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh run download ${{ github.event.inputs.run_id }} -n rdp-coords -D /tmp/coords -R ${{ github.repository }} || true
+          base64 -d /tmp/coords/coords.txt > /tmp/creds.txt || true
+          IP=$(sed -n 1p /tmp/creds.txt); PASS=$(sed -n 2p /tmp/creds.txt)
+          echo "::add-mask::$PASS"
+          echo "target=$IP"
+          nc -z -w5 $IP 22 && echo "SSH-OPEN" || echo "SSH-CLOSED"
+          nc -z -w5 $IP 3389 && echo "RDP-OPEN" || echo "RDP-CLOSED"
+          export SSHPASS="$PASS"
+          echo "=== whoami test ==="
+          sshpass -e ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=10 RDP@$IP 'echo SSH-OK; hostname; ls ~/.minecraft/mods 2>/dev/null | wc -l' || echo "SSH-FAILED"
+          echo "=== running prep ==="
+          sshpass -e ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null RDP@$IP 'curl -sL https://raw.githubusercontent.com/iLondBlocks-t/apk-emulator-test/mc-deb-test/mcprep_live.sh -o /tmp/live.sh && bash /tmp/live.sh 2>&1 | grep -vE "^\+" | tail -30' || echo "PREP-FAILED"
+          echo "=== screenshot of the live desktop ==="
+          sshpass -e ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null RDP@$IP 'D=$(pgrep -a Xorg | grep -oE ":[0-9]+" | head -1); echo "display=$D"; DISPLAY=$D XAUTHORITY=$HOME/.Xauthority import -window root /tmp/live.png 2>&1; ls -la /tmp/live.png' || echo "SHOT-FAILED"
+          sshpass -e scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null RDP@$IP:/tmp/live.png ./live.png || echo "SCP-FAILED"
+          ls -la live.png 2>/dev/null || true
+      - name: Upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-ssh
+          path: live.png
+          if-no-files-found: warn
