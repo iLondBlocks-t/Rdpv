@@ -49,6 +49,10 @@ jobs:
 
       - name: Configure and start xrdp
         run: |
+          sudo sed -i 's/^max_bpp=.*/max_bpp=16/' /etc/xrdp/xrdp.ini
+          sudo sed -i 's/^bitmap_cache=.*/bitmap_cache=yes/' /etc/xrdp/xrdp.ini
+          sudo sed -i 's/^bitmap_compression=.*/bitmap_compression=yes/' /etc/xrdp/xrdp.ini
+          grep -E '^(max_bpp|bitmap_cache|bitmap_compression)' /etc/xrdp/xrdp.ini
           sudo systemctl restart xrdp
           sleep 3
           ss -tlnp | grep 3389
