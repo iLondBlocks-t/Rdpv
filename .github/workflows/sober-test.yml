@@ -7,41 +7,54 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - name: Install flatpak + Sober + software Vulkan
+      - name: Install flatpak + Sober + Mesa Vulkan layer
         run: |
           sudo apt-get update -qq
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq flatpak mesa-vulkan-drivers vulkan-tools libgl1-mesa-dri libglx-mesa0 xvfb x11-apps netpbm xdotool
           sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-          sudo flatpak install -y flathub org.vinegarhq.Sober 2>&1 | tail -5
-          echo "--- vulkan summary ---"
-          vulkaninfo --summary 2>&1 | head -30 || true
-      - name: Run Sober headless with full logging
+          sudo flatpak install -y flathub org.vinegarhq.Sober 2>&1 | tail -4
+          RT=$(flatpak info org.vinegarhq.Sober | awk -F': ' '/Runtime:/{print $2}')
+          echo "SOBER RUNTIME: $RT"
+          sudo flatpak install -y flathub "org.freedesktop.Platform.VulkanLayer.Mesa//${RT}" 2>&1 | tail -4 || sudo flatpak install -y flathub org.freedesktop.Platform.VulkanLayer.Mesa 2>&1 | tail -4
+          echo "--- installed extensions ---"
+          flatpak list --all | grep -iE 'mesa|vulkan|GL' | head -10
+          echo "--- ICDs visible inside the sandbox ---"
+          flatpak run --command=sh org.vinegarhq.Sober -c 'ls -la /usr/lib/x86_64-linux-gnu/GL/vulkan/icd.d/ 2>/dev/null; ls -la /usr/lib/extensions/vulkan 2>/dev/null; echo VK_ICD=$VK_ICD_FILENAMES' 2>&1 | head -20
+
+      - name: Run Sober, drive onboarding, prove Roblox renders
         run: |
           export DISPLAY=:99
           Xvfb :99 -screen 0 1280x720x24 >/dev/null 2>&1 &
           sleep 2
           setsid flatpak run org.vinegarhq.Sober > /tmp/sober.log 2>&1 < /dev/null &
-          for i in $(seq 1 18); do
-            sleep 10
-            echo "== t=${i}0s windows=$(xdotool search --onlyvisible --name '.*' 2>/dev/null | wc -l) =="
-            tail -4 /tmp/sober.log 2>/dev/null || echo "(no log yet)"
-          done
-          xwd -display :99 -root -silent > /tmp/sober.xwd 2>/dev/null && xwdtopnm /tmp/sober.xwd 2>/dev/null | pnmtopng > /tmp/sober.png || true
-          echo "=== FULL SOBER LOG ==="
-          cat /tmp/sober.log 2>/dev/null | tail -120
-          echo "=== processes ==="
-          pgrep -af -i sober | head -5 || echo none
-          echo "=== flatpak ps ==="
-          flatpak ps 2>/dev/null || true
+          sleep 30
+          xwd -display :99 -root -silent 2>/dev/null | xwdtopnm 2>/dev/null | pnmtopng > /tmp/s1.png || true
+          xdotool search --name 'Sober' 2>/dev/null | head -3
+          xdotool mousemove 233 500 click 1 2>/dev/null || true
+          sleep 40
+          xwd -display :99 -root -silent 2>/dev/null | xwdtopnm 2>/dev/null | pnmtopng > /tmp/s2.png || true
+          xdotool mousemove 233 500 click 1 2>/dev/null || true
+          sleep 90
+          xwd -display :99 -root -silent 2>/dev/null | xwdtopnm 2>/dev/null | pnmtopng > /tmp/s3.png || true
+          xdotool mousemove 233 500 click 1 2>/dev/null || true
+          sleep 60
+          xwd -display :99 -root -silent 2>/dev/null | xwdtopnm 2>/dev/null | pnmtopng > /tmp/s4.png || true
+          echo "=== LOG TAIL ==="
+          tail -60 /tmp/sober.log
+          echo "=== vulkan lines ==="
+          grep -iE 'vulkan|icd|lavapipe|llvmpipe|graphics' /tmp/sober.log | head -20
+          for f in s1 s2 s3 s4; do cp /tmp/$f.png ./$f.png 2>/dev/null || true; done
           cp /tmp/sober.log ./sober.log 2>/dev/null || true
-          cp /tmp/sober.png ./sober.png 2>/dev/null || true
-          ls -la ./sober.log ./sober.png 2>/dev/null || true
-      - name: Upload sober test artifacts
+          ls -la ./*.png ./sober.log 2>/dev/null
+      - name: Upload
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: sober-test
           path: |
             sober.log
-            sober.png
+            s1.png
+            s2.png
+            s3.png
+            s4.png
           if-no-files-found: warn
