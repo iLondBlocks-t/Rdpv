@@ -1,0 +1,43 @@
+name: MC-Mods-Verify
+on:
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Prep root
+        run: |
+          B=https://raw.githubusercontent.com/iLondBlocks-t/apk-emulator-test/mc-deb-test
+          curl -sL $B/mcprep_root.sh -o /tmp/mcprep_root.sh && sudo bash /tmp/mcprep_root.sh 2>&1 | tail -8
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xvfb x11-apps netpbm xdotool x11-utils 2>&1 | tail -2
+      - name: Install mods and boot proof
+        continue-on-error: true
+        run: |
+          B=https://raw.githubusercontent.com/iLondBlocks-t/apk-emulator-test/mc-deb-test
+          sudo useradd -m -s /bin/bash RDP || true
+          curl -sL $B/mcprep_user.sh -o /tmp/mcprep_user.sh
+          sudo -u RDP -H env MC_RES_SCALE=45 bash /tmp/mcprep_user.sh 2>&1 | grep -E 'RENDER-SCALE|MOD-JAR-COUNT|MC-MODS-INSTALLED|MCPREP-USER-DONE|error' | tail -8
+          sudo curl -sL $B/mcboot.sh -o /usr/local/bin/mcboot.sh && sudo chmod +x /usr/local/bin/mcboot.sh
+          curl -sL $B/mcproof.sh -o /tmp/mcproof.sh
+          sudo -u RDP -H timeout 600 bash /tmp/mcproof.sh > /tmp/mcproof.log 2>&1 < /dev/null || true
+          echo "=== proof output ==="; tail -20 /tmp/mcproof.log
+          echo "=== fabric load line ==="
+          sudo grep -m1 -E 'Loading [0-9]+ mods' /home/RDP/mc-proof/client.log || echo NO-LOAD-LINE
+          echo "=== loaded mods ==="
+          sudo grep -E '^\s+- [a-z0-9_+-]+ [0-9]' /home/RDP/mc-proof/client.log | head -60 || true
+          echo "=== problems ==="
+          sudo grep -iE 'incompatible|requires any version|crash|Exception|missing' /home/RDP/mc-proof/client.log | head -15 || true
+          sudo cp /home/RDP/mc-proof/title.png ./title.png 2>/dev/null || true
+          sudo cp /home/RDP/mc-proof/client.log ./client.log 2>/dev/null || true
+          sudo chmod a+r title.png client.log 2>/dev/null || true
+          sudo cat /home/RDP/.minecraft/config/resolutioncontrol.json || echo NO-CONFIG
+      - name: Upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mc-verify
+          path: |
+            title.png
+            client.log
+          if-no-files-found: warn
