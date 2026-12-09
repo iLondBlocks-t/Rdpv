@@ -13,8 +13,10 @@ jobs:
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq flatpak mesa-vulkan-drivers vulkan-tools libgl1-mesa-dri libglx-mesa0 xvfb x11-apps netpbm xdotool
           sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
           sudo flatpak install -y flathub org.vinegarhq.Sober 2>&1 | tail -3
-          echo "--- ICD files inside sandbox ---"
-          flatpak run --command=sh org.vinegarhq.Sober -c 'ls -L /usr/lib/x86_64-linux-gnu/GL/default/vulkan/icd.d/ 2>&1 | head; test -f /usr/lib/x86_64-linux-gnu/GL/default/vulkan/icd.d/lvp_icd.x86_64.json && echo LVP-EXISTS || echo LVP-MISSING' 2>&1 | head -10
+          echo "--- inside sandbox: dri, GL libs, ICD ---"
+          flatpak run --command=sh org.vinegarhq.Sober -c 'echo DRI:; ls /dev/dri 2>&1 | head -3; echo GLDIR:; ls /usr/lib/x86_64-linux-gnu/GL/default/ 2>&1 | head; echo ICD:; ls /usr/lib/x86_64-linux-gnu/GL/default/vulkan/icd.d/ 2>&1 | head -5; echo DRI_LIB:; ls /usr/lib/x86_64-linux-gnu/GL/default/lib/dri/ 2>&1 | head -8' 2>&1 | head -30
+          echo "--- sober config ---"
+          flatpak run --command=sh org.vinegarhq.Sober -c 'cat ~/.var/app/org.vinegarhq.Sober/config/sober/config.json 2>/dev/null; ls -la ~/.var/app/org.vinegarhq.Sober/config/sober/ 2>/dev/null' 2>&1 | head -40
 
       - name: Run Sober with lavapipe forced, drive onboarding
         run: |
@@ -22,7 +24,7 @@ jobs:
           Xvfb :99 -screen 0 1280x720x24 >/dev/null 2>&1 &
           sleep 2
           export VKDRV=/usr/lib/x86_64-linux-gnu/GL/default/vulkan/icd.d/lvp_icd.x86_64.json
-          setsid flatpak run --env=VK_DRIVER_FILES=$VKDRV --env=VK_ICD_FILENAMES=$VKDRV org.vinegarhq.Sober > /tmp/sober.log 2>&1 < /dev/null &
+          setsid flatpak run --env=VK_DRIVER_FILES=$VKDRV --env=VK_ICD_FILENAMES=$VKDRV --env=LIBGL_ALWAYS_SOFTWARE=1 --env=GALLIUM_DRIVER=llvmpipe --env=MESA_LOADER_DRIVER_OVERRIDE=llvmpipe --env=MESA_GL_VERSION_OVERRIDE=4.5 --env=MESA_GLSL_VERSION_OVERRIDE=450 --env=EGL_PLATFORM=x11 --env=__GLX_VENDOR_LIBRARY_NAME=mesa org.vinegarhq.Sober > /tmp/sober.log 2>&1 < /dev/null &
           sleep 25
           xdotool mousemove 233 500 click 1; sleep 8
           xdotool mousemove 233 598 click 1; sleep 20
@@ -35,7 +37,7 @@ jobs:
           sleep 90
           xwd -display :99 -root -silent 2>/dev/null | xwdtopnm 2>/dev/null | pnmtopng > /tmp/a4.png || true
           echo "=== vulkan / roblox lines ==="
-          grep -iE 'vulkan|icd|lavapipe|llvmpipe|hyperion|FATAL|error' /tmp/sober.log | head -25
+          grep -iE 'vulkan|icd|lavapipe|llvmpipe|mesa|EGL|hyperion|FATAL|graphics device' /tmp/sober.log | head -30
           echo "=== tail ==="; tail -25 /tmp/sober.log
           echo "=== procs ==="; pgrep -af -i 'sober|roblox' | head -5 || true
           for f in a1 a2 a3 a4; do cp /tmp/$f.png ./$f.png 2>/dev/null || true; done
