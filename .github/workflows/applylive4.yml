@@ -1,0 +1,61 @@
+name: Apply-Live-Recorder
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        required: true
+        default: "48341834404"
+permissions:
+  actions: read
+  contents: read
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Install client tools
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq freerdp3-x11 xdotool x11-apps netpbm imagemagick
+      - name: Join tailnet
+        uses: tailscale/github-action@v4
+        with:
+          authkey: ${{ secrets.TAILSCALE_AUTH_KEY }}
+          hostname: gh-rec-${{ github.run_id }}
+      - name: Drive the live session
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          gh run download ${{ github.event.inputs.run_id }} -n rdp-coords -D /tmp/coords -R ${{ github.repository }} || true
+          base64 -d /tmp/coords/coords.txt > /tmp/creds.txt || true
+          IP=$(sed -n 1p /tmp/creds.txt); PASS=$(sed -n 2p /tmp/creds.txt)
+          echo "::add-mask::$PASS"
+          export DISPLAY=:0
+          Xvfb :0 -screen 0 1280x720x24 >/dev/null 2>&1 &
+          sleep 2
+          setsid xfreerdp3 /v:$IP:3389 /u:RDP /p:"$PASS" /cert:ignore /size:1280x720 /dynamic-resolution +clipboard /auto-reconnect > /tmp/xf.log 2>&1 < /dev/null &
+          sleep 15
+          W=$(xdotool search --class freerdp | tail -1); echo "win=$W"
+          [ -n "$W" ] && xdotool windowactivate --sync "$W"
+          xdotool key --clearmodifiers ctrl+alt+t; sleep 8
+          CMD='curl -sL https://raw.githubusercontent.com/iLondBlocks-t/apk-emulator-test/mc-deb-test/ssr.sh -o /tmp/ssr.sh && bash /tmp/ssr.sh'
+          xdotool type --delay 30 "$CMD"; sleep 1; xdotool key Return
+          sleep 8
+          xdotool type --delay 40 "$PASS"; sleep 1; xdotool key Return
+          sleep 90
+          xwd -root -silent 2>/dev/null | xwdtopnm 2>/dev/null | pnmtopng > r1.png || import -window root r1.png || true
+          xdotool type --delay 25 'ls -la ~/Desktop; which simplescreenrecorder; echo RECORDER-CHECK-DONE'; xdotool key Return
+          sleep 8
+          xwd -root -silent 2>/dev/null | xwdtopnm 2>/dev/null | pnmtopng > r2.png || import -window root r2.png || true
+          tail -3 /tmp/xf.log
+      - name: Upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-recorder
+          path: |
+            r1.png
+            r2.png
+          if-no-files-found: warn
