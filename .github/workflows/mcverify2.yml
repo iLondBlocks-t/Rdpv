@@ -1,0 +1,48 @@
+name: MC-Replay-Verify
+on:
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Prep root (java, ffmpeg)
+        run: |
+          B=https://raw.githubusercontent.com/iLondBlocks-t/apk-emulator-test/mc-deb-test
+          curl -sL $B/mcprep_root.sh -o /tmp/mcprep_root.sh && sudo bash /tmp/mcprep_root.sh 2>&1 | tail -6
+          echo "--- ffmpeg ---"; which ffmpeg; ffmpeg -version 2>&1 | head -1
+      - name: Install mods, shaders, boot proof
+        continue-on-error: true
+        run: |
+          set +e
+          B=https://raw.githubusercontent.com/iLondBlocks-t/apk-emulator-test/mc-deb-test
+          sudo useradd -m -s /bin/bash RDP || true
+          curl -sL $B/mcprep_user.sh -o /tmp/mcprep_user.sh
+          sudo -u RDP -H env MC_RES_SCALE=45 bash /tmp/mcprep_user.sh 2>&1 | grep -E 'RENDER-SCALE|MOD-JAR-COUNT|MC-MODS-INSTALLED|MCPREP-USER-DONE' | tail -5
+          echo "=== shaderpacks ==="; sudo ls -la /home/RDP/.minecraft/shaderpacks
+          echo "=== ffmpeg export test (same encoder ReplayMod uses) ==="
+          export DISPLAY=:98
+          Xvfb :98 -screen 0 1280x720x24 >/dev/null 2>&1 &
+          sleep 2
+          timeout 40 ffmpeg -y -f x11grab -framerate 30 -video_size 1280x720 -i :98 -t 3 -c:v libx264 -preset ultrafast -pix_fmt yuv420p /tmp/fftest.mp4 > /tmp/ff.log 2>&1
+          echo "exit=$?"; ls -la /tmp/fftest.mp4; tail -3 /tmp/ff.log
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 /tmp/fftest.mp4 2>&1 | head -4
+          sudo curl -sL $B/mcboot.sh -o /usr/local/bin/mcboot.sh && sudo chmod +x /usr/local/bin/mcboot.sh
+          curl -sL $B/mcproof.sh -o /tmp/mcproof.sh
+          sudo -u RDP -H timeout 600 bash /tmp/mcproof.sh > /tmp/mcproof.log 2>&1 < /dev/null || true
+          echo "=== load line ==="; sudo grep -m1 -E 'Loading [0-9]+ mods' /home/RDP/mc-proof/client.log
+          echo "=== replaymod present? ==="; sudo grep -c 'replaymod' /home/RDP/mc-proof/client.log
+          echo "=== flashback present? ==="; sudo grep -ci 'flashback' /home/RDP/mc-proof/client.log
+          echo "=== crash/incompat ==="; sudo grep -iE 'incompatible|Failed to start|crash report' /home/RDP/mc-proof/client.log | head -5
+          sudo cp /home/RDP/mc-proof/title.png ./title.png 2>/dev/null
+          sudo cp /home/RDP/mc-proof/client.log ./client.log 2>/dev/null
+          sudo chmod a+r title.png client.log 2>/dev/null
+      - name: Upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: replay-verify
+          path: |
+            title.png
+            client.log
+          if-no-files-found: warn
