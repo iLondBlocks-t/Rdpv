@@ -7,45 +7,40 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - name: Install flatpak + Sober + Mesa Vulkan layer
+      - name: Install flatpak + Sober + Mesa
         run: |
           sudo apt-get update -qq
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq flatpak mesa-vulkan-drivers vulkan-tools libgl1-mesa-dri libglx-mesa0 xvfb x11-apps netpbm xdotool
           sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-          sudo flatpak install -y flathub org.vinegarhq.Sober 2>&1 | tail -4
-          RT=$(flatpak info org.vinegarhq.Sober | awk -F': ' '/Runtime:/{print $2}')
-          echo "SOBER RUNTIME: $RT"
-          sudo flatpak install -y flathub "org.freedesktop.Platform.VulkanLayer.Mesa//${RT}" 2>&1 | tail -4 || sudo flatpak install -y flathub org.freedesktop.Platform.VulkanLayer.Mesa 2>&1 | tail -4
-          echo "--- installed extensions ---"
-          flatpak list --all | grep -iE 'mesa|vulkan|GL' | head -10
-          echo "--- ICDs visible inside the sandbox ---"
-          flatpak run --command=sh org.vinegarhq.Sober -c 'ls -la /usr/lib/x86_64-linux-gnu/GL/vulkan/icd.d/ 2>/dev/null; ls -la /usr/lib/extensions/vulkan 2>/dev/null; echo VK_ICD=$VK_ICD_FILENAMES' 2>&1 | head -20
+          sudo flatpak install -y flathub org.vinegarhq.Sober 2>&1 | tail -3
+          echo "--- ICD files inside sandbox ---"
+          flatpak run --command=sh org.vinegarhq.Sober -c 'ls -L /usr/lib/x86_64-linux-gnu/GL/default/vulkan/icd.d/ 2>&1 | head; test -f /usr/lib/x86_64-linux-gnu/GL/default/vulkan/icd.d/lvp_icd.x86_64.json && echo LVP-EXISTS || echo LVP-MISSING' 2>&1 | head -10
 
-      - name: Run Sober, drive onboarding, prove Roblox renders
+      - name: Run Sober with lavapipe forced, drive onboarding
         run: |
           export DISPLAY=:99
           Xvfb :99 -screen 0 1280x720x24 >/dev/null 2>&1 &
           sleep 2
-          setsid flatpak run org.vinegarhq.Sober > /tmp/sober.log 2>&1 < /dev/null &
-          sleep 30
-          xwd -display :99 -root -silent 2>/dev/null | xwdtopnm 2>/dev/null | pnmtopng > /tmp/s1.png || true
-          xdotool search --name 'Sober' 2>/dev/null | head -3
-          xdotool mousemove 233 500 click 1 2>/dev/null || true
-          sleep 40
-          xwd -display :99 -root -silent 2>/dev/null | xwdtopnm 2>/dev/null | pnmtopng > /tmp/s2.png || true
-          xdotool mousemove 233 500 click 1 2>/dev/null || true
+          export VKDRV=/usr/lib/x86_64-linux-gnu/GL/default/vulkan/icd.d/lvp_icd.x86_64.json
+          setsid flatpak run --env=VK_DRIVER_FILES=$VKDRV --env=VK_ICD_FILENAMES=$VKDRV org.vinegarhq.Sober > /tmp/sober.log 2>&1 < /dev/null &
+          sleep 25
+          xdotool mousemove 233 500 click 1; sleep 8
+          xdotool mousemove 233 598 click 1; sleep 20
+          xwd -display :99 -root -silent 2>/dev/null | xwdtopnm 2>/dev/null | pnmtopng > /tmp/a1.png || true
+          sleep 120
+          xwd -display :99 -root -silent 2>/dev/null | xwdtopnm 2>/dev/null | pnmtopng > /tmp/a2.png || true
+          xdotool mousemove 233 598 click 1; sleep 30
+          xdotool mousemove 233 500 click 1; sleep 90
+          xwd -display :99 -root -silent 2>/dev/null | xwdtopnm 2>/dev/null | pnmtopng > /tmp/a3.png || true
           sleep 90
-          xwd -display :99 -root -silent 2>/dev/null | xwdtopnm 2>/dev/null | pnmtopng > /tmp/s3.png || true
-          xdotool mousemove 233 500 click 1 2>/dev/null || true
-          sleep 60
-          xwd -display :99 -root -silent 2>/dev/null | xwdtopnm 2>/dev/null | pnmtopng > /tmp/s4.png || true
-          echo "=== LOG TAIL ==="
-          tail -60 /tmp/sober.log
-          echo "=== vulkan lines ==="
-          grep -iE 'vulkan|icd|lavapipe|llvmpipe|graphics' /tmp/sober.log | head -20
-          for f in s1 s2 s3 s4; do cp /tmp/$f.png ./$f.png 2>/dev/null || true; done
+          xwd -display :99 -root -silent 2>/dev/null | xwdtopnm 2>/dev/null | pnmtopng > /tmp/a4.png || true
+          echo "=== vulkan / roblox lines ==="
+          grep -iE 'vulkan|icd|lavapipe|llvmpipe|hyperion|FATAL|error' /tmp/sober.log | head -25
+          echo "=== tail ==="; tail -25 /tmp/sober.log
+          echo "=== procs ==="; pgrep -af -i 'sober|roblox' | head -5 || true
+          for f in a1 a2 a3 a4; do cp /tmp/$f.png ./$f.png 2>/dev/null || true; done
           cp /tmp/sober.log ./sober.log 2>/dev/null || true
-          ls -la ./*.png ./sober.log 2>/dev/null
+          ls -la ./*.png 2>/dev/null
       - name: Upload
         if: always()
         uses: actions/upload-artifact@v4
@@ -53,8 +48,8 @@ jobs:
           name: sober-test
           path: |
             sober.log
-            s1.png
-            s2.png
-            s3.png
-            s4.png
+            a1.png
+            a2.png
+            a3.png
+            a4.png
           if-no-files-found: warn
