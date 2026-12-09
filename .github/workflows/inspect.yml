@@ -1,0 +1,72 @@
+name: Inspect-RDP-Env
+on:
+  workflow_dispatch:
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xrdp xorgxrdp xserver-xorg-core xfce4 xfce4-terminal dbus-x11 freerdp3-x11 netpbm x11-apps x11-utils
+      - name: System facts
+        run: |
+          {
+          echo "=== OS ==="; cat /etc/os-release
+          echo "=== KERNEL ==="; uname -a
+          echo "=== CPU ==="; nproc; grep -m1 'model name' /proc/cpuinfo
+          echo "=== MEM ==="; free -m
+          echo "=== PACKAGES ==="; dpkg -l xrdp xorgxrdp xserver-xorg-core xvfb 2>/dev/null | grep '^ii'
+          echo "=== RUNNER ENV ==="; echo "XDG_SESSION_TYPE=$XDG_SESSION_TYPE"; echo "DISPLAY=$DISPLAY"; echo "WAYLAND_DISPLAY=$WAYLAND_DISPLAY"
+          } | tee /tmp/inspect.log
+      - name: User and xsession
+        run: |
+          PASS=$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 16)
+          sudo useradd -m -s /bin/bash RDP
+          echo "RDP:$PASS" | sudo chpasswd
+          echo "$PASS" | sudo tee /tmp/rdp_pass >/dev/null
+          printf '%s\n' '#!/bin/sh' 'unset DBUS_SESSION_BUS_ADDRESS' 'unset XDG_RUNTIME_DIR' 'export XDG_CONFIG_HOME="$HOME/.config"' 'eval "$(dbus-launch --sh-syntax --exit-with-session)"' 'xfsettingsd > $HOME/xfce-session.log 2>&1 &' 'sleep 1' 'xfwm4 >> $HOME/xfce-session.log 2>&1 &' 'xfce4-panel >> $HOME/xfce-session.log 2>&1 &' 'xfdesktop >> $HOME/xfce-session.log 2>&1 &' 'wait' | sudo tee /home/RDP/.xsession
+          sudo chmod +x /home/RDP/.xsession
+          sudo chown RDP:RDP /home/RDP/.xsession
+      - name: Configure and start xrdp
+        run: |
+          sudo sed -i 's/^max_bpp=.*/max_bpp=16/' /etc/xrdp/xrdp.ini
+          sudo sed -i 's/^bitmap_cache=.*/bitmap_cache=yes/' /etc/xrdp/xrdp.ini
+          sudo sed -i 's/^bitmap_compression=.*/bitmap_compression=yes/' /etc/xrdp/xrdp.ini
+          sudo systemctl restart xrdp
+          sleep 3
+          { echo "=== XRDP VERSION ==="; xrdp --version 2>&1 | head -3
+            echo "=== XRDP INI KEYS ==="; grep -E '^(max_bpp|bitmap_cache|bitmap_compression|use_compression|crypt_level|security_layer)' /etc/xrdp/xrdp.ini
+            echo "=== SESMAN XORG ==="; grep -A6 '^\[Xorg\]' /etc/xrdp/sesman.ini
+            echo "=== LISTEN ==="; ss -tlnp | grep 3389
+          } | tee -a /tmp/inspect.log
+      - name: Connect at 1920x1080 and probe display
+        run: |
+          PASS=$(cat /tmp/rdp_pass)
+          timeout 600 xvfb-run -a xfreerdp3 /v:127.0.0.1:3389 /u:RDP /p:"$PASS" /cert:ignore /size:1920x1080 +clipboard > /tmp/xf.log 2>&1 &
+          for i in $(seq 1 12); do sleep 10; pgrep -a Xorg >/dev/null && break; done
+          DISP=$(pgrep -a Xorg | grep -oE ':[0-9]+' | head -1)
+          echo "DISPLAY_OF_SESSION=$DISP"
+          echo "=== XORG CMDLINE ==="; pgrep -a Xorg
+          echo "=== SESSION TYPE (loginctl) ==="; loginctl list-sessions 2>&1 | head -5; for s in $(loginctl list-sessions --no-legend 2>/dev/null | awk '{print $1}'); do echo "session $s:"; loginctl show-session "$s" -p Type -p Name -p Active 2>&1; done
+          export XAUTHORITY=/home/RDP/.Xauthority
+          echo "=== XRANDR CURRENT ==="; sudo -u RDP env XAUTHORITY=/home/RDP/.Xauthority DISPLAY=$DISP xrandr --current 2>&1
+          echo "=== XRANDR QUERY ==="; sudo -u RDP env XAUTHORITY=/home/RDP/.Xauthority DISPLAY=$DISP xrandr --query 2>&1
+          echo "=== XRANDR VERBOSE (head) ==="; sudo -u RDP env XAUTHORITY=/home/RDP/.Xauthority DISPLAY=$DISP xrandr --verbose 2>&1 | head -25
+          echo "=== SCREEN INFO ==="; sudo -u RDP env XAUTHORITY=/home/RDP/.Xauthority DISPLAY=$DISP xdpyinfo 2>&1 | grep -E 'dimensions|resolution|depth of root|name of display' | head -8
+          echo "=== TEST 1: xrandr --fb 480x270 ==="; sudo -u RDP env XAUTHORITY=/home/RDP/.Xauthority DISPLAY=$DISP xrandr --fb 480x270 2>&1
+          sudo -u RDP env XAUTHORITY=/home/RDP/.Xauthority DISPLAY=$DISP xrandr --current 2>&1 | head -4
+          echo "=== TEST 2: newmode + addmode ==="
+          sudo -u RDP env XAUTHORITY=/home/RDP/.Xauthority DISPLAY=$DISP xrandr --newmode "480x270_60" 9.00 480 512 560 600 270 273 283 290 2>&1
+          OUT=$(sudo -u RDP env XAUTHORITY=/home/RDP/.Xauthority DISPLAY=$DISP xrandr --query 2>&1 | grep ' connected' | head -1 | awk '{print $1}')
+          echo "output=$OUT"
+          sudo -u RDP env XAUTHORITY=/home/RDP/.Xauthority DISPLAY=$DISP xrandr --addmode "$OUT" 480x270_60 2>&1
+          sudo -u RDP env XAUTHORITY=/home/RDP/.Xauthority DISPLAY=$DISP xrandr --output "$OUT" --mode 480x270_60 2>&1
+          echo "=== AFTER ==="; sudo -u RDP env XAUTHORITY=/home/RDP/.Xauthority DISPLAY=$DISP xrandr --current 2>&1 | head -6
+          echo "=== SESSION LOG TAIL ==="; sudo tail -5 /home/RDP/.xsession-errors 2>/dev/null; sudo tail -5 /var/log/xrdp-sesman.log 2>/dev/null
+      - name: Upload log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: inspect-log
+          path: /tmp/inspect.log
