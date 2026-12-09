@@ -1,0 +1,71 @@
+name: Apply-Live-Mods
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: live session run id holding the coords artifact
+        required: true
+        default: "48341834404"
+permissions:
+  actions: read
+  contents: read
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - name: Install client tools
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq freerdp3-x11 xdotool x11-apps netpbm imagemagick
+      - name: Join tailnet
+        uses: tailscale/github-action@v4
+        with:
+          authkey: ${{ secrets.TAILSCALE_AUTH_KEY }}
+          hostname: gh-apply-${{ github.run_id }}
+      - name: Read live coords
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh run download ${{ github.event.inputs.run_id }} -n rdp-coords -D /tmp/coords -R ${{ github.repository }}
+          base64 -d /tmp/coords/coords.txt > /tmp/creds.txt
+          IP=$(sed -n 1p /tmp/creds.txt); PASS=$(sed -n 2p /tmp/creds.txt)
+          echo "IP=$IP" >> $GITHUB_ENV
+          echo "::add-mask::$PASS"
+          echo "PASS=$PASS" >> $GITHUB_ENV
+      - name: Connect and drive the live session
+        continue-on-error: true
+        run: |
+          export DISPLAY=:0
+          Xvfb :0 -screen 0 1280x720x24 >/dev/null 2>&1 &
+          sleep 2
+          setsid xfreerdp3 /v:$IP:3389 /u:RDP /p:"$PASS" /cert:ignore /size:1280x720 /dynamic-resolution +clipboard /auto-reconnect > /tmp/xf.log 2>&1 < /dev/null &
+          sleep 15
+          xdotool search --class freerdp 2>/dev/null | head -3
+          W=$(xdotool search --class freerdp | tail -1); echo "win=$W"
+          [ -n "$W" ] && xdotool windowactivate --sync "$W"
+          xwd -root -silent | xwdtopnm 2>/dev/null | pnmtopng > t0.png || true
+          xdotool key --clearmodifiers ctrl+alt+t; sleep 6
+          xdotool search --class xfce4-terminal | head -3
+          xwd -root -silent | xwdtopnm 2>/dev/null | pnmtopng > t1.png || true
+          CMD='curl -sL https://raw.githubusercontent.com/iLondBlocks-t/apk-emulator-test/mc-deb-test/mcprep_live.sh -o /tmp/live.sh && bash /tmp/live.sh'
+          xdotool type --delay 25 "$CMD"; sleep 1; xdotool key Return
+          sleep 60
+          xwd -root -silent | xwdtopnm 2>/dev/null | pnmtopng > t2.png || true
+          sleep 90
+          xwd -root -silent | xwdtopnm 2>/dev/null | pnmtopng > t3.png || true
+          tail -5 /tmp/xf.log
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-apply
+          path: |
+            t0.png
+            t1.png
+            t2.png
+            t3.png
+          if-no-files-found: warn
