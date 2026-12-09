@@ -9,7 +9,10 @@ jobs:
       - name: Run the one command exactly as the user will
         run: |
           sudo useradd -m -s /bin/bash RDP || true
-          sudo -u RDP -H bash -lc 'curl -sL https://raw.githubusercontent.com/iLondBlocks-t/apk-emulator-test/mc-deb-test/ssr.sh | bash' 2>&1 | tail -12
+          sudo usermod -aG sudo RDP
+          echo 'RDP:testpass123' | sudo chpasswd
+          sudo apt-cache policy simplescreenrecorder | head -5
+          sudo -u RDP -H bash -lc 'echo testpass123 | sudo -S true; curl -sL https://raw.githubusercontent.com/iLondBlocks-t/apk-emulator-test/mc-deb-test/ssr.sh | bash' 2>&1 | tail -12
       - name: Launch it on a real X display and prove it
         continue-on-error: true
         run: |
