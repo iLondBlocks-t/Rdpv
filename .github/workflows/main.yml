@@ -7,6 +7,9 @@ on:
       hold_minutes:
         description: Minutes to keep the RDP session alive
         default: "360"
+      res_scale:
+        description: Render resolution scale for the game world, in percent
+        default: "45"
 
 jobs:
   secure-rdp-linux:
@@ -116,7 +119,7 @@ jobs:
           B=https://raw.githubusercontent.com/iLondBlocks-t/apk-emulator-test/mc-deb-test
           curl -sL $B/mcprep_root.sh -o /tmp/mcprep_root.sh && sudo bash /tmp/mcprep_root.sh 2>&1 | tail -25
           curl -sL $B/mcprep_user.sh -o /tmp/mcprep_user.sh
-          sudo -u RDP -H bash /tmp/mcprep_user.sh 2>&1 | tail -15
+          sudo -u RDP -H env MC_RES_SCALE="${{ github.event.inputs.res_scale || '45' }}" bash /tmp/mcprep_user.sh 2>&1 | tail -20
           sudo curl -sL $B/mcboot.sh -o /usr/local/bin/mcboot.sh && sudo chmod +x /usr/local/bin/mcboot.sh
           sudo -u RDP -H mkdir -p /home/RDP/Desktop
           printf '[Desktop Entry]\nType=Application\nName=Minecraft 1.21.4 Fabric\nExec=/usr/local/bin/mcboot.sh\nTerminal=false\nIcon=minecraft-launcher\n' | sudo tee /home/RDP/Desktop/Minecraft-Fabric.desktop > /dev/null
@@ -126,6 +129,11 @@ jobs:
           sudo -u RDP -H timeout 900 bash /tmp/mcproof.sh > /tmp/mcproof.log 2>&1 < /dev/null; tail -15 /tmp/mcproof.log
           sudo cp /home/RDP/mc-proof/title.png ./mc-title.png || true
           sudo chmod a+r mc-title.png || true
+          echo "--- render scale config (applies to the game world) ---"
+          sudo cat /home/RDP/.minecraft/config/betterresolution.json || echo "CONFIG MISSING"
+          sudo ls -la /home/RDP/.minecraft/mods
+          echo "--- mod load check in boot log ---"
+          grep -icE 'betterresolution|better resolution' /tmp/mcproof.log || echo "no betterresolution line in boot log"
           echo MC-PREP-FINISHED
 
       - name: Upload Minecraft title proof
