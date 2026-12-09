@@ -144,6 +144,48 @@ jobs:
           path: mc-title.png
           if-no-files-found: warn
 
+      - name: Install Roblox runtime (Sober via flatpak) + software Vulkan
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq flatpak mesa-vulkan-drivers vulkan-tools libgl1-mesa-dri libglx-mesa0
+          sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          sudo flatpak install -y flathub org.vinegarhq.Sober 2>&1 | tail -8
+          sudo flatpak list --app | grep -i sober && echo "SOBER INSTALLED" || { echo "SOBER NOT INSTALLED"; exit 1; }
+          echo "--- vulkan ---"
+          vulkaninfo --summary 2>&1 | head -25 || echo "vulkaninfo failed"
+
+      - name: Launch Sober headless and prove it renders
+        run: |
+          sudo -u RDP -H bash -c '
+            export DISPLAY=:97
+            Xvfb :97 -screen 0 1280x720x24 >/dev/null 2>&1 </dev/null &
+            sleep 2
+            nohup flatpak run org.vinegarhq.Sober > $HOME/sober-proof.log 2>&1 </dev/null &
+            sleep 240
+            xwd -display :97 -root -silent 2>/dev/null | xwdtopnm 2>/dev/null | pnmtopng > $HOME/sober-proof.png
+            echo "--- sober log tail ---"
+            tail -30 $HOME/sober-proof.log
+            echo "--- still running? ---"
+            pgrep -u RDP -af Sober | head -3 || echo "sober process not found"
+          ' 2>&1 | tail -45
+          sudo cp /home/RDP/sober-proof.png ./sober-proof.png 2>/dev/null || true
+          sudo chmod a+r sober-proof.png 2>/dev/null || true
+
+      - name: Upload Sober proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sober-proof
+          path: sober-proof.png
+          if-no-files-found: warn
+
+      - name: Add Roblox autostart to the desktop session
+        run: |
+          sudo -u RDP -H mkdir -p /home/RDP/.config/autostart
+          printf '[Desktop Entry]\nType=Application\nName=Sober (Roblox)\nExec=flatpak run org.vinegarhq.Sober\nTerminal=false\nX-GNOME-Autostart-enabled=true\n' | sudo tee /home/RDP/.config/autostart/sober.desktop > /dev/null
+          sudo chown -R RDP:RDP /home/RDP/.config/autostart
+          cat /home/RDP/.config/autostart/sober.desktop
+
       - name: Maintain connection
         run: |
           HOLD="${{ github.event.inputs.hold_minutes || '360' }}"
