@@ -1,0 +1,47 @@
+name: Sober-Test
+on:
+  workflow_dispatch:
+
+jobs:
+  sober:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Install flatpak + Sober + software Vulkan
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq flatpak mesa-vulkan-drivers vulkan-tools libgl1-mesa-dri libglx-mesa0 xvfb x11-apps netpbm xdotool
+          sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          sudo flatpak install -y flathub org.vinegarhq.Sober 2>&1 | tail -5
+          echo "--- vulkan summary ---"
+          vulkaninfo --summary 2>&1 | head -30 || true
+      - name: Run Sober headless with full logging
+        run: |
+          export DISPLAY=:99
+          Xvfb :99 -screen 0 1280x720x24 >/dev/null 2>&1 &
+          sleep 2
+          setsid flatpak run org.vinegarhq.Sober > /tmp/sober.log 2>&1 < /dev/null &
+          for i in $(seq 1 18); do
+            sleep 10
+            echo "== t=${i}0s windows=$(xdotool search --onlyvisible --name '.*' 2>/dev/null | wc -l) =="
+            tail -4 /tmp/sober.log 2>/dev/null || echo "(no log yet)"
+          done
+          xwd -display :99 -root -silent > /tmp/sober.xwd 2>/dev/null && xwdtopnm /tmp/sober.xwd 2>/dev/null | pnmtopng > /tmp/sober.png || true
+          echo "=== FULL SOBER LOG ==="
+          cat /tmp/sober.log 2>/dev/null | tail -120
+          echo "=== processes ==="
+          pgrep -af -i sober | head -5 || echo none
+          echo "=== flatpak ps ==="
+          flatpak ps 2>/dev/null || true
+          cp /tmp/sober.log ./sober.log 2>/dev/null || true
+          cp /tmp/sober.png ./sober.png 2>/dev/null || true
+          ls -la ./sober.log ./sober.png 2>/dev/null || true
+      - name: Upload sober test artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sober-test
+          path: |
+            sober.log
+            sober.png
+          if-no-files-found: warn
