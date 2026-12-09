@@ -1,0 +1,31 @@
+name: Sober-Vulkan-Probe
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Install flatpak + Sober
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq flatpak mesa-vulkan-drivers vulkan-tools
+          sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          sudo flatpak install -y flathub org.vinegarhq.Sober 2>&1 | tail -2
+      - name: Probe loader and device inside the sandbox
+        continue-on-error: true
+        run: |
+          echo "=== HOST ==="
+          ls -l /dev/dri 2>&1
+          echo "--- host vulkaninfo ---"
+          vulkaninfo --summary 2>&1 | head -20
+          echo "=== SANDBOX ==="
+          flatpak run --command=sh org.vinegarhq.Sober -c '
+            echo "LD_LIBRARY_PATH=$LD_LIBRARY_PATH"
+            echo "--- /dev/dri ---"; ls -l /dev/dri 2>&1
+            echo "--- system libvulkan ---"; ls -l /usr/lib/x86_64-linux-gnu/libvulkan* 2>&1
+            echo "--- GL ext libvulkan ---"; ls -l /usr/lib/x86_64-linux-gnu/GL/default/lib/libvulkan* 2>&1
+            echo "--- vulkaninfo present? ---"; command -v vulkaninfo || echo NO-VULKANINFO
+            echo "--- swrast ---"; ls /usr/lib/x86_64-linux-gnu/GL/default/lib/dri/ 2>/dev/null | grep -E "swrast|kms_swrast|virtio|zink" 
+            echo "--- lvp deps ---"; ldd /usr/lib/x86_64-linux-gnu/GL/default/lib/dri/swrast_dri.so 2>&1 | head -8
+          ' 2>&1 | grep -v dconf | head -60
