@@ -41,6 +41,7 @@ jobs:
             echo "=== LISTEN ==="; ss -tlnp | grep 3389
           } | tee -a /tmp/inspect.log
       - name: Connect at 1920x1080 and probe display
+        continue-on-error: true
         run: |
           PASS=$(cat /tmp/rdp_pass)
           timeout 600 xvfb-run -a xfreerdp3 /v:127.0.0.1:3389 /u:RDP /p:"$PASS" /cert:ignore /size:1920x1080 +clipboard > /tmp/xf.log 2>&1 &
@@ -54,15 +55,27 @@ jobs:
           echo "=== XRANDR QUERY ==="; sudo -u RDP env XAUTHORITY=/home/RDP/.Xauthority DISPLAY=$DISP xrandr --query 2>&1
           echo "=== XRANDR VERBOSE (head) ==="; sudo -u RDP env XAUTHORITY=/home/RDP/.Xauthority DISPLAY=$DISP xrandr --verbose 2>&1 | head -25
           echo "=== SCREEN INFO ==="; sudo -u RDP env XAUTHORITY=/home/RDP/.Xauthority DISPLAY=$DISP xdpyinfo 2>&1 | grep -E 'dimensions|resolution|depth of root|name of display' | head -8
-          echo "=== TEST 1: xrandr --fb 480x270 ==="; sudo -u RDP env XAUTHORITY=/home/RDP/.Xauthority DISPLAY=$DISP xrandr --fb 480x270 2>&1
-          sudo -u RDP env XAUTHORITY=/home/RDP/.Xauthority DISPLAY=$DISP xrandr --current 2>&1 | head -4
-          echo "=== TEST 2: newmode + addmode ==="
-          sudo -u RDP env XAUTHORITY=/home/RDP/.Xauthority DISPLAY=$DISP xrandr --newmode "480x270_60" 9.00 480 512 560 600 270 273 283 290 2>&1
-          OUT=$(sudo -u RDP env XAUTHORITY=/home/RDP/.Xauthority DISPLAY=$DISP xrandr --query 2>&1 | grep ' connected' | head -1 | awk '{print $1}')
-          echo "output=$OUT"
-          sudo -u RDP env XAUTHORITY=/home/RDP/.Xauthority DISPLAY=$DISP xrandr --addmode "$OUT" 480x270_60 2>&1
-          sudo -u RDP env XAUTHORITY=/home/RDP/.Xauthority DISPLAY=$DISP xrandr --output "$OUT" --mode 480x270_60 2>&1
-          echo "=== AFTER ==="; sudo -u RDP env XAUTHORITY=/home/RDP/.Xauthority DISPLAY=$DISP xrandr --current 2>&1 | head -6
+          xr() { sudo -u RDP env XAUTHORITY=/home/RDP/.Xauthority DISPLAY=$DISP xrandr "$@"; }
+          set +e
+          echo "=== TEST 1: --fb only (expected to fail while output is 1920x1080) ==="
+          xr --fb 480x270 2>&1
+          echo "=== TEST 2: newmode + addmode + output mode ==="
+          xr --newmode "480x270_50" 9.00 480 512 560 600 270 273 283 290 2>&1
+          xr --addmode rdp0 480x270_50 2>&1
+          xr --output rdp0 --mode 480x270_50 2>&1
+          echo "--- after test 2 ---"; xr --current 2>&1 | head -5
+          echo "=== TEST 3: output off then --fb ==="
+          xr --output rdp0 --off 2>&1
+          xr --fb 480x270 2>&1
+          echo "--- after test 3 ---"; xr --current 2>&1 | head -5
+          echo "=== TEST 4: mode without newmode (driver may already list scaled modes) ==="
+          xr --output rdp0 --mode 480x270 2>&1
+          echo "=== TEST 5: xrandr --output rdp0 --mode 1920x1080 restore ==="
+          xr --output rdp0 --mode 1920x1080 2>&1
+          xr --current 2>&1 | head -5
+          echo "=== XORG LOG (xrdp driver) ==="
+          sudo tail -25 /home/RDP/.xorgxrdp.10.log 2>/dev/null || sudo ls -la /home/RDP/ | head
+          set -e
           echo "=== SESSION LOG TAIL ==="; sudo tail -5 /home/RDP/.xsession-errors 2>/dev/null; sudo tail -5 /var/log/xrdp-sesman.log 2>/dev/null
       - name: Upload log
         if: always()
