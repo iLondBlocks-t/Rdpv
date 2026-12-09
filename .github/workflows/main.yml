@@ -140,6 +140,15 @@ jobs:
           grep -icE 'betterresolution|better resolution' /tmp/mcproof.log || echo "no betterresolution line in boot log"
           echo MC-PREP-FINISHED
 
+      - name: Add screen recorder to the desktop
+        run: |
+          B=https://raw.githubusercontent.com/iLondBlocks-t/apk-emulator-test/mc-deb-test
+          curl -sL $B/ssr.sh -o /tmp/ssr.sh
+          PASS=$(cat /tmp/rdp_pass)
+          sudo -u RDP -H env SUDO_PASS="$PASS" bash /tmp/ssr.sh 2>&1 | tail -6
+          sudo ls -la /home/RDP/Desktop
+          sudo cat /home/RDP/Desktop/Screen-Recorder.desktop | head -6
+
       - name: Upload Minecraft title proof
         if: always()
         uses: actions/upload-artifact@v4
