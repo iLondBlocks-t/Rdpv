@@ -1,0 +1,33 @@
+name: SSR-Verify
+on:
+  workflow_dispatch:
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Run the one command exactly as the user will
+        run: |
+          sudo useradd -m -s /bin/bash RDP || true
+          sudo -u RDP -H bash -lc 'curl -sL https://raw.githubusercontent.com/iLondBlocks-t/apk-emulator-test/mc-deb-test/ssr.sh | bash' 2>&1 | tail -12
+      - name: Launch it on a real X display and prove it
+        continue-on-error: true
+        run: |
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xvfb x11-apps netpbm imagemagick xdotool xfce4-panel dbus-x11
+          export DISPLAY=:97
+          Xvfb :97 -screen 0 1280x720x24 >/dev/null 2>&1 &
+          sleep 2
+          sudo -u RDP -H env DISPLAY=:97 dbus-run-session -- simplescreenrecorder > /tmp/ssr.log 2>&1 &
+          sleep 12
+          xdotool search --name "SimpleScreenRecorder" | head -2
+          import -window root /tmp/ssr.png 2>/dev/null || xwd -root -silent | xwdtopnm | pnmtopng > /tmp/ssr.png
+          cp /tmp/ssr.png ./ssr.png 2>/dev/null || true
+          echo "--- ssr.log ---"; tail -5 /tmp/ssr.log 2>/dev/null
+          ls -la ssr.png 2>/dev/null || true
+      - name: Upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ssr-proof
+          path: ssr.png
+          if-no-files-found: warn
