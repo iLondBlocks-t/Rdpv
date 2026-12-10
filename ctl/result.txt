@@ -1,9 +1,4 @@
-#id 222
-SH xdotool mousemove 500 300; sleep 0.3; xdotool mousemove 8 -> warped
-
-SHOT j1 -> shot j1 29072 bytes
-SH xdotool key --clearmodifiers F3; sleep 1.5; echo f3sent -> f3sent
-
-SHOT j2 -> shot j2 53144 bytes
-SH xdotool key --clearmodifiers F3; echo f3off -> f3off
-
+#id 223
+SEND /shop -> sent
+SLEEP 7 -> slept 7
+SHOT k1 -> shot k1 25331 bytes
