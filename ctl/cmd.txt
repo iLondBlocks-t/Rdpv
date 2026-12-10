@@ -1,8 +1,17 @@
-#id 30
+#id 31
+SH wc -l < /tmp/mc.log > /tmp/off
 SEND /balance
 SLEEP 2
+SH echo "== /balance =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | cut -c1-200
+SH wc -l < /tmp/mc.log > /tmp/off
 SEND /worth diamond
 SLEEP 2
+SH echo "== /worth diamond =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | cut -c1-200
+SH wc -l < /tmp/mc.log > /tmp/off
 SEND /baltop
 SLEEP 3
-SH grep -a CHAT /tmp/mc.log | tail -14 | cut -c1-200
+SH echo "== /baltop =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | cut -c1-200
+SH wc -l < /tmp/mc.log > /tmp/off
+SEND /ah
+SLEEP 3
+SH echo "== /ah =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | cut -c1-200
