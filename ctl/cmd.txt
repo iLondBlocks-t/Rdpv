@@ -1,2 +1,2 @@
-#id 277
-SH export DISPLAY=:10; export XAUTHORITY=/home/RDP/.Xauthority; echo ---WINLIST---; xdotool search --onlyvisible --name '.*' 2>/dev/null | while read w; do echo "$w | $(xdotool getwindowname $w 2>/dev/null) | pid=$(xdotool getwindowpid $w 2>/dev/null) | geo=$(xdotool getwindowgeometry --shell $w 2>/dev/null | tr '\n' ' ')"; done | head -12; echo ---PS---; ps aux | grep -iE 'mcpel|minecraft|emul|qemu|waydroid|anbox' | grep -v grep | cut -c1-160 | head -8; echo ---DISPLAYS---; ps aux | grep -E 'Xvfb|Xorg' | grep -v grep | cut -c1-120
+#id 278
+SH export DISPLAY=:10; export XAUTHORITY=/home/RDP/.Xauthority; xwd -root -silent > /tmp/root.xwd 2>/dev/null && xwdtopnm /tmp/root.xwd 2>/dev/null | pnmtopng > /tmp/root.png 2>/dev/null; ls -l /tmp/root.png; cp /tmp/root.png /tmp/rootview.png; echo done; ps aux | grep -iE 'mcpel|qemu|emul|waydroid' | grep -v grep | cut -c1-150 | head -6
