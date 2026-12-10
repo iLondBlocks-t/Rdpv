@@ -1,3 +1,2 @@
-#id 271
-SH whoami; id -u; curl -s -o /dev/null -w 'repo:%{http_code}\n' --max-time 20 https://dl.flathub.org/repo/flathub.flatpakrepo
-SH nohup bash -c 'set -x; sudo -n apt-get update -qq; sudo -n DEBIAN_FRONTEND=noninteractive apt-get install -y -qq flatpak; flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo; flatpak install -y --user flathub io.mrarm.mcpelauncher; echo BEDROCK-INSTALL-EXIT=$?' > /tmp/bedrock.log 2>&1 & echo launched
+#id 272
+SH tail -25 /tmp/bedrock.log 2>/dev/null; echo ---; flatpak list 2>/dev/null | head -10; which flatpak
