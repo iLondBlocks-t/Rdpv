@@ -1,19 +1,7 @@
-#id 265
-SH uname -a; echo ---; cat /etc/os-release | head -3; echo - -> Linux runnervm5g69j 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
+#id 266
+SH printf '%s\n' 'import socket,struct,time' 'magic=bytes([0 -> try 0 ERR timed out
+try 1 ERR timed out
+try 2 ERR timed out
 ---
-PRETTY_NAME="Ubuntu 26.04.1 LTS"
-NAME="Ubuntu"
-VERSION_ID="26.04"
----
-/usr/bin/apt-get
-/usr/bin/sudo
-/usr/sbin/xrdp
-/usr/bin/python3
-/usr/bin/curl
----
-/dev/root       145G   61G   84G  42% /
----
-               total        used        free      shared  buff/cache   available
-Mem:          
-SH printf '%s\n' 'import socket,struct,time' 's=socket.socke -> ERR timed out
+TCP-OPEN
 
