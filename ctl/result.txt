@@ -1,12 +1,8 @@
-#id 232
-KEY 4 -> key 4
+#id 233
+KEY Escape -> key Escape
+SLEEP 1 -> slept 1
+KEY 5 -> key 5
 SLEEP 1 -> slept 1
 SEND /worth -> sent
 SLEEP 3 -> slept 3
-SHOT w1 -> shot w1 89832 bytes
-SLEEP 5 -> slept 5
-SEND /shop -> sent
-SLEEP 6 -> slept 6
-CLICK 512,205 -> click 512,205
-SLEEP 4 -> slept 4
-SHOT g1 -> shot g1 54768 bytes
+SHOT w2 -> shot w2 103732 bytes
