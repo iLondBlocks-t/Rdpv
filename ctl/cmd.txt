@@ -1,2 +1,2 @@
-#id 326
-SH IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*"); if [ "$IP" = "100.71.253.58" ]; then cd /home/RDP/fnf && unzip -q -o funkin-linux.bin && rm funkin-linux.bin; ls; find . -maxdepth 2 -type f -perm -u+x | head; ls /tmp/.X11-unix; pgrep -a Xvnc Xorg xrdp-sesman 2>/dev/null | head -3; else echo WRONGBOX; fi
+#id 327
+SH IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*"); if [ "$IP" = "100.71.253.58" ]; then cd /home/RDP/fnf && chmod +x Funkin && (DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1 nohup ./Funkin > /home/RDP/fnf-run.log 2>&1 </dev/null &) ; sleep 45; tail -5 /home/RDP/fnf-run.log; pgrep -a Funkin | cut -c1-80; DISPLAY=:99 xdotool search --onlyvisible --name ".*" getwindowname %@ 2>&1 | head -5; DISPLAY=:99 import -window root /home/RDP/fnf-shot.png 2>&1 | head -2; ls -l /home/RDP/fnf-shot.png; else echo WRONGBOX; fi
