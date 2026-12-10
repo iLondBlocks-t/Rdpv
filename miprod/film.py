@@ -30,7 +30,7 @@ GRADE = {"cam_vignette": True, "cam_vignette_radius": 0.85, "cam_vignette_softne
          "cam_grain_size": 1.0, "cam_contrast": 1.06, "cam_saturation": 1.06,
          "cam_brightness": 1.0, "cam_bloom": True, "cam_bloom_intensity": 0.12,
          "cam_bloom_threshold": 0.72, "cam_bloom_radius": 4.0, "cam_bloom_ratio": 0.5,
-         "cam_bloom_blend": 1.0}
+         "cam_bloom_blend": "#FFFFFF"}
 DOF_ON = {"cam_dof": True, "cam_dof_range": 26.0, "cam_dof_blur_size": 3.0, "cam_dof_bias": 0.2}
 DOF_OFF = {"cam_dof": False}
 
@@ -347,6 +347,7 @@ def add_audio_and_title(b, ids):
 
 
 def render_stills(b, ids):
+    os.makedirs(M.p("stills"), exist_ok=True)
     frames = [20, 150, 260, 350, 400, 480, 600, 760, 880]
     for f in frames:
         try:
@@ -376,6 +377,7 @@ def main():
         render_stills(b, ids)
     if MODE == "movie":
         a, z = RANGE if RANGE else (0, END)
+        os.makedirs(M.p("video"), exist_ok=True)
         name = "seg_%04d_%04d.mp4" % (a, z) if RANGE else "FINAL_CINEMATIC.mp4"
         t0 = time.time()
         b.call("export_movie", {"path": M.p("video", name), "overwrite": True,
