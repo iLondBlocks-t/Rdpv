@@ -138,7 +138,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force C:\Dev\out | Out-Null
           Get-ChildItem "$env:APPDATA\Mine-imator" -ErrorAction SilentlyContinue | Select-Object Name,Length | Out-String | Write-Host
-          foreach ($p in @("$env:APPDATA\Mine-imator\log.txt", "$env:APPDATA\Mine-imator\log.log", "$env:APPDATA\Mine-imator\crash.txt")) {
+          foreach ($p in @("C:\MI\bin\Data\log.txt", "$env:APPDATA\Mine-imator\log.txt", "$env:APPDATA\Mine-imator\crash.txt")) {
             if (Test-Path $p) { Copy-Item $p ('C:\Dev\out\app-' + (Split-Path $p -Leaf)) -Force; "copied $p" }
           }
 
