@@ -1,10 +1,7 @@
-#id 274
-SH echo ==FLATPAK==; tail -6 /tmp/bedrock.log; echo ==APK==; -> ==FLATPAK==
-Installing 8/8… ██████████████████▏   91%  123.3 MB/s
-Installing 8/8… ████████████████████ 100%  135.1 MB/s
-Installing 8/8… ████████████████████ 100%  67.5 MB/s
-Installation complete.
-+ echo FLATPAK-EXIT=0
-FLATPAK-EXIT=0
-==APK==
-https://download1591.mediafire.com/4vkag0pxndjgX4K8wh3LiN0SOpaUoTHm5IebhBS_kNSLMQt73y1hYrmb_PIDv-u7ILqQZkxsrUc4ZQmdXumgpDfj3-zWYm1Z7dtBpfv2tjDlD2ORLveCV_gmczo-
+#id 275
+SH ls -l /tmp/mcpe014.apk 2>/dev/null; tail -3 /tmp/apk.log; -> -rw-rw-r-- 1 RDP RDP 22861346 Dec 10 15:56 /tmp/mcpe014.apk
+https://download1591.mediafire.com/4vkag0pxndjgX4K8wh3LiN0SOpaUoTHm5IebhBS_kNSLMQt73y1hYrmb_PIDv-u7ILqQZkxsrUc4ZQmdXumgpDfj3-zWYm1Z7dtBpfv2tjDlD2ORLveCV_gmczo-O1JKqcsyzEyeAQ8b2_andUGhkD8pfwdcZNvz0Ut-u-rw-rw-r-- 1 RDP RDP 22861346 Dec 10 15:56 /tmp/mcpe014.apk
+---DISPLAY---
+X10
+X99
+9437 /usr/lib/xorg/Xorg :10 -auth .Xauthority -config xrdp
