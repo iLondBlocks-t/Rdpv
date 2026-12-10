@@ -1,7 +1,4 @@
-#id 45
-CLICK 512,202
-SLEEP 3
-SHOT chk2
-SEND /shop
+#id 46
+SEND /rtp
 SLEEP 4
-SHOT shop5
+SHOT rtp1
