@@ -1,13 +1,8 @@
-#id 229
-MOVE 458,225 -> move
+#id 230
+KEY Escape -> key Escape
 SLEEP 1 -> slept 1
-SHOT b1 -> shot b1 64327 bytes
-MOVE 393,153 -> move
-SLEEP 1 -> slept 1
-SHOT b2 -> shot b2 69253 bytes
-MOVE 360,225 -> move
-SLEEP 1 -> slept 1
-SHOT b3 -> shot b3 66797 bytes
-MOVE 458,153 -> move
-SLEEP 1 -> slept 1
-SHOT b4 -> shot b4 66516 bytes
+SEND /shop -> sent
+SLEEP 6 -> slept 6
+CLICK 584,205 -> click 584,205
+SLEEP 4 -> slept 4
+SHOT sh1 -> shot sh1 52634 bytes
