@@ -1,12 +1,30 @@
-#id 30
+#id 31
 SEND /balance -> sent
 SLEEP 2 -> slept 2
+SH echo "== /balance =="; sed -n "$(( $(cat /tmp/off) + 1 )) -> == /balance ==
+.Meravel_0 got killed by +zmb9_tlm
+CELESTIAL +dream3rab » .ONERX55 وش صااار
+.SuperLion121800 met an unfortunate end.
+
 SEND /worth diamond -> sent
 SLEEP 2 -> slept 2
+SH echo "== /worth diamond =="; sed -n "$(( $(cat /tmp/off)  -> == /worth diamond ==
++itz7nboro is no longer with us.
+This item cannot be sold.
+
 SEND /baltop -> sent
 SLEEP 3 -> slept 3
-SH grep -a CHAT /tmp/mc.log | tail -14 | cut -c1-200 -> [10:10:45] [Render thread/INFO]: [System] [CHAT] +7Vortx » مين يبيع بلاست بروتكشن يرسلي تيبي
-[10:10:45] [Render thread/INFO]: [System] [CHAT] .OrSentier651384 » +salsealy يلااا كلب خرا عليك
-[10:10:46] [Render thread/INFO]: [System] [CHAT] This command is not available.
-[10:10:48] [Render thread/INFO]: [System] [CHAT] +mechaoui » سواني
-[10:10:48] [Render thread/INFO]: [System] [CHAT] +anes6783gf go
+SH echo "== /baltop =="; sed -n "$(( $(cat /tmp/off) + 1 )), -> == /baltop ==
++anes6783gf met an unfortunate end.
++wqwqdsadassfs died.
+This command is not available.
++eagle » اي ابيع بس اطيني كل التوتمات
+VIP +kyanbasman » .SaltyBirch4576 accpet
+
+SEND /ah -> sent
+SLEEP 3 -> slept 3
+SH echo "== /ah =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" -> == /ah ==
+CELESTIAL +dream3rab » NoLimitDettol نصي
+Moaaz159e » الي يبي بيس يرسلي بسرعه tpa
+CELESTIAL +salsealy » شباب ببيع رتب بفلوس من اللعبه اليبي رتبه يبعت تيبي ومسموح المقايضه
+
