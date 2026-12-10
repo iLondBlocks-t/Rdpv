@@ -1,5 +1,3 @@
-#id 14
-SH grep -a 'Queue' /tmp/mc.log | tail -3 -> [09:37:05] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 199 of 210 for survival. Estimated wait: 2h 37m
-[09:37:15] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 198 of 217 for survival. Estimated wait: --
-[09:37:25] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 195 of 218 for survival. Estimated wait: 1h 44m
+#id 15
+SH grep -a Queue /tmp/mc.log | tail -1 -> [09:37:45] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 191 of 220 for survival. Estimated wait: 10m 31s
 
