@@ -1,21 +1,9 @@
 #id 288
-SH export DISPLAY=:10; flatpak list --app --columns=applicat -> io.mrarm.mcpelauncher	v1.8.8
-LOG:
+SH export DISPLAY=:10; flatpak list --app --columns=applicat -> LOG:
 nohup: failed to run command '/home/RDP/bedrock.sh': No such file or directory
 WINS:
-
-
-
-
-
-
-
-
-
-
-
-
 K288-DONE
+bash: line 1: flatpak: command not found
 ls: cannot access '/home/RDP/bedrock.sh': No such file or directory
 ls: cannot access '/tmp/b.png': No such file or directory
 
