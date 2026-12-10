@@ -1,2 +1,2 @@
-#id 284
-SH pkill -9 -f farmctl.py; pkill -9 -f sup.sh; pkill -9 -f 'while true'; sleep 1; ps aux | grep -c 'farmctl.py'; echo killed
+#id 285
+SH hostname; flatpak list --app --columns=application,version 2>/dev/null; ls -l ~/bedrock.sh 2>/dev/null; echo VERIFY2-DONE
