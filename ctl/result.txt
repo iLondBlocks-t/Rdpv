@@ -1,2 +1,8 @@
-#id 38
-SHOT s38 -> shot s38 101961 bytes
+#id 39
+KEY Escape -> key Escape
+SLEEP 1 -> slept 1
+SEND /shop -> sent
+SLEEP 2 -> slept 2
+CLICK 548,206 -> click 548,206
+SLEEP 2 -> slept 2
+SHOT food -> shot food 304628 bytes
