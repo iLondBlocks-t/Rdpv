@@ -1,2 +1,4 @@
-#id 279
-SH ps aux | grep -iE 'mcpel|qemu|emul|waydroid|minecraft' | grep -v grep | cut -c1-140 | head -8; echo ---; ls ~/.var/app/io.mrarm.mcpelauncher/data 2>/dev/null | head; echo ---LOG---; tail -20 /tmp/mcpel.log
+#id 280
+SH export DISPLAY=:10; export XAUTHORITY=/home/RDP/.Xauthority; for w in $(xdotool search --name 'Minecraft' 2>/dev/null); do echo "WIN $w $(xdotool getwindowname $w)"; done; echo ---; for w in $(xdotool search --name 'Minecraft' 2>/dev/null | head -1); do xdotool windowmove $w 0 0; xdotool windowsize $w 1024 576; xdotool windowraise $w; xdotool windowactivate $w; done; sleep 2; echo moved
+SLEEP 1
+SHOT bed2
