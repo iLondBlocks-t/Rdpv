@@ -1,6 +1,4 @@
 #id 283
-SH hostname; flatpak list --app --columns=application,versio -> runnervm5g69j
-io.mrarm.mcpelauncher	v1.8.8
-io.mrarm.mcpelauncher
+SH hostname; flatpak list --app --columns=application,versio -> ip-10-0-143-232
 VERIFY-DONE
 
