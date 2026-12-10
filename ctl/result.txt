@@ -1,4 +1,9 @@
-#id 263
-KEY Escape -> key Escape
+#id 264
+SH xdotool mousemove 512 397 click 1; sleep 2; echo disc -> disc
+
 SLEEP 2 -> slept 2
-SHOT pm1 -> shot pm1 260115 bytes
+SHOT dc1 -> shot dc1 160477 bytes
+SH grep -iE 'Disconnected|Stopping|kicked' /home/RDP/mc-proo -> [13:48:46] [Render thread/INFO]: Stopping worker threads
+[13:48:46] [Render thread/INFO]: Stopping worker threads
+[13:58:07] [Render thread/INFO]: Stopping worker threads
+
