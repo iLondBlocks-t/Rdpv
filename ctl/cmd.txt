@@ -1,8 +1,8 @@
-#id 206
-CLICK 510,204
-SLEEP 1
-SHOT s5a
+#id 207
+SEND /login azertyui
+SLEEP 9
+SHOT s6
 SEND /server survival
-SLEEP 12
-SHOT s5
-SH tail -4 /tmp/mc.log
+SLEEP 14
+SHOT s7
+SH grep -a CHAT /tmp/mc.log | tail -5
