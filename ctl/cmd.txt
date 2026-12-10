@@ -1,6 +1,4 @@
-#id 202
-SEND /server survival
-SLEEP 14
-SHOT s2
-SLEEP 2
-SH tail -3 /tmp/mc.log
+#id 203
+SH xdotool getdisplaygeometry; W=$(xdotool search --name 'Minecraft'|head -1); xdotool getwindowgeometry $W
+SH curl -sfL https://raw.githubusercontent.com/iLondBlocks-t/Rdpv/main/scripts/farmctl.py -o /home/RDP/farmctl.py && grep -c 'Back to Game' /home/RDP/farmctl.py
+SH (sleep 8; pkill -f '/home/RDP/farmctl.py') >/dev/null 2>&1 & echo restart-queued
