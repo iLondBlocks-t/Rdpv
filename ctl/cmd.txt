@@ -1,2 +1,2 @@
-#id 2
-SH L=$HOME/.minecraft/logs/latest.log; grep -aiE 'Loading [0-9]+ mods|baritone|litematica|malilib|printer|sodium' $L | head -20; echo ---; grep -aiE 'error|exception|failed|incompatible' $L | head -12; echo ---; tail -6 $L
+#id 3
+SH echo "== boot.log =="; tail -25 /tmp/boot.log 2>/dev/null || echo "no boot.log"; echo "== mc-proof =="; ls -l $HOME/mc-proof | head -12; echo "== java =="; java -version 2>&1 | head -3
