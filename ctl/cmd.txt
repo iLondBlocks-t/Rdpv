@@ -1,3 +1,4 @@
-#id 251
-SH for i in 1 2 3; do xdotool mousemove 437 425 click 3; sleep 0.3; xdotool mousemove 545 176 click 3; sleep 0.3; xdotool keydown shift; xdotool mousemove 656 190 click 1; xdotool keyup shift; sleep 0.5; done; echo craft-test-done
-SHOT craft2
+#id 252
+KEY e
+SLEEP 1
+SHOT chop3
