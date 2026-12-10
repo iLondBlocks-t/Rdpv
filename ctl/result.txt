@@ -1,7 +1,10 @@
-#id 256
-KEY 1 -> key 1
-SLEEP 1 -> slept 1
-SH xdotool mousemove 512 288 click 3; sleep 0.5; xdotool mou -> clicked
+#id 257
+SH xdotool mousemove 512 205; sleep 1.2; echo h1 -> h1
 
-SLEEP 2 -> slept 2
-SHOT lob1 -> shot lob1 173288 bytes
+SHOT hov1 -> shot hov1 157404 bytes
+SH xdotool mousemove 585 205; sleep 1.2; echo h2 -> h2
+
+SHOT hov2 -> shot hov2 152543 bytes
+SH xdotool mousemove 512 247; sleep 1.2; echo h3 -> h3
+
+SHOT hov3 -> shot hov3 159740 bytes
