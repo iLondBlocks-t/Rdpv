@@ -1,7 +1,8 @@
-#id 237
-KEY Escape
-SLEEP 1
-SEND #mine birch_log 40
-SLEEP 90
-SHOT n1
-SH grep -ai 'baritone' /tmp/mc.log | tail -2
+#id 238
+SEND #help mine
+SLEEP 5
+SHOT p1
+SEND #mine minecraft:birch_log 40
+SLEEP 45
+SHOT p2
+SH grep -ai 'baritone' /tmp/mc.log | tail -3
