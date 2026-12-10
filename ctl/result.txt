@@ -1,5 +1,9 @@
-#id 241
-SH for c in "363 425 1" "540 197 3" "363 425 1" "648 223 1"  -> crafted
+#id 242
+KEY Escape -> key Escape
+SLEEP 1 -> slept 1
+KEY e -> key e
+SLEEP 1 -> slept 1
+SH for i in $(seq 40); do xdotool mousemove 363 425 click 3; -> planks-done
 
 SLEEP 1 -> slept 1
-SHOT c1 -> shot c1 75554 bytes
+SHOT c2 -> shot c2 72907 bytes
