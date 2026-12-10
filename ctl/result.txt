@@ -1,9 +1,19 @@
-#id 264
-SH xdotool mousemove 512 397 click 1; sleep 2; echo disc -> disc
-
-SLEEP 2 -> slept 2
-SHOT dc1 -> shot dc1 160477 bytes
-SH grep -iE 'Disconnected|Stopping|kicked' /home/RDP/mc-proo -> [13:48:46] [Render thread/INFO]: Stopping worker threads
-[13:48:46] [Render thread/INFO]: Stopping worker threads
-[13:58:07] [Render thread/INFO]: Stopping worker threads
+#id 265
+SH uname -a; echo ---; cat /etc/os-release | head -3; echo - -> Linux runnervm5g69j 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
+---
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+---
+/usr/bin/apt-get
+/usr/bin/sudo
+/usr/sbin/xrdp
+/usr/bin/python3
+/usr/bin/curl
+---
+/dev/root       145G   61G   84G  42% /
+---
+               total        used        free      shared  buff/cache   available
+Mem:          
+SH printf '%s\n' 'import socket,struct,time' 's=socket.socke -> ERR timed out
 
