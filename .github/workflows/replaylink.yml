@@ -1,0 +1,13 @@
+name: replay-link-test
+on:
+  workflow_dispatch:
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch the replay exactly as the session will
+        run: |
+          mkdir -p /tmp/rr
+          curl -fsSL -H 'Cookie: accountToken=fkol4A6FIBF2qEj5kJEykNtZrQmglwfJ' -o /tmp/rr/r.mcpr 'https://store10.gofile.io/download/web/83d24b8e-960d-42a5-8f5c-88a6f705b303/%D9%A2%D9%A0%D9%A2%D9%A6_%D9%A1%D9%A2_%D9%A1%D9%A0_%D9%A0%D9%A1_%D9%A0%D9%A5_%D9%A2%D9%A1.mcpr' -w 'http=%{http_code} size=%{size_download}\n'
+          ls -l /tmp/rr/r.mcpr
+          python3 -c "import zipfile,json; z=zipfile.ZipFile('/tmp/rr/r.mcpr'); print('entries', len(z.namelist())); m=json.loads(z.read('metaData.json')); print('mcversion', m['mcversion'], 'gen', m['generator'])"
