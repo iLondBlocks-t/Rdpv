@@ -1,2 +1,2 @@
-#id 3
-SH echo "== boot.log =="; tail -25 /tmp/boot.log 2>/dev/null || echo "no boot.log"; echo "== mc-proof =="; ls -l $HOME/mc-proof | head -12; echo "== java =="; java -version 2>&1 | head -3
+#id 4
+SH L=$(ls -1t /home/RDP/.minecraft/logs/*.log 2>/dev/null | head -1); echo "LOG=$L"; ls /home/RDP/.minecraft/logs 2>/dev/null | head -3; echo "== exc =="; grep -aE 'Exception|Caused by|ERROR|WARN.*mod' /tmp/boot.log | head -12; echo "== load =="; grep -aE 'Loading [0-9]+ mods|Loading Minecraft|Baritone|Litematica|printer' /tmp/boot.log | head -14
