@@ -1,2 +1,3 @@
-#id 14
-SH grep -a 'Queue' /tmp/mc.log | tail -3
+#id 15
+SH pkill -f 'afk[L]oop'; setsid nohup bash -c 'while true; do sleep 140; W=$(xdotool search --name Minecraft 2>/dev/null | head -1); if [ -n "$W" ]; then xdotool windowactivate --sync $W 2>/dev/null; xdotool mousemove_relative -- 3 1; sleep 1; xdotool mousemove_relative -- -3 -1; fi; done' > /tmp/afkloop.log 2>&1 & sleep 2; pgrep -af 'afk[L]oop' | head -2
+SH grep -a Queue /tmp/mc.log | tail -1
