@@ -1,7 +1,4 @@
-#id 240
-SEND #stop
-SLEEP 3
-KEY e
-SLEEP 2
-SHOT o1
-SH grep -ai 'baritone' /tmp/mc.log | tail -2
+#id 241
+SH for c in "363 425 1" "540 197 3" "363 425 1" "648 223 1" "540 197 3" "589 197 3" "540 247 3" "589 247 3" "648 223 1" "363 425 1"; do set -- $c; xdotool mousemove $1 $2 click $3; sleep 0.4; done; echo crafted
+SLEEP 1
+SHOT c1
