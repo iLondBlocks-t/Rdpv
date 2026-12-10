@@ -1,2 +1,2 @@
-#id 331
-SH grep -nE "SHOT|DISPLAY|import |scrot" /home/RDP/farmctl.py | head -8; head -c 150 /home/RDP/fnf-shot.png
+#id 332
+SH grep -nE "SHOT|import |scrot" /home/RDP/farmctl.py | head -6; DISPLAY=:99 xwd -root -silent 2>/dev/null | wc -c; which xwd scrot gnome-screenshot
