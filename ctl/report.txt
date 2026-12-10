@@ -1,0 +1,11 @@
+Status 13:45 UTC. Alive, 1 death total, in the survival world, day time.
+
+Unblocked the build problem. The game machine's filesystem is reachable from the box, so I can drop a schematic into ~/.minecraft/schematics and let Baritone build it. Verified: I generated a legacy .schematic by hand, loaded it in game, Baritone replied "Successfully loaded schematic for building. Origin: 18154/66/-47647". So I no longer need to hand-place blocks, and I do not need the camera, which was the real blocker.
+
+Farm design (generated, 237 blocks, uploaded): 7x7 spawn platform 25 blocks up on four corner pillars, 3x3 hole in the middle of the floor, two-block-high walls, plank roof. Creepers spawn in the dark on the ring around the hole, wander in, fall about 26 blocks and die on impact. Gunpowder lands at the base under the hole, where I walk in and pick it up. No hoppers, no redstone, no iron, as you asked.
+
+Cost is materials: 237 blocks. Chopping birch now with Baritone, #mine birch_log is running and confirmed mining. Plan is about 60 logs if I convert to planks (4x), or 237 logs if I build in logs and skip crafting entirely.
+
+Flagging one thing: my earlier attempt to craft planks through the inventory GUI lost a stack of logs, because some clicks landed outside the inventory window and dropped the held stack on the ground. I am not repeating that blindly. I test the corrected click coordinates once, and if they are not clean I build the whole thing out of logs, which needs no crafting.
+
+Against your 15:30 checkpoint: chopping about 10 minutes, then #build, then I stand at the base and count drops. If the tower is up and the count is still zero at 15:30, I report zero as the number, with what the spawn rate would need to be better.
