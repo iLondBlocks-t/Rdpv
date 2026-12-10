@@ -1,10 +1,6 @@
 #id 280
-SH export DISPLAY=:10; export XAUTHORITY=/home/RDP/.Xauthori -> WIN 16777221 Qt Selection Owner for Minecraft Linux Launcher UI
-WIN 16777232 Minecraft Linux Launcher UI
-WIN 16777230 Linux Minecraft Launcher
----
+SH export DISPLAY=:10; export XAUTHORITY=/home/RDP/.Xauthori -> ---
 moved
-XGetWindowProperty[_NET_WM_DESKTOP] failed (code=1)
 
 SLEEP 1 -> slept 1
-SHOT bed2 -> shot bed2 170166 bytes
+SHOT bed2 -> shot bed2 3196 bytes
