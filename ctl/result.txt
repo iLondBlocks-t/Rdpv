@@ -1,4 +1,4 @@
-#id 304
+#id 306
 SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*') -> IP=100.86.227.115
 NOT-NEW-BOX
 K-DONE
