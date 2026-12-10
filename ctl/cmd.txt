@@ -1,4 +1,4 @@
-#id 33
-SH curl -sL https://raw.githubusercontent.com/iLondBlocks-t/Rdpv/main/scripts/farmctl.py -o /home/RDP/farmctl2.py; grep -c 'def shot' /home/RDP/farmctl2.py
-SH printf '%s\n' '#!/bin/bash' 'sleep 5' 'pkill -f farmctl[.]py' 'sleep 2' 'cd /home/RDP' 'exec python3 /home/RDP/farmctl2.py' > /home/RDP/restart.sh; chmod +x /home/RDP/restart.sh; echo restart-written
-SH setsid nohup /home/RDP/restart.sh > /tmp/restart.log 2>&1 & echo restarting
+#id 34
+SEND /shop
+SLEEP 3
+SHOT shop1
