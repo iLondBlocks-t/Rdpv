@@ -1,2 +1,2 @@
-#id 4020
+#id 4021
 SH IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*"); if [ "$IP" = "100.117.27.64" ]; then cd /home/RDP/fnf && unzip -q -o funkin-linux.bin && rm funkin-linux.bin; chmod +x Funkin; echo e2b498eae5d467b5 | sudo -S DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libvlc5 vlc-plugin-base imagemagick > /home/RDP/apt.log 2>&1; echo APT=$?; ldd Funkin | grep -c "not found"; else echo WRONGBOX $IP; fi
