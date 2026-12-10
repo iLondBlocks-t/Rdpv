@@ -1,2 +1,2 @@
-#id 292
-SH grep -oE 'href="[^"]+\.apk"' /tmp/ar.html | tail -12; echo ---; grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)*[^"<>]*\.apk' /tmp/ar.html | sort -uV | tail -12; echo K292-DONE
+#id 293
+SH flatpak remote-info --user flathub io.mrarm.mcpelauncher 2>&1 | head -14; echo ---; flatpak info --user io.mrarm.mcpelauncher 2>&1 | head -8; echo ---; df -h /home | tail -1; echo ---; command -v apksigner aapt openssl unzip; echo K293-DONE
