@@ -1,8 +1,6 @@
-#id 260
-SH find /home/RDP -maxdepth 4 -name 'latest.log' 2>/dev/null -> /home/RDP/mc-proof/logs/latest.log
----
-/home/RDP/.minecraft/logs
-/home/RDP/.nvm/.git/logs
-/home/RDP/mc-proof/logs
----
-RDP        10969  112  9.1 7844228 1498868 ?     Ssl  11:30 161:52 java -Xmx3G -Xms512m -Djava.library.path=/home/RDP/mc-proof/natives -Djna.tmpdir=/home/RDP/mc-proof/natives -Dfabric.gameJarPath=/home/RDP/.minecraft/versions/1.21.3/1.21.3.jar -cp /home/RDP/.minecraft/libraries/com
+#id 261
+SH grep -iE 'kicked|disconnect|lost connection|timed out|Int -> [13:54:37] [Render thread/INFO]: [System] [CHAT] +Its_RostX has made the advancement [Diamonds!]
+[13:54:38] [Render thread/INFO]: [System] [CHAT]  +saad0 joined the lobby!
+[13:54:38] [Render thread/INFO]: [System] [CHAT] +younjsa » ريييست ربي يهديك كبر حجم السيرفر
+[13:54:40] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 409 of 441 for survival. Estimated wait: 2h 11m
+[13:54:43] [R
