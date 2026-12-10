@@ -1,12 +1,12 @@
-#id 57
-KEY Escape
+#id 58
+CLICK 512,497
+SLEEP 3
+SHOT g1
+KEY t
 SLEEP 1
-KEY Escape
+TYPE /rtp
 SLEEP 1
-KEY Escape
-SLEEP 2
-SH wc -l < /tmp/mc.log > /tmp/off
-SEND /rtp
-SLEEP 6
-SH sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-160
-SHOT rtp5
+SHOT g2
+KEY Return
+SLEEP 5
+SHOT g3
