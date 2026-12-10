@@ -1,3 +1,2 @@
-#id 1
-SH echo alive; date -u; pgrep -af Xvfb | head -2; ls -l /tmp/xvfb.log; tail -3 /tmp/xvfb.log
-SHOT
+#id 2
+SH L=$HOME/.minecraft/logs/latest.log; grep -aiE 'Loading [0-9]+ mods|baritone|litematica|malilib|printer|sodium' $L | head -20; echo ---; grep -aiE 'error|exception|failed|incompatible' $L | head -12; echo ---; tail -6 $L
