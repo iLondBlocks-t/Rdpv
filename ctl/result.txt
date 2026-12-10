@@ -1,5 +1,12 @@
 #id 297
-SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*') -> IP=100.86.227.115
-NOT-NEW-BOX
+SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*') -> IP=100.71.253.58
+bash: line 1: flatpak: command not found
+HEAD1:
+HTTP/2 403 
+content-type: text/html; charset=UTF-8
+content-length: 5132
+HEAD2:
+apkcombo:000 0 https://apkcombo.app/minecraft/com.mojang.minecraftpe/download/apk
 K297-DONE
+curl: (6) Could not resolve host: apkcombo.app
 
