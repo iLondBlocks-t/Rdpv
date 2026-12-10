@@ -1,8 +1,7 @@
-#id 233
-KEY Escape -> key Escape
-SLEEP 1 -> slept 1
-KEY 5 -> key 5
-SLEEP 1 -> slept 1
-SEND /worth -> sent
-SLEEP 3 -> slept 3
-SHOT w2 -> shot w2 103732 bytes
+#id 234
+SEND #mine stone 32 -> sent
+SLEEP 50 -> slept 50
+SHOT m1 -> shot m1 57948 bytes
+SH grep -ai 'baritone' /tmp/mc.log | tail -3 -> [13:08:19] [ForkJoinPool.commonPool-worker-17/INFO]: [STDOUT]: Saving region 0,0 to disk /home/RDP/.minecraft/baritone/crack.restcraft.net:25566/minecraft/spawn_384/cache
+[13:08:19] [ForkJoinPool.commonPool-worker-18/INFO]: [STDOUT]: Saving region -1,-1 to disk /home/RDP/.minecraft/baritone/crack.restcraft.net:25566/minecraft/spawn_384/cache
+[13:17:54] [Render thread/INFO]: [CHAT] [Baritone] Death
