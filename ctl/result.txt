@@ -1,5 +1,6 @@
-#id 215
-SH grep -ai 'position\|queue\|Welcome\|teleport\|joined' /tm -> [12:47:19] [Render thread/INFO]: [System] [CHAT]  .ss7575ss joined the lobby!
-[12:47:20] [Render thread/INFO]: [System] [CHAT]  +_ruomn_ii joined the lobby!
-[12:47:20] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 30 of 411 for survival. Estimated wait: 2m 5s
-
+#id 216
+SH grep -ai 'position\|queue\|Welcome to\|teleport\|survival -> [12:57:27] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 5 of 423 for survival. Estimated wait: 13s
+[12:57:38] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 2 of 416 for survival. Estimated wait: 5s
+[12:57:48] [Render thread/INFO]: [System] [CHAT] [Queue] Sending you to survival...
+[12:58:01] [Render thread/INFO]: [System] [CHAT] \nSURVIVAL » Need help, found a bu
+SHOT q6 -> shot q6 337522 bytes
