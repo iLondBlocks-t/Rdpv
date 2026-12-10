@@ -1,2 +1,2 @@
-#id 342
-SH export DISPLAY=:99; W=$(xdotool search --name "Friday Night" | head -1); echo W=$W; xwininfo -id $W 2>&1 | grep -E "Map State|Width|Height|Absolute"; xwd -id $W -silent | convert xwd:- -format "winmean=%[mean]" info:; echo; (glxinfo -B 2>&1 | grep -E "renderer|direct|Error" | head -3); ps -eo cmd | grep -E "^Xvfb|Xorg|Xvnc" | head -3 | cut -c1-120
+#id 343
+SH pkill Funkin; sleep 2; cd /home/RDP/fnf; (DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1 MESA_GL_VERSION_OVERRIDE=4.5 MESA_GLSL_VERSION_OVERRIDE=450 nohup ./Funkin > /home/RDP/fnf-run.log 2>&1 </dev/null &); sleep 50; DISPLAY=:99 xwd -root -silent | convert xwd:- -format "mean=%[mean] " info:; echo; grep -iE "error|shader|fail|glsl" /home/RDP/fnf-run.log | head -6 | cut -c1-220; tail -2 /home/RDP/fnf-run.log | cut -c1-160
