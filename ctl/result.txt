@@ -1,19 +1,7 @@
-#id 276
-SH flatpak list --app --columns=application,version 2>/dev/n -> io.mrarm.mcpelauncher	v1.8.8
----
----WIN---
-xfsettingsd
-xfce4-panel
-xfwm4
-xfdesktop
-Xfwm4
-xfsettingsd
-Xfdesktop Manager Selection
-wrapper-2.0
-wrapper-2.0
-xfdesktop
-
-(mcpelauncher-ui-qt:2): dbind-WARNING **: 15:59:15.409: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: org.freedesktop.DBus.Error.ServiceUnknown
-
-SLEEP 2 -> slept 2
-SHOT bed1 -> shot bed1 161275 bytes
+#id 277
+SH export DISPLAY=:10; export XAUTHORITY=/home/RDP/.Xauthori -> ---WINLIST---
+545 |  | pid= | geo=WINDOW=545 X=0 Y=0 WIDTH=1920 HEIGHT=1080 SCREEN=0 
+12589410 |  | pid= | geo=WINDOW=12589410 X=0 Y=0 WIDTH=1920 HEIGHT=1080 SCREEN=0 
+12589721 |  | pid= | geo=WINDOW=12589721 X=0 Y=27 WIDTH=828 HEIGHT=517 SCREEN=0 
+12591930 |  | pid= | geo=WINDOW=12591930 X=828 Y=27 WIDTH=828 HEIGHT=517 SCREEN=0 
+12597563 |  | pid= | geo=WINDOW=12597563 X=0 Y=544 WIDTH=828 HEIGHT=
