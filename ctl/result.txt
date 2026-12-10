@@ -1,6 +1,7 @@
-#id 44
-KEY Escape -> key Escape
-SLEEP 2 -> slept 2
+#id 45
+CLICK 512,202 -> click 512,202
+SLEEP 3 -> slept 3
+SHOT chk2 -> shot chk2 317772 bytes
 SEND /shop -> sent
 SLEEP 4 -> slept 4
-SHOT shop4 -> shot shop4 244659 bytes
+SHOT shop5 -> shot shop5 320360 bytes
