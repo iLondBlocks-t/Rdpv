@@ -1,2 +1,2 @@
-#id 340
-SH DISPLAY=:99 xwd -root -silent | convert xwd:- -resize 800x -quality 70 /home/RDP/s.jpg; wc -c /home/RDP/s.jpg; echo B64START; base64 -w0 /home/RDP/s.jpg; echo; echo B64END
+#id 341
+SH pgrep -a Funkin | cut -c1-40; DISPLAY=:99 xwd -root -silent | convert xwd:- -format "mean=%[mean] size=%wx%h" info:; DISPLAY=:99 xdotool search --name Funkin | head -2; tail -3 /home/RDP/fnf-run.log | cut -c1-200; ls /home/RDP/*.py /home/RDP/*.sh 2>/dev/null
