@@ -287,9 +287,10 @@ def add_audio_and_title(b, ids):
         t = b.call("create_object", {"type": "text", "name": "Title"})
         tid = t.get("id")
         b.call("set_object_settings", {"id": tid, "settings": {"text": "COLOSSUS AT DAWN"}})
-        b.call("set_values", {"id": tid, "frame": 700, "values": dict(vec(30.0, 33.0, 24.0), alpha=0.0,
-                                                                      rot_z=90.0, sca_x=1.6, sca_y=1.6, sca_z=1.6)})
-        b.call("set_values", {"id": tid, "frame": 790, "values": {"alpha": 1.0}})
+        b.call("set_values", {"id": tid, "frame": 0, "values": dict(vec(30.0, 33.0, 24.0), alpha=0.0,
+                                                                    rot_z=90.0, sca_x=1.6, sca_y=1.6, sca_z=1.6)})
+        b.call("set_values", {"id": tid, "frame": 780, "values": {"alpha": 0.0}})
+        b.call("set_values", {"id": tid, "frame": 830, "values": {"alpha": 1.0}})
         M.log("title:", tid)
     except Exception as e:
         M.log("title failed:", e)
