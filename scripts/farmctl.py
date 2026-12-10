@@ -71,8 +71,12 @@ def handle(line):
         return "typed"
     if cmd == "SEND":
         focus()
-        sh("xdotool key --clearmodifiers t; sleep 0.5; xdotool type --delay 45 --clearmodifiers %s; sleep 0.4; xdotool key Return" % json_quote(arg))
+        sh("for i in 1 2 3; do xdotool key --clearmodifiers Escape; sleep 0.35; done; sleep 0.4; xdotool key --clearmodifiers t; sleep 0.6; xdotool type --delay 50 --clearmodifiers %s; sleep 0.5; xdotool key Return" % json_quote(arg))
         return "sent"
+    if cmd == "RESET":
+        focus()
+        sh("for i in 1 2 3; do xdotool key --clearmodifiers Escape; sleep 0.35; done; echo reset")
+        return "reset"
     if cmd == "KEY":
         focus()
         sh("xdotool key --clearmodifiers %s" % arg)
