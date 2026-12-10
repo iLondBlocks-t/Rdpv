@@ -1,9 +1,8 @@
-#id 290
-SH echo APKS:; find /home/RDP -maxdepth 5 -iname '*.apk' -pr -> APKS:
-VERS:
-SCRIPTS:
-X:
-X99
-2
-K290-DONE
+#id 291
+SH command -v curl wget aria2c; curl -sS -o /tmp/am.html -w  -> /usr/bin/curl
+/usr/bin/wget
+/usr/bin/aria2c
+APKMIRROR:403 5141
+ARCHIVE:200 189589
+K291-DONE
 
