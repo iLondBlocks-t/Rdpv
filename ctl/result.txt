@@ -1,9 +1,5 @@
-#id 329
-SH IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*") -> source/Main.hx:207: hxcpp_debug_server is disabled! This build does not support debugging.
-source/Main.hx:162:  HXVLC  LibVLC instance initialized!
-source/funkin/Conductor.hx:899:  CONDUCTOR  Done mapping single time change to 102 BPM
-source/funkin/ui/title/TitleState.hx:190: Opening Attract state in 37.5 seconds...
-11947 ./Funkin
+#id 332
+SH grep -nE "SHOT|import |scrot" /home/RDP/farmctl.py | head -> 2362475
+/usr/bin/xwd
+grep: /home/RDP/farmctl.py: No such file or directory
 
-Friday Night Funkin'
--rw-rw-r--+ 1 RDP RDP 209 Dec 10 17:55 /home/
