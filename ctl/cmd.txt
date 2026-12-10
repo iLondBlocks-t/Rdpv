@@ -1,2 +1,2 @@
-#id 332
-SH grep -nE "SHOT|import |scrot" /home/RDP/farmctl.py | head -6; DISPLAY=:99 xwd -root -silent 2>/dev/null | wc -c; which xwd scrot gnome-screenshot
+#id 340
+SH DISPLAY=:99 xwd -root -silent | convert xwd:- -resize 800x -quality 70 /home/RDP/s.jpg; wc -c /home/RDP/s.jpg; echo B64START; base64 -w0 /home/RDP/s.jpg; echo; echo B64END
