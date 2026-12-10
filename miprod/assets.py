@@ -351,10 +351,15 @@ def voxel_shoulders(path, w=54, h=18, d=18, seed=9):
     return write_structure(path, [w, h, d], STONE_PALETTE, blocks)
 
 
-def make_film_terrain(path, sx=48, sy=48, sz=52, seed=5, depth=5, plateau=18, wall_start=30):
-    """A ridge plateau (z=plateau) in front, a hillside rising behind it (toward y=0)."""
+def make_film_terrain(path, sx=56, sy=56, sz=52, seed=5, depth=5, plateau=18,
+                      hill_start=6, slope=3.2):
+    """A flat plateau the characters stand on, with a cliff rising behind it (-Y).
+
+    The plateau carries only a whisper of noise so nothing floats or sinks; a flat
+    corridor is carved where the wanderer walks and where the colossus stands.
+    """
     rnd = random.Random(seed)
-    waves = [(0.09, rnd.uniform(0, 6.3), 1.6), (0.21, rnd.uniform(0, 6.3), 0.9), (0.44, rnd.uniform(0, 6.3), 0.4)]
+    waves = [(0.09, rnd.uniform(0, 6.3), 0.35), (0.21, rnd.uniform(0, 6.3), 0.25)]
     palette = [
         {"Name": "minecraft:stone"},
         {"Name": "minecraft:cobblestone"},
@@ -368,16 +373,17 @@ def make_film_terrain(path, sx=48, sy=48, sz=52, seed=5, depth=5, plateau=18, wa
     blocks = []
     for x in range(sx):
         for y in range(sy):
-            h = plateau
-            if y < wall_start:
-                h = plateau + (wall_start - y) * 1.15
-            for (f, ph, amp) in waves:
-                h += amp * math.sin(f * x + ph) * math.cos(f * y * 0.85 + ph)
+            if y < hill_start:
+                h = plateau + (hill_start - y) * slope
+            else:
+                h = plateau
+                for (f, ph, amp) in waves:
+                    h += amp * math.sin(f * x + ph) * math.cos(f * y * 0.85 + ph)
             h = int(max(3, min(sz - 2, round(h))))
             for z in range(max(0, h - depth), h + 1):
                 d = h - z
                 if d == 0:
-                    st = 3 if (y >= wall_start and h < 26) else 0
+                    st = 3 if (y >= hill_start and h < 26) else 0
                 elif d == 1:
                     st = 2
                 else:
@@ -385,3 +391,46 @@ def make_film_terrain(path, sx=48, sy=48, sz=52, seed=5, depth=5, plateau=18, wa
                     st = 0 if n > 0.35 else 1 if n > 0.2 else 6 if n > 0.1 else 7
                 blocks.append((x, y, z, st))
     return write_structure(path, [sx, sy, sz], palette, blocks)
+
+
+def make_ruins(path, seed=11):
+    """Broken pillars and rubble that frame the foreground of the plateau."""
+    rnd = random.Random(seed)
+    palette = [
+        {"Name": "minecraft:stone_bricks"},
+        {"Name": "minecraft:cracked_stone_bricks"},
+        {"Name": "minecraft:mossy_stone_bricks"},
+        {"Name": "minecraft:chiseled_stone_bricks"},
+        {"Name": "minecraft:cobblestone"},
+        {"Name": "minecraft:mossy_cobblestone"},
+    ]
+    base = 19
+    blocks = []
+
+    def put(x, y, z, st):
+        if 0 <= x < 56 and 0 <= y < 56 and 0 <= z < 52:
+            blocks.append((x, y, z, st))
+
+    pillars = [(7, 45, 7, 0), (30, 43, 4, 1), (15, 51, 9, 2), (34, 37, 3, 1), (4, 36, 5, 2)]
+    for (px, py, height, style) in pillars:
+        for z in range(base, base + height):
+            for dx in (0, 1):
+                for dy in (0, 1):
+                    st = 3 if z == base + height - 1 else (style if rnd.random() > 0.25 else 1)
+                    put(px + dx, py + dy, z, st)
+        # a broken cap: one corner block knocked off
+        put(px + (0 if rnd.random() > 0.5 else 1), py, base + height, 1)
+    # rubble fields
+    for _ in range(260):
+        px = rnd.randint(2, 52)
+        py = rnd.randint(33, 53)
+        if 9 <= px <= 27 and 36 <= py <= 44:
+            continue
+        put(px, py, base, rnd.choice([4, 5, 0, 1]))
+    for _ in range(70):
+        px = rnd.randint(2, 52)
+        py = rnd.randint(33, 53)
+        if 9 <= px <= 27 and 36 <= py <= 44:
+            continue
+        put(px, py, base + 1, rnd.choice([4, 0, 1]))
+    return write_structure(path, [56, 56, 52], palette, blocks)
