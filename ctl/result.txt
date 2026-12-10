@@ -1,7 +1,7 @@
-#id 25
-SH grep -a Queue /tmp/mc.log | tail -2; echo ---; tail -4 /t -> [10:05:09] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 18 of 261 for survival. Estimated wait: --
-[10:05:19] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 17 of 265 for survival. Estimated wait: 3m 18s
+#id 26
+SH grep -a Queue /tmp/mc.log | tail -2; echo ---; grep -aiE  -> [10:07:20] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 9 of 273 for survival. Estimated wait: --
+[10:07:30] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 9 of 272 for survival. Estimated wait: --
 ---
-[10:05:21] [Render thread/INFO]: [System] [CHAT] +mosa has reached the goal [Sky's the Limit]
-[10:05:21] [Render thread/INFO]: [System] [CHAT]  +mosa joined t
-SHOT -> shot 320447 bytes
+[10:07:20] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 9 of 273 for survival. Estimated wait: --
+[10:07:21] [Render thread/INFO]: [System] [CHAT]
+SHOT -> shot 317400 bytes
