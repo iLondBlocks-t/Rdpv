@@ -1,0 +1,80 @@
+name: MCFarm
+on:
+  workflow_dispatch:
+    inputs:
+      hold_minutes:
+        description: minutes to keep the session alive
+        default: "360"
+      res_scale:
+        description: render scale percent
+        default: "45"
+permissions:
+  actions: read
+  contents: read
+jobs:
+  session:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Install xrdp and desktop
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive sudo apt-get install -y -qq xrdp xorgxrdp xvfb x11-apps netpbm xserver-xorg-core xserver-xorg-input-all xfce4 xfce4-terminal dbus-x11 freerdp3-x11
+          sudo systemctl enable xrdp
+      - name: Create RDP user
+        run: |
+          PASS=$(tr -dc 'A-Za-z0-9!@#%^_+=' </dev/urandom | head -c 16)
+          sudo useradd -m -s /bin/bash RDP
+          echo "RDP:$PASS" | sudo chpasswd
+          sudo usermod -aG sudo RDP
+          printf '%s\n' '#!/bin/sh' 'unset DBUS_SESSION_BUS_ADDRESS' 'unset XDG_RUNTIME_DIR' 'export XDG_CONFIG_HOME="$HOME/.config"' 'eval "$(dbus-launch --sh-syntax --exit-with-session)"' 'xfsettingsd > $HOME/xfce-session.log 2>&1 &' 'sleep 1' 'xfwm4 >> $HOME/xfce-session.log 2>&1 &' 'xfce4-panel >> $HOME/xfce-session.log 2>&1 &' 'xfdesktop >> $HOME/xfce-session.log 2>&1 &' 'wait' | sudo tee /home/RDP/.xsession > /dev/null
+          sudo chmod +x /home/RDP/.xsession
+          sudo chown RDP:RDP /home/RDP/.xsession
+          sudo -u RDP mkdir -p /home/RDP/.config/xfce4
+          sudo chown -R RDP:RDP /home/RDP/.config
+          echo "RDP_CREDS=User: RDP | Password: $PASS" >> "$GITHUB_ENV"
+          echo "$PASS" | sudo tee /tmp/rdp_pass > /dev/null
+      - name: Configure and start xrdp
+        run: |
+          sudo sed -i 's/^max_bpp=.*/max_bpp=16/' /etc/xrdp/xrdp.ini
+          sudo sed -i 's/^bitmap_cache=.*/bitmap_cache=yes/' /etc/xrdp/xrdp.ini
+          sudo sed -i 's/^bitmap_compression=.*/bitmap_compression=yes/' /etc/xrdp/xrdp.ini
+          sudo systemctl restart xrdp
+          sleep 3
+          ss -tlnp | grep 3389
+      - name: Join tailnet and publish coords
+        run: |
+          true
+      - name: Minecraft 1.21.4 with Litematica for the farm account
+        run: |
+          set -e
+          B=https://raw.githubusercontent.com/iLondBlocks-t/apk-emulator-test/mc-deb-test
+          curl -sL $B/mcprep_root.sh -o /tmp/mcprep_root.sh && sudo bash /tmp/mcprep_root.sh 2>&1 | tail -8
+          curl -sL $B/mcprep_user.sh -o /tmp/mcprep_user.sh
+          sudo -u RDP -H env MC_RES_SCALE="${{ github.event.inputs.res_scale || '45' }}" bash /tmp/mcprep_user.sh 2>&1 | tail -10
+          M=/home/RDP/.minecraft/mods
+          sudo -u RDP -H curl -fsSL -o $M/litematica.jar 'https://cdn.modrinth.com/data/bEpr0Arc/versions/Z7jnVo9V/litematica-fabric-1.21.4-0.21.7.jar'
+          sudo -u RDP -H curl -fsSL -o $M/malilib.jar 'https://cdn.modrinth.com/data/GcWjdA9I/versions/ifi4uRpL/malilib-fabric-1.21.4-0.23.5.jar'
+          sudo -u RDP -H curl -fsSL -o $M/litematica-printer.jar 'https://cdn.modrinth.com/data/3llatzyE/versions/LEkczcJV/litematica-printer-1.21.4-3.2.1.jar'
+          ls -l $M/litematica.jar $M/malilib.jar $M/litematica-printer.jar
+          echo "MOD-JAR-COUNT $(ls -1 $M/*.jar | wc -l)"
+          sudo curl -sL $B/mcboot.sh -o /usr/local/bin/mcboot-farm.sh
+          sudo sed -i 's/--username Lond/--username Quartezman21/' /usr/local/bin/mcboot-farm.sh
+          sudo sed -i 's/--userType legacy/--server crack.restcraft.net --port 25566 --userType legacy/' /usr/local/bin/mcboot-farm.sh
+          sudo chmod +x /usr/local/bin/mcboot-farm.sh
+          grep -nE 'username|server|userType' /usr/local/bin/mcboot-farm.sh
+          printf '[Desktop Entry]\nType=Application\nName=Minecraft Farm\nExec=/usr/local/bin/mcboot-farm.sh\nTerminal=false\nIcon=minecraft-launcher\n' | sudo tee /home/RDP/Desktop/Minecraft-Farm.desktop > /dev/null
+          sudo chmod +x /home/RDP/Desktop/Minecraft-Farm.desktop
+          sudo chown -R RDP:RDP /home/RDP/Desktop
+          timeout 12 bash -c 'exec 3<>/dev/tcp/crack.restcraft.net/25566; head -c 24 <&3 | xxd | head -2' || echo "server probe failed"
+          echo FARM-PREP-DONE
+      - name: Maintain connection
+        run: |
+          HOLD="${{ github.event.inputs.hold_minutes || '360' }}"
+          echo "=== RDP ACCESS ==="
+          echo "Address: $TAILSCALE_IP"
+          echo "$RDP_CREDS"
+          for i in $(seq 1 "$HOLD"); do
+            echo "[$(date -u +%H:%M:%S)] session alive ($i/$HOLD min)"
+            sleep 60
+          done
