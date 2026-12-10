@@ -1,10 +1,9 @@
-#id 5
-SH grep -aE 'Loading [0-9]+ mods' /tmp/boot.log | head -2; g -> [09:26:49] [main/INFO]: Loading 59 mods:
-[09:26:59] [Render thread/INFO]: [CHAT] [Baritone] Baritone settings file not found, resetting.
-
-SH cp /usr/local/bin/mcboot-farm.sh /home/RDP/mcboot.sh; sed -> 1
-
-SLEEP 50 -> slept 50
-SHOT -> shot 3196 bytes
-SH tail -6 /tmp/mc.log -> tail: cannot open '/tmp/mc.log' for reading: No such file or directory
-
+#id 6
+SH pkill -f 'Knot[C]lient'; sleep 1; cd /home/RDP/mc-proof;  -> 9819 java -Xmx3G -Xms512m -Djava.library.path=/home/RDP/mc-proof/natives -Djna.tmpdir=/home/RDP/mc-proof/natives -Dfabric.gameJarPath=/home/RDP/.minecraft/versions/1.21.3/1.21.3.jar -cp /home/RDP/.minecraft/libraries/com/fasterxml/jackson/core/jackson-annotations/2.13.4/jackson-annotations-2.13.4.jar:/home/RDP/.minecraft/libraries/com/fasterxml/jackson/core/jackson-core/2.13.4/jackson-core-2.13.4.
+SLEEP 55 -> slept 55
+SHOT -> shot 174788 bytes
+SH tail -5 /tmp/mc.log; ls /home/RDP/.minecraft/logs 2>/dev/ -> ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+audio_open_alsa: failed to o
