@@ -1,2 +1,2 @@
-#id 268
-SH curl -s --max-time 20 'https://api.mcsrvstat.us/bedrock/144.217.64.5:6837' | head -c 600; echo; echo ---; curl -s --max-time 20 'https://api.mcsrvstat.us/3/144.217.64.5:6837' | head -c 400; echo; echo ---FLATPAK---; apt-cache policy flatpak 2>/dev/null | head -4; which flatpak
+#id 269
+SH echo FLATPAK: $(which flatpak || echo none); apt-cache policy flatpak 2>/dev/null | head -3; echo ---; apt-cache policy qemu-system-x86 android-sdk 2>/dev/null | head -6; echo ---NET---; curl -s -o /dev/null -w 'flathub:%{http_code}\n' --max-time 15 https://dl.flathub.org/repo/; curl -s -o /dev/null -w 'gh:%{http_code}\n' --max-time 15 https://github.com; curl -s -o /dev/null -w 'ppa:%{http_code}\n' --max-time 15 https://ppa.launchpadcontent.net/minecraft-linux/mcpelauncher/ubuntu/dists/; echo ---KVM---; ls -l /dev/kvm 2>/dev/null || echo no-kvm
