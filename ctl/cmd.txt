@@ -1,2 +1,2 @@
-#id 302
-SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*'); echo IP=$IP; if [ "$IP" = "100.86.227.115" ]; then (sleep 4; pkill -f 'sup.sh'; sleep 2; pkill -9 -f 'farmctl.py') >/dev/null 2>&1 & echo OLD-KILL-SCHED; else echo NEW-BOX-ALIVE; fi; echo K302-DONE
+#id 303
+SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*'); echo IP=$IP; if [ "$IP" = "100.71.253.58" ]; then grep -nE "startswith|elif" /home/RDP/farmctl.py 2>/dev/null | head -12; printf '#!/bin/bash\nexport DISPLAY=:10\nexec flatpak run io.mrarm.mcpelauncher\n' > /home/RDP/bedrock.sh; chmod +x /home/RDP/bedrock.sh; command -v xdotool import scrot; nohup /home/RDP/bedrock.sh >/tmp/bedrock.log 2>&1 </dev/null & sleep 30; tail -6 /tmp/bedrock.log; echo WINS:; DISPLAY=:10 xdotool search --onlyvisible --name '.*' getwindowname %@ 2>/dev/null | head -8; else echo NOT-NEW-BOX; fi; echo K303-DONE
