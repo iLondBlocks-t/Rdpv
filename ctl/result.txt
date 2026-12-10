@@ -1,7 +1,5 @@
-#id 266
-SH printf '%s\n' 'import socket,struct,time' 'magic=bytes([0 -> try 0 ERR timed out
-try 1 ERR timed out
-try 2 ERR timed out
----
-TCP-OPEN
+#id 267
+SH printf '%s\n' 'import socket,struct,time' 'magic=bytes([0 -> play.hivebedrock.network DNS-ERR [Errno -5] No address associated with hostname
+144.217.64.5 6837 ERR timed out
+144.217.64.5 19132 ERR timed out
 
