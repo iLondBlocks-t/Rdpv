@@ -1,8 +1,5 @@
-#id 233
-KEY Escape
-SLEEP 1
-KEY 5
-SLEEP 1
-SEND /worth
-SLEEP 3
-SHOT w2
+#id 234
+SEND #mine stone 32
+SLEEP 50
+SHOT m1
+SH grep -ai 'baritone' /tmp/mc.log | tail -3
