@@ -1,15 +1,4 @@
-#id 40
-SLEEP 12
-SH wc -l < /tmp/mc.log > /tmp/off
-SEND /sellall
-SLEEP 3
-SH echo "== /sellall =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-200
-SH wc -l < /tmp/mc.log > /tmp/off
-SEND /shop
-SLEEP 3
-SH echo "== /shop =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-200
-SH wc -l < /tmp/mc.log > /tmp/off
-SEND /help
-SLEEP 3
-SH echo "== /help =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-200
-SHOT h40
+#id 41
+KEY Escape
+SLEEP 1
+SH grep -a CHAT /tmp/mc.log | sed 's/.*\[CHAT\] //' | grep -av '»' | grep -aviE 'died|killed|no longer|unfortunate|joined the|left the|reached the goal|has made the advancement' | tail -45 | cut -c1-200
