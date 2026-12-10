@@ -1,5 +1,6 @@
-#id 255
-KEY Escape
+#id 256
+KEY 1
 SLEEP 1
-SHOT now1
-SH tail -5 /tmp/farmctl.log 2>/dev/null; tail -3 /tmp/farmctl.out 2>/dev/null
+SH xdotool mousemove 512 288 click 3; sleep 0.5; xdotool mousemove 512 288 click 3; sleep 1; echo clicked
+SLEEP 2
+SHOT lob1
