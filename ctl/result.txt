@@ -1,10 +1,16 @@
-#id 247
-SH mkdir -p /home/RDP/.minecraft/schematics && echo 'H4sIABu -> total 4
+#id 248
+KEY t -> key t
+SLEEP 1 -> slept 1
+TYPE #stop -> typed
+KEY Return -> key Return
+SLEEP 2 -> slept 2
+SH echo 'H4sIAJKsGmsC/+3WvQrCMBQF4GOxPykuvoDv4CMoCg46KTqHGtp -> total 8
+-rw-rw-r--+ 1 RDP RDP 224 Dec 10 13:44 farm.schematic
 -rw-rw-r--+ 1 RDP RDP 136 Dec 10 13:42 t1.schematic
 
 KEY t -> key t
 SLEEP 1 -> slept 1
-TYPE #build t1 -> typed
+TYPE #mine birch_log -> typed
 KEY Return -> key Return
-SLEEP 5 -> slept 5
-SHOT t1 -> shot t1 185159 bytes
+SLEEP 3 -> slept 3
+SHOT chop1 -> shot chop1 84591 bytes
