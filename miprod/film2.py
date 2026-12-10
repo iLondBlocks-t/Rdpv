@@ -18,8 +18,8 @@ HERO_X1 = 21.0
 WALK_END = 200
 COLOSSUS = (34.0, 30.0, 0.0)
 COL_SCALE = 12.0
-EYE_A = (33.0, 29.2, 17.6)
-EYE_B = (35.0, 29.2, 17.6)
+EYE_A = (32.4, 32.6, 18.6)
+EYE_B = (35.6, 32.6, 18.6)
 
 GRADE = {"cam_vignette": True, "cam_vignette_radius": 0.88, "cam_vignette_softness": 0.5,
          "cam_vignette_strength": 0.3, "cam_grain": True, "cam_grain_strength": 0.04,
@@ -96,10 +96,10 @@ def build_world(b):
         "sky_time": -45.0, "sky_rotation": 30.0,
         "sunlight_strength": 0.95, "sunlight_angle": 0.45,
         "sunlight_color": "#FFC48C", "ambient_color": "#5C6A84", "night_color": "#232A3C",
-        "sky_color": "#8FB0D4", "sky_clouds_show": True, "sky_clouds_color": "#F0E4D8",
-        "sky_clouds_speed": 0.3, "sky_clouds_height": 420.0, "sky_clouds_size": 1600.0,
-        "fog_show": True, "fog_distance": 9000.0, "fog_size": 2600.0, "fog_height": 1200.0,
-        "fog_color": "#C9BBAE", "fog_color_custom": True, "fog_sky": True,
+        "sky_color": "#8FB0D4", "sky_clouds_show": False, "sky_clouds_color": "#F0E4D8",
+        "sky_clouds_speed": 0.3, "sky_clouds_height": 3000.0, "sky_clouds_size": 1600.0,
+        "fog_show": False, "fog_distance": 12000.0, "fog_size": 2000.0, "fog_height": 2000.0,
+        "fog_color": "#C9BBAE", "fog_color_custom": True, "fog_sky": False,
         "ground_show": True, "grass_color": "#6F8A45", "foliage_color": "#5E7638",
         "water_color": "#2E4A5C", "wind": True, "wind_speed": 0.4, "wind_strength": 0.5,
         "wind_direction": 30.0})
@@ -128,7 +128,7 @@ def build_world(b):
         except Exception as ex:
             M.log("eye settings:", ex)
         b.call("set_values", {"id": eid, "frame": 0, "values": dict(vec(*pos), alpha=0.0,
-                                                                  sca_x=1.6, sca_y=0.9, sca_z=1.1)})
+                                                                  sca_x=1.5, sca_y=1.0, sca_z=0.9)})
         eyes.append(eid)
     M.log("eyes:", eyes)
 
@@ -215,27 +215,27 @@ def animate(b, ids):
         K.add(eid, END, {"alpha": 1.0})
 
     shots = [
-        (0, 107, [(0, (18.0, 52.0, 3.2), (30.0, 32.0, 10.0), 46.0),
-                  (107, (20.0, 50.0, 3.0), (31.0, 32.0, 11.0), 44.0)], {}),
-        (108, 191, [(108, (hero_x(108) + 2.4, 33.0, 1.7), (hero_x(108), HERO_Y, 1.1), 38.0),
-                    (191, (hero_x(191) + 2.4, 33.0, 1.7), (hero_x(191), HERO_Y, 1.1), 38.0)],
-         dict(DOF_ON, cam_dof_depth=7.0)),
-        (192, 287, [(192, (13.0, 31.0, 2.2), (26.0, 34.0, 8.0), 46.0),
-                    (287, (15.0, 32.0, 2.6), (27.0, 34.0, 9.0), 44.0)], {}),
-        (288, 383, [(288, (25.0, 40.0, 1.2), (34.0, 30.0, 15.0), 50.0),
-                    (383, (26.0, 41.0, 1.0), (34.0, 30.0, 16.0), 48.0)], {}),
-        (384, 431, [(384, (29.0, 36.0, 15.0), (34.0, 30.0, 17.4), 38.0),
-                    (431, (30.0, 35.0, 15.4), (34.0, 30.0, 17.4), 34.0)],
-         dict(DOF_ON, cam_dof_depth=9.0)),
-        (432, 539, [(432, (22.0, 44.0, 4.0), (33.0, 31.0, 12.0), 48.0),
-                    (539, (20.0, 45.0, 4.4), (33.0, 31.0, 12.0), 46.0)], {}),
-        (540, 659, [(540, (HERO_X1 + 1.7, 38.6, 1.1), (HERO_X1 + 0.1, HERO_Y, 2.4), 40.0),
-                    (659, (HERO_X1 + 1.3, 37.6, 1.7), (HERO_X1, HERO_Y, 3.2), 38.0)],
-         dict(DOF_ON, cam_dof_depth=2.2)),
-        (660, 779, [(660, (9.0, 46.0, 4.0), (30.0, 32.0, 11.0), 52.0),
-                    (779, (11.0, 47.0, 4.4), (30.0, 32.0, 11.0), 52.0)], {}),
-        (780, END, [(780, (11.0, 47.0, 4.4), (30.0, 32.0, 11.0), 52.0),
-                    (END, (13.0, 48.0, 5.0), (30.0, 32.0, 11.5), 52.0)], {}),
+        (0, 107, [(0, (18.0, 44.0, 2.5), (34.0, 30.0, 10.0), 50.0),
+                  (107, (19.0, 45.0, 2.7), (34.0, 30.0, 10.4), 48.0)], {}),
+        (108, 191, [(108, (hero_x(108) + 2.2, 38.6, 2.4), (hero_x(108), HERO_Y, 1.2), 40.0),
+                    (191, (hero_x(191) + 2.2, 38.6, 2.4), (hero_x(191), HERO_Y, 1.2), 40.0)],
+         dict(DOF_ON, cam_dof_depth=5.0)),
+        (192, 287, [(192, (16.0, 44.0, 3.0), (32.0, 31.0, 9.0), 46.0),
+                    (287, (17.0, 45.0, 3.2), (33.0, 31.0, 9.6), 44.0)], {}),
+        (288, 383, [(288, (20.0, 40.0, 1.0), (34.0, 30.0, 13.0), 58.0),
+                    (383, (21.0, 41.0, 0.9), (34.0, 30.0, 13.6), 56.0)], {}),
+        (384, 431, [(384, (34.0, 45.0, 19.5), (34.0, 33.0, 18.6), 34.0),
+                    (431, (34.0, 43.5, 19.2), (34.0, 33.0, 18.6), 30.0)],
+         dict(DOF_ON, cam_dof_depth=11.0)),
+        (432, 539, [(432, (22.0, 50.0, 4.0), (33.0, 31.0, 11.0), 46.0),
+                    (539, (21.0, 51.0, 4.3), (33.0, 31.0, 11.0), 44.0)], {}),
+        (540, 659, [(540, (HERO_X1 + 1.6, 37.6, 2.2), (HERO_X1 + 0.1, HERO_Y, 2.6), 38.0),
+                    (659, (HERO_X1 + 1.3, 36.9, 2.5), (HERO_X1, HERO_Y, 3.2), 36.0)],
+         dict(DOF_ON, cam_dof_depth=2.6)),
+        (660, 779, [(660, (10.0, 50.0, 3.0), (32.0, 31.0, 11.0), 52.0),
+                    (779, (11.5, 51.0, 3.3), (32.0, 31.0, 11.0), 52.0)], {}),
+        (780, END, [(780, (11.5, 51.0, 3.3), (32.0, 31.0, 11.0), 52.0),
+                    (END, (13.0, 52.0, 3.6), (32.0, 31.0, 11.5), 52.0)], {}),
     ]
     for (start, end, keys, extra) in shots:
         frames = aim(keys)
