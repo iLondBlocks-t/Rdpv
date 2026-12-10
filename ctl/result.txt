@@ -1,20 +1,9 @@
-#id 40
-SLEEP 12 -> slept 12
-SEND /sellall -> sent
-SLEEP 3 -> slept 3
-SH echo "== /sellall =="; sed -n "$(( $(cat /tmp/off) + 1 )) -> == /sellall ==
-
-SEND /shop -> sent
-SLEEP 3 -> slept 3
-SH echo "== /shop =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$ -> == /shop ==
-
-SEND /help -> sent
-SLEEP 3 -> slept 3
-SH echo "== /help =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$ -> == /help ==
-+ssaa22 is died by Nova_XA
-This command is not available.
-+moustapha__vv is died by +ATAAAAAE
-+adam201 got killed by +Bermodui
-+Bermodui is no longer with us.
-
-SHOT h40 -> shot h40 206808 bytes
+#id 41
+KEY Escape -> key Escape
+SLEEP 1 -> slept 1
+SH grep -a CHAT /tmp/mc.log | sed 's/.*\[CHAT\] //' | grep - -> [Queue] You are position 17 of 270 for survival. Estimated wait: --
+[Queue] You are position 18 of 274 for survival. Estimated wait: --
+[Queue] You are position 17 of 269 for survival. Estimated wait: --
+[Queue] You are position 15 of 268 for survival. Estimated wait: 2m 34s
+[Queue] You are position 13 of 271 for survival. Estimated wait: 51s
+[Queue] You are position 13 of 271 for survival. Estima
