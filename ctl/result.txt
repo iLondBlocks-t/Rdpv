@@ -1,6 +1,9 @@
-#id 7
-CLICK 512,497 -> click 512,497
-SLEEP 10 -> slept 10
-SHOT -> shot 57424 bytes
-SLEEP 12 -> slept 12
-SHOT -> shot 54915 bytes
+#id 8
+KEY t -> key t
+SLEEP 1 -> slept 1
+TYPE /register azertyui azertyui -> typed
+SLEEP 2 -> slept 2
+SHOT -> shot 61109 bytes
+KEY Return -> key Return
+SLEEP 5 -> slept 5
+SHOT -> shot 102062 bytes
