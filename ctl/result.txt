@@ -1,5 +1,4 @@
-#id 20
-SH grep -a Queue /tmp/mc.log | tail -1 -> [09:50:53] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 69 of 224 for survival. Estimated wait: --
-
-SH pgrep -fc KnotClient; pgrep -af 'supervise[r]' | head -1  -> 2
+#id 21
+SH grep -a Queue /tmp/mc.log | tail -1; tail -1 /tmp/mc.log  -> [09:51:43] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 67 of 222 for survival. Estimated wait: 7m 13s
+[09:51:46] [Render thread/INFO]: [System] [CHAT] SECRET  _Redstone_ joined the lobby!
 
