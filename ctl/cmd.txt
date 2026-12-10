@@ -1,5 +1,7 @@
-#id 239
-SEND #mine birch_log
-SLEEP 20
-SHOT n2
+#id 240
+SEND #stop
+SLEEP 3
+KEY e
+SLEEP 2
+SHOT o1
 SH grep -ai 'baritone' /tmp/mc.log | tail -2
