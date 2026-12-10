@@ -1,2 +1,2 @@
-#id 260
-SH find /home/RDP -maxdepth 4 -name 'latest.log' 2>/dev/null | head -5; echo ---; find /home/RDP -maxdepth 3 -type d -name logs 2>/dev/null | head -5; echo ---; ps aux | grep -i -m3 java | head -5
+#id 261
+SH grep -iE 'kicked|disconnect|lost connection|timed out|Internal Exception|moved wrongly|flying|Illegal|chat' /home/RDP/mc-proof/logs/latest.log 2>/dev/null | tail -20; echo === ; tail -40 /home/RDP/mc-proof/logs/latest.log | cut -c1-200
