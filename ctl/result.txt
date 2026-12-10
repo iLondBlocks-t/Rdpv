@@ -1,13 +1,13 @@
-#id 227
-KEY 4 -> key 4
+#id 228
+MOVE 360,118 -> move
 SLEEP 1 -> slept 1
-SEND /worth -> sent
-SLEEP 8 -> slept 8
-SEND /ah -> sent
-SLEEP 7 -> slept 7
-SHOT ah1 -> shot ah1 65144 bytes
-SH grep -ai 'CHAT' /tmp/mc.log | tail -8 -> [13:10:58] [Render thread/INFO]: [System] [CHAT] Omar21272 is died by AbderrahimGM
-[13:11:00] [Render thread/INFO]: [System] [CHAT] +itz_mr_esad67 got killed by AbderrahimGM
-[13:11:02] [Render thread/INFO]: [System] [CHAT] +Exinoth is no longer with us.
-[13:11:03] [Render thread/INFO]: [System] [CHAT] +Aura_Ht3_Crysta » +rrtgu7rdfuu comeee
-[13:11:05] [Render thread/INFO]: [System] [CHAT] +reSixe i
+SHOT a1 -> shot a1 67050 bytes
+MOVE 360,190 -> move
+SLEEP 1 -> slept 1
+SHOT a2 -> shot a2 67531 bytes
+MOVE 458,225 -> move
+SLEEP 1 -> slept 1
+SHOT a3 -> shot a3 67917 bytes
+MOVE 590,118 -> move
+SLEEP 1 -> slept 1
+SHOT a4 -> shot a4 66338 bytes
