@@ -1,8 +1,9 @@
-#id 236
-SEND /kit -> sent
-SLEEP 4 -> slept 4
-SHOT k1 -> shot k1 84578 bytes
-SLEEP 5 -> slept 5
-SEND /kits -> sent
-SLEEP 4 -> slept 4
-SHOT k2 -> shot k2 85239 bytes
+#id 237
+KEY Escape -> key Escape
+SLEEP 1 -> slept 1
+SEND #mine birch_log 40 -> sent
+SLEEP 90 -> slept 90
+SHOT n1 -> shot n1 203985 bytes
+SH grep -ai 'baritone' /tmp/mc.log | tail -2 -> [13:23:10] [Render thread/INFO]: [CHAT] [Baritone] > mine birch_log 40
+[13:23:10] [Render thread/INFO]: [CHAT] [Baritone] Error at argument #2: Expected aa
+
