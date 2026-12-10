@@ -1,2 +1,2 @@
-#id 23
-SH grep -a Queue /tmp/mc.log | tail -1; tail -1 /tmp/mc.log | cut -c1-120
+#id 24
+SH grep -a Queue /tmp/mc.log | tail -1
