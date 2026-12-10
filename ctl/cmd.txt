@@ -1,7 +1,5 @@
-#id 5
-SH grep -aE 'Loading [0-9]+ mods' /tmp/boot.log | head -2; grep -a Baritone /tmp/boot.log | head -2
-SH cp /usr/local/bin/mcboot-farm.sh /home/RDP/mcboot.sh; sed -i 's|--server crack.restcraft.net --port 25566|--quickPlayMultiplayer crack.restcraft.net:25566|' /home/RDP/mcboot.sh; grep -c quickPlayMultiplayer /home/RDP/mcboot.sh
-SH pkill -f KnotClient; sleep 1; cd /home/RDP/mc-proof && DISPLAY=:99 setsid nohup bash /home/RDP/mcboot.sh > /tmp/mc.log 2>&1 < /dev/null & sleep 4; pgrep -af KnotClient | head -1
-SLEEP 50
+#id 6
+SH pkill -f 'Knot[C]lient'; sleep 1; cd /home/RDP/mc-proof; DISPLAY=:99 setsid nohup bash /home/RDP/mcboot.sh > /tmp/mc.log 2>&1 < /dev/null & sleep 8; pgrep -af 'Knot[C]lient' | head -1; ls -l /tmp/mc.log | head -1
+SLEEP 55
 SHOT
-SH tail -6 /tmp/mc.log
+SH tail -5 /tmp/mc.log; ls /home/RDP/.minecraft/logs 2>/dev/null | head -3
