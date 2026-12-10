@@ -1,8 +1,6 @@
-#id 312
-SH IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*") -> IP=100.71.253.58
+#id 320
+SH echo IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9 -> IP=100.71.253.58
+up 1 hour, 43 minutes
 /usr/bin/xdotool
-/home/RDP/bedrock.sh: line 3: exec: flatpak: not found
-WINS:
-K-DONE
-ls: cannot access '/tmp/bed3.png': No such file or directory
+X99
 
