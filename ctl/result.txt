@@ -1,8 +1,6 @@
-#id 294
-SH echo IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9 -> IP=100.86.227.115
-uid=1002(RDP) gid=1002(RDP) groups=1002(RDP),27(sudo)
-runnervm5g69j
-ls: cannot access '/usr/local/bin/flatpak': No such file or directory
--rwxr-xr-x 1 root root 1312424 Apr 10  2026 /usr/bin/flatpak
-/home/RDP/.local/share/flatpak
-PATH=/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner
+#id 295
+SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*') -> IP=100.86.227.115
+PIDS=
+KILLSCHED
+K295-DONE
+
