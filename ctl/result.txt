@@ -1,9 +1,5 @@
-#id 272
-SH tail -25 /tmp/bedrock.log 2>/dev/null; echo ---; flatpak  -> + sudo -n apt-get update -qq
-sudo: interactive authentication is required
-+ sudo -n DEBIAN_FRONTEND=noninteractive apt-get install -y -qq flatpak
-sudo: interactive authentication is required
-+ flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-bash: line 1: flatpak: command not found
-+ flatpak install -y --user flathub io.mrarm.mcpelauncher
-bash: line
+#id 273
+SH nohup bash -c 'set -x; echo ab76bd21d1147e63 | sudo -S ap -> launched
+
+SH nohup bash -c 'cd /tmp; curl -sL "https://www.mediafire.c -> apk-launched
+
