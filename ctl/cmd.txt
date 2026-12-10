@@ -1,4 +1,15 @@
-#id 243
-SH xdotool mousemove 400 325 click 1; sleep 0.2; for i in $(seq 38); do xdotool mousemove 363 425 click 3; sleep 0.1; xdotool mousemove 648 223 click 1; sleep 0.1; x=$(echo "400+37*(($i-1)/16)" | bc); xdotool mousemove $x 325 click 1; sleep 0.1; done; echo conv-done
+#id 244
+SHOT pre
+KEY e
 SLEEP 1
-SHOT c3
+KEY t
+SLEEP 1
+TYPE #stop
+KEY Return
+SLEEP 2
+KEY t
+SLEEP 1
+TYPE #build
+KEY Return
+SLEEP 3
+SHOT b1
