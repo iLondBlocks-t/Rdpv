@@ -1,8 +1,12 @@
-#id 230
+#id 231
 KEY Escape
 SLEEP 1
-SEND /shop
-SLEEP 6
-CLICK 584,205
-SLEEP 4
-SHOT sh1
+KEY 4
+SLEEP 1
+SEND /worth
+SLEEP 7
+SEND /sell hand
+SLEEP 7
+SEND /sellall
+SLEEP 7
+SH grep -ai 'CHAT' /tmp/mc.log | tail -10
