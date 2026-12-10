@@ -1,5 +1,3 @@
-#id 264
-SH xdotool mousemove 512 397 click 1; sleep 2; echo disc
-SLEEP 2
-SHOT dc1
-SH grep -iE 'Disconnected|Stopping|kicked' /home/RDP/mc-proof/logs/latest.log | tail -3 | cut -c1-160
+#id 265
+SH uname -a; echo ---; cat /etc/os-release | head -3; echo ---; which apt-get sudo xfreerdp xrdp python3 curl 2>/dev/null; echo ---; df -h / | tail -1; echo ---; free -g | head -2; echo ---; dpkg -l 2>/dev/null | grep -ciE 'qt5|qt6|clang' ; echo ---; ps aux | grep -E 'Xvfb|xrdp|Xorg' | grep -v grep | head -5
+SH printf '%s\n' 'import socket,struct,time' 's=socket.socket(socket.AF_INET,socket.SOCK_DGRAM)' 's.settimeout(6)' 'magic=bytes([0,255,255,0,254,254,254,254,253,253,253,253,18,52,86,120])' 'pkt=b"\\x01"+struct.pack(">q",int(time.time()))+magic+struct.pack(">q",1234)' 's.sendto(pkt,("144.217.64.5",6837))' 'try:' '    d,_=s.recvfrom(2048)' '    print("PONG",repr(d[:220]))' 'except Exception as e:' '    print("ERR",e)' > /tmp/ping.py && python3 /tmp/ping.py
