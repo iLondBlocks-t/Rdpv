@@ -1,9 +1,7 @@
-#id 219
-KEY f3 -> key f3
-SLEEP 2 -> slept 2
-SHOT f1 -> shot f1 53631 bytes
-KEY f3 -> key f3
-SLEEP 1 -> slept 1
-SH grep -ai 'CHAT' /tmp/mc.log | tail -2 -> [13:01:53] [Render thread/INFO]: [System] [CHAT] VIP +VenousSum6197 » الي يعطيني اكثر فلوس له مني elytra
-[13:01:55] [Render thread/INFO]: [System] [CHAT] .WOXX2703 is died by +dram12345
+#id 220
+SH xdotool mousemove_relative -- 250 0; sleep 0.6; echo turn -> turned
 
+SHOT g1 -> shot g1 55602 bytes
+SH xdotool keydown w; sleep 1.5; xdotool keyup w; sleep 0.5; -> walked
+
+SHOT g2 -> shot g2 29526 bytes
