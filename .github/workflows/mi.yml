@@ -1,0 +1,114 @@
+name: miprod
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: build or smoke
+        default: build
+permissions:
+  contents: read
+jobs:
+  prod:
+    runs-on: windows-latest
+    timeout-minutes: 355
+    env:
+      DEV_DIR: C:\Dev
+      MI_EXE: C:\Dev\Mine-imator\install\Mine-imator\Mine-imator.exe
+      MI_OUT: C:\Dev\out
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain facts
+        shell: pwsh
+        run: |
+          "cpus=" + (Get-CimInstance Win32_ComputerSystem).NumberOfLogicalProcessors
+          "ram_gb=" + [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1GB,1)
+          Get-CimInstance Win32_VideoController | ForEach-Object { "gpu=" + $_.Name + " driver=" + $_.DriverVersion }
+          "os=" + (Get-CimInstance Win32_OperatingSystem).Caption
+          try { (perl -v | Select-String 'This is perl') } catch { "no perl" }
+          cmake --version | Select-Object -First 1
+          python --version
+          git --version
+          if (Test-Path 'C:\Program Files\7-Zip\7z.exe') { "7z=ok" } else { "7z=missing" }
+          if (Test-Path 'C:\Strawberry\perl\bin\perl.exe') { "strawberry=ok" } else { "strawberry=missing" }
+
+      - name: Cache dev tree
+        uses: actions/cache@v4
+        with:
+          path: |
+            C:\Dev\Qt
+            C:\Dev\Jom
+            C:\Dev\FFmpeg
+            C:\Dev\OpenSSL
+            C:\Dev\OpenAL
+            C:\Dev\Libzip
+            C:\Dev\x264
+            C:\Dev\Mine-imator\CppProject\External
+            C:\Dev\Mine-imator\install
+          key: mi-dev-v1
+
+      - name: Clone fork
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force C:\Dev | Out-Null
+          if (!(Test-Path 'C:\Dev\Mine-imator\.git')) {
+            git clone --depth 1 https://github.com/raph559/Mine-imator-extended.git C:\Dev\Mine-imator
+          } else { "already cloned" }
+          git -C C:\Dev\Mine-imator log -1 --format='%H %ci'
+
+      - name: Qt and third-party libraries
+        shell: pwsh
+        run: |
+          $env:Path = "C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;" + $env:Path
+          if (Test-Path 'C:\Dev\Qt\5.15.19\install\bin\qmake.exe') { "qt cached"; exit 0 }
+          Set-Location C:\Dev\Mine-imator
+          $sw = [Diagnostics.Stopwatch]::StartNew()
+          & powershell -NoProfile -ExecutionPolicy Bypass -File .\Setup.ps1 Qt
+          "setup_qt_exit=$LASTEXITCODE seconds=" + [int]$sw.Elapsed.TotalSeconds
+          if ($LASTEXITCODE -ne 0) { throw "Setup.ps1 Qt failed" }
+
+      - name: Build Mine-imator release
+        shell: pwsh
+        run: |
+          $env:Path = "C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;" + $env:Path
+          Set-Location C:\Dev\Mine-imator
+          $sw = [Diagnostics.Stopwatch]::StartNew()
+          & powershell -NoProfile -ExecutionPolicy Bypass -File .\Setup.ps1 Release
+          "release_exit=$LASTEXITCODE seconds=" + [int]$sw.Elapsed.TotalSeconds
+          if ($LASTEXITCODE -ne 0) { throw "Setup.ps1 Release failed" }
+          Get-ChildItem 'C:\Dev\Mine-imator\install\Mine-imator' | Sort-Object Length -Descending | Select-Object -First 15 Name,Length | Format-Table | Out-String | Write-Host
+
+      - name: Mesa software OpenGL
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          Invoke-WebRequest -Uri 'https://github.com/pal1000/mesa-dist-win/releases/download/26.3.1/mesa3d-26.3.1-release-msvc.7z' -OutFile C:\Dev\mesa.7z
+          & 'C:\Program Files\7-Zip\7z.exe' x C:\Dev\mesa.7z -oC:\Dev\mesa -y | Out-Null
+          Get-ChildItem C:\Dev\mesa | Select-Object Name | Out-String | Write-Host
+          Get-ChildItem C:\Dev\mesa\x64 -ErrorAction SilentlyContinue | Select-Object Name | Out-String | Write-Host
+
+      - name: Smoke test the bridge
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force C:\Dev\out | Out-Null
+          $env:PYTHONUNBUFFERED = '1'
+          python miprod\smoke.py
+          $rc = $LASTEXITCODE
+          "smoke_exit=$rc"
+          if ($rc -ne 0 -and (Test-Path 'C:\Dev\mesa\x64')) {
+            "retrying with Mesa software OpenGL"
+            Copy-Item 'C:\Dev\mesa\x64\*.dll' 'C:\Dev\Mine-imator\install\Mine-imator\' -Force
+            Get-Process Mine-imator -ErrorAction SilentlyContinue | Stop-Process -Force
+            Start-Sleep 3
+            python miprod\smoke.py
+            "smoke_retry_exit=$LASTEXITCODE"
+          }
+
+      - name: Upload smoke output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mi-smoke
+          path: |
+            C:\Dev\out
+          if-no-files-found: warn
