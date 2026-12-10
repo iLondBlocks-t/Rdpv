@@ -1,16 +1,22 @@
-#id 36
-MOVE 388,206 -> move
+#id 37
+KEY Escape -> key Escape
 SLEEP 1 -> slept 1
-SHOT c1 -> shot c1 116951 bytes
-MOVE 428,206 -> move
-SLEEP 1 -> slept 1
-SHOT c2 -> shot c2 109276 bytes
-MOVE 468,206 -> move
-SLEEP 1 -> slept 1
-SHOT c3 -> shot c3 106692 bytes
-MOVE 508,206 -> move
-SLEEP 1 -> slept 1
-SHOT c4 -> shot c4 106194 bytes
-MOVE 548,206 -> move
-SLEEP 1 -> slept 1
-SHOT c5 -> shot c5 108453 bytes
+SEND /sell -> sent
+SLEEP 2 -> slept 2
+SH echo "== /sell =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$ -> == /sell ==
+
+SEND /sell hand -> sent
+SLEEP 2 -> slept 2
+SH echo "== /sell hand =="; sed -n "$(( $(cat /tmp/off) + 1  -> == /sell hand ==
+
+SEND /shop sell -> sent
+SLEEP 2 -> slept 2
+SH echo "== /shop sell =="; sed -n "$(( $(cat /tmp/off) + 1  -> == /shop sell ==
+This command is not available.
+
+SEND /worth -> sent
+SLEEP 2 -> slept 2
+SH echo "== /worth =="; sed -n "$(( $(cat /tmp/off) + 1 )),\ -> == /worth ==
++itsalwaled died.
++wqwqdsadassfs is no longer with us.
+
