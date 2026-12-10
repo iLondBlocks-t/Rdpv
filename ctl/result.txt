@@ -1,5 +1,10 @@
-#id 273
-SH nohup bash -c 'set -x; echo ab76bd21d1147e63 | sudo -S ap -> launched
-
-SH nohup bash -c 'cd /tmp; curl -sL "https://www.mediafire.c -> apk-launched
-
+#id 274
+SH echo ==FLATPAK==; tail -6 /tmp/bedrock.log; echo ==APK==; -> ==FLATPAK==
+Installing 8/8… ██████████████████▏   91%  123.3 MB/s
+Installing 8/8… ████████████████████ 100%  135.1 MB/s
+Installing 8/8… ████████████████████ 100%  67.5 MB/s
+Installation complete.
++ echo FLATPAK-EXIT=0
+FLATPAK-EXIT=0
+==APK==
+https://download1591.mediafire.com/4vkag0pxndjgX4K8wh3LiN0SOpaUoTHm5IebhBS_kNSLMQt73y1hYrmb_PIDv-u7ILqQZkxsrUc4ZQmdXumgpDfj3-zWYm1Z7dtBpfv2tjDlD2ORLveCV_gmczo-
