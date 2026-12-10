@@ -1,5 +1,5 @@
-#id 209
-SHOT q2 -> shot q2 102556 bytes
-SH tail -2 /tmp/mc.log -> [11:55:50] [Render thread/INFO]: [System] [CHAT] +younjsa has reached the goal [Sky's the Limit]
-[11:55:50] [Render thread/INFO]: [System] [CHAT] +younjsa has made the advancement [Diamonds!]
-
+#id 210
+SH grep -ai 'position\|queue' /tmp/mc.log | tail -6 -> [11:55:42] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 263 of 376 for survival. Estimated wait: 50m 59s
+[11:55:52] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 262 of 375 for survival. Estimated wait: --
+[11:56:02] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 260 of 378 for survival. Estimated wait: --
+[11:56:12] [Render thread/INFO]: [System]
