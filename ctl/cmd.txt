@@ -1,5 +1,6 @@
-#id 221
-SEND #surface
-SLEEP 22
-SHOT h1
-SH grep -ai 'baritone' /tmp/mc.log | tail -4
+#id 222
+SH xdotool mousemove 500 300; sleep 0.3; xdotool mousemove 820 300; sleep 0.6; echo warped
+SHOT j1
+SH xdotool key --clearmodifiers F3; sleep 1.5; echo f3sent
+SHOT j2
+SH xdotool key --clearmodifiers F3; echo f3off
