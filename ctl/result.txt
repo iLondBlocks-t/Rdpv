@@ -1,13 +1,6 @@
-#id 342
-SH export DISPLAY=:99; W=$(xdotool search --name "Friday Nig -> W=6291508
-  Absolute upper-left X:  -128
-  Absolute upper-left Y:  -72
-  Width: 1280
-  Height: 720
-  Map State: IsViewable
-winmean=0
-direct rendering: Yes
-Extended renderer info (GLX_MESA_query_renderer):
-OpenGL renderer string: llvmpipe (LLVM 22.1.2, 256 bits)
-Xvfb :99 -screen 0 1024x576x24 -nolisten tcp
-bash -lc export DISPLAY=:99; W=$(xdotool search --name "Friday Night" | head -1); echo W=$W; 
+#id 343
+SH pkill Funkin; sleep 2; cd /home/RDP/fnf; (DISPLAY=:99 LIB -> mean=0 
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or 
