@@ -1,8 +1,10 @@
-#id 4
-SH L=$(ls -1t /home/RDP/.minecraft/logs/*.log 2>/dev/null |  -> LOG=
-telemetry
-== exc ==
-WARNING: java.lang.System::load has been called by com.sun.jna.Native in an unnamed module (file:/home/RDP/.minecraft/libraries/net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar)
-WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
-[09:27:03] [Render thread/ERROR]: Error starting SoundSystem. Turning off sounds & music
-java.lang.IllegalSta
+#id 5
+SH grep -aE 'Loading [0-9]+ mods' /tmp/boot.log | head -2; g -> [09:26:49] [main/INFO]: Loading 59 mods:
+[09:26:59] [Render thread/INFO]: [CHAT] [Baritone] Baritone settings file not found, resetting.
+
+SH cp /usr/local/bin/mcboot-farm.sh /home/RDP/mcboot.sh; sed -> 1
+
+SLEEP 50 -> slept 50
+SHOT -> shot 3196 bytes
+SH tail -6 /tmp/mc.log -> tail: cannot open '/tmp/mc.log' for reading: No such file or directory
+
