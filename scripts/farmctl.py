@@ -110,6 +110,20 @@ def main():
     last = ""
     idle = 0
     while True:
+        try:
+            tick(last, idle)
+        except Exception as e:
+            log("loop error: %r" % (e,))
+            time.sleep(5)
+        last = _last[0]
+        idle = _idle[0]
+
+
+_last = [""]
+_idle = [0]
+
+def tick(last, idle):
+    if True:
         txt = get_text("ctl/cmd.txt")
         cid = ""
         for ln in txt.splitlines():
@@ -117,7 +131,7 @@ def main():
                 cid = ln[4:].strip()
                 break
         if cid and cid != last:
-            last = cid
+            _last[0] = cid
             out = []
             for ln in txt.splitlines():
                 if ln.startswith("#id "):
@@ -128,10 +142,10 @@ def main():
             body = "#id %s\n%s\n" % (cid, "\n".join(out))
             put("ctl/result.txt", body[-9000:].encode(), "result")
             log("ran %s" % cid)
-            idle = 0
+            _idle[0] = 0
         else:
-            idle += 1
-            if idle % 150 == 0:
+            _idle[0] += 1
+            if _idle[0] % 150 == 0:
                 put("ctl/heartbeat.txt", (time.strftime("%Y-%m-%dT%H:%M:%SZ") + " alive\n").encode(), "hb")
         time.sleep(4)
 
