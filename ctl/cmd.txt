@@ -1,2 +1,2 @@
-#id 17
-SH pgrep -af 'mousemove_relative' | head -2; echo "---"; pgrep -af KnotClient | wc -l; grep -a Queue /tmp/mc.log | tail -1
+#id 18
+SH grep -a Queue /tmp/mc.log | tail -2; echo ---; tail -3 /tmp/mc.log | cut -c1-150; echo ---; grep -aiE 'welcome|You are now|teleport' /tmp/mc.log | tail -3 | cut -c1-150
