@@ -1,19 +1,2 @@
-#id 37
-KEY Escape
-SLEEP 1
-SH wc -l < /tmp/mc.log > /tmp/off
-SEND /sell
-SLEEP 2
-SH echo "== /sell =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-180
-SH wc -l < /tmp/mc.log > /tmp/off
-SEND /sell hand
-SLEEP 2
-SH echo "== /sell hand =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-180
-SH wc -l < /tmp/mc.log > /tmp/off
-SEND /shop sell
-SLEEP 2
-SH echo "== /shop sell =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-180
-SH wc -l < /tmp/mc.log > /tmp/off
-SEND /worth
-SLEEP 2
-SH echo "== /worth =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-180
+#id 38
+SHOT s38
