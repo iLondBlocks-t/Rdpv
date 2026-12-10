@@ -1,7 +1,17 @@
-#id 48
-KEY 1
-SLEEP 1
-MOVE 512,300
-CLICK 512,300,3
-SLEEP 3
-SHOT comp1
+#id 49
+SH wc -l < /tmp/mc.log > /tmp/off
+SEND /wild
+SLEEP 4
+SH echo "== /wild =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-160
+SH wc -l < /tmp/mc.log > /tmp/off
+SEND /tpr
+SLEEP 4
+SH echo "== /tpr =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-160
+SH wc -l < /tmp/mc.log > /tmp/off
+SEND /rtp overworld
+SLEEP 4
+SH echo "== /rtp overworld =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-160
+SH wc -l < /tmp/mc.log > /tmp/off
+SEND /spawn
+SLEEP 4
+SH echo "== /spawn =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-160
