@@ -1,9 +1,2 @@
-#id 8
-KEY t
-SLEEP 1
-TYPE /register azertyui azertyui
-SLEEP 2
-SHOT
-KEY Return
-SLEEP 5
-SHOT
+#id 9
+SH grep -a CHAT /tmp/mc.log | tail -14
