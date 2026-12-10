@@ -1,6 +1,6 @@
-#id 27
-SH grep -a Queue /tmp/mc.log | tail -1; echo ---; grep -aiE  -> [10:07:50] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 9 of 269 for survival. Estimated wait: 4m 42s
+#id 28
+SH grep -a Queue /tmp/mc.log | tail -1; echo ---; grep -aiE  -> [10:08:57] [Render thread/INFO]: [System] [CHAT] [Queue] Sending you to survival...
 ---
-[09:34:32] [Render thread/INFO]: [System] [CHAT] │ │ registered │ welcome +Quartezman21
-
-SHOT -> shot 319772 bytes
+[10:08:58] [pool-5-thread-3/INFO]: [STDOUT]: Baritone world data dir: /home/RDP/.minecraft/baritone/crack.restcraft.net:25566/minecraft/spaw
+[10:08:58] [pool-5-thread-3/INFO]: [STDOUT]: Cached world directory: /home/RDP/.minecraft/baritone/crack.restcraft.net:25566/minecraft/spawn
+[10:08:58] [Render thread/INFO
