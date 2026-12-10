@@ -1,14 +1,8 @@
-#id 235
-CLICK 510,333 -> click 510,333
-SLEEP 10 -> slept 10
-SHOT r1 -> shot r1 57690 bytes
-SEND /rtp -> sent
-SLEEP 7 -> slept 7
-SHOT r2 -> shot r2 38177 bytes
-CLICK 512,205 -> click 512,205
-SLEEP 14 -> slept 14
-SHOT r3 -> shot r3 213928 bytes
-SH grep -ai 'CHAT' /tmp/mc.log | tail -3 -> [13:20:59] [Render thread/INFO]: [System] [CHAT] VIP real_z3tran » اول واحد يعيطي 10مليون اله اليترا
-[13:20:59] [Render thread/INFO]: [System] [CHAT] VIP +abo_el3ba » netherite for fighting emo58022
-[13:21:02] [Render thread/INFO]: [System] [CHAT] +B4__ » شباب مين معاه بون ميل
-
+#id 236
+SEND /kit -> sent
+SLEEP 4 -> slept 4
+SHOT k1 -> shot k1 84578 bytes
+SLEEP 5 -> slept 5
+SEND /kits -> sent
+SLEEP 4 -> slept 4
+SHOT k2 -> shot k2 85239 bytes
