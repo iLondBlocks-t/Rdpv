@@ -1,2 +1,2 @@
-#id 293
-SH flatpak remote-info --user flathub io.mrarm.mcpelauncher 2>&1 | head -14; echo ---; flatpak info --user io.mrarm.mcpelauncher 2>&1 | head -8; echo ---; df -h /home | tail -1; echo ---; command -v apksigner aapt openssl unzip; echo K293-DONE
+#id 294
+SH echo IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*'); id; hostname; ls -l /usr/bin/flatpak /usr/local/bin/flatpak 2>&1; ls -d /home/RDP/.local/share/flatpak 2>&1; echo PATH=$PATH; echo K294-DONE
