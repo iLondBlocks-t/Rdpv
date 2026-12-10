@@ -1,10 +1,16 @@
-#id 225
-MOVE 548,205
+#id 226
+KEY Escape
 SLEEP 1
-SHOT u4
-MOVE 584,205
-SLEEP 1
-SHOT u5
-MOVE 512,170
-SLEEP 1
-SHOT u6
+SEND /worth iron_ingot
+SLEEP 8
+SEND /worth wheat
+SLEEP 8
+SEND /worth gunpowder
+SLEEP 8
+SEND /worth carrot
+SLEEP 8
+SEND /worth gold_ingot
+SLEEP 8
+SEND /worth sugar_cane
+SLEEP 8
+SH grep -ai 'CHAT' /tmp/mc.log | tail -14
