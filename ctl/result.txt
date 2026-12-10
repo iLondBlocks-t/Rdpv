@@ -1,9 +1,7 @@
-#id 8
-KEY t -> key t
-SLEEP 1 -> slept 1
-TYPE /register azertyui azertyui -> typed
-SLEEP 2 -> slept 2
-SHOT -> shot 61109 bytes
-KEY Return -> key Return
-SLEEP 5 -> slept 5
-SHOT -> shot 102062 bytes
+#id 9
+SH grep -a CHAT /tmp/mc.log | tail -14 -> [09:35:01] [Render thread/INFO]: [System] [CHAT]  .LivingDawn7973 joined the lobby!
+[09:35:01] [Render thread/INFO]: [System] [CHAT]  +zSaeeDx joined the lobby!
+[09:35:02] [Render thread/INFO]: [System] [CHAT]  +Aishdvfhvr left the lobby!
+[09:35:03] [Render thread/INFO]: [System] [CHAT]  +MOH15__ left the lobby!
+[09:35:04] [Render thread/INFO]: [System] [CHAT]  +mangoooooooooo left the lobby!
+[09:
