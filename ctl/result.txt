@@ -1,21 +1,13 @@
-#id 226
-KEY Escape -> key Escape
+#id 227
+KEY 4 -> key 4
 SLEEP 1 -> slept 1
-SEND /worth iron_ingot -> sent
+SEND /worth -> sent
 SLEEP 8 -> slept 8
-SEND /worth wheat -> sent
-SLEEP 8 -> slept 8
-SEND /worth gunpowder -> sent
-SLEEP 8 -> slept 8
-SEND /worth carrot -> sent
-SLEEP 8 -> slept 8
-SEND /worth gold_ingot -> sent
-SLEEP 8 -> slept 8
-SEND /worth sugar_cane -> sent
-SLEEP 8 -> slept 8
-SH grep -ai 'CHAT' /tmp/mc.log | tail -14 -> [13:09:18] [Render thread/INFO]: [System] [CHAT] Omar21272 is died by +MrRox_
-[13:09:23] [Render thread/INFO]: [System] [CHAT] This item cannot be sold.
-[13:09:27] [Render thread/INFO]: [System] [CHAT] YOUSEF700 got killed by +izakkakahi
-[13:09:27] [Render thread/INFO]: [System] [CHAT] +morfine died.
-[13:09:36] [Render thread/INFO]: [System] [CHAT] This item cannot be sold.
-[13:09:39] [Render thre
+SEND /ah -> sent
+SLEEP 7 -> slept 7
+SHOT ah1 -> shot ah1 65144 bytes
+SH grep -ai 'CHAT' /tmp/mc.log | tail -8 -> [13:10:58] [Render thread/INFO]: [System] [CHAT] Omar21272 is died by AbderrahimGM
+[13:11:00] [Render thread/INFO]: [System] [CHAT] +itz_mr_esad67 got killed by AbderrahimGM
+[13:11:02] [Render thread/INFO]: [System] [CHAT] +Exinoth is no longer with us.
+[13:11:03] [Render thread/INFO]: [System] [CHAT] +Aura_Ht3_Crysta » +rrtgu7rdfuu comeee
+[13:11:05] [Render thread/INFO]: [System] [CHAT] +reSixe i
