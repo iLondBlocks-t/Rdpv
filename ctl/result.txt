@@ -1,5 +1,5 @@
-#id 214
-SH grep -ai 'position\|queue\|survival\|Welcome\|teleport' / -> [12:44:38] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 38 of 409 for survival. Estimated wait: 2m 38s
-[12:44:48] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 39 of 406 for survival. Estimated wait: --
-[12:44:58] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 38 of 406 for survival. Estimated wait: 2m 27s
+#id 215
+SH grep -ai 'position\|queue\|Welcome\|teleport\|joined' /tm -> [12:47:19] [Render thread/INFO]: [System] [CHAT]  .ss7575ss joined the lobby!
+[12:47:20] [Render thread/INFO]: [System] [CHAT]  +_ruomn_ii joined the lobby!
+[12:47:20] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 30 of 411 for survival. Estimated wait: 2m 5s
 
