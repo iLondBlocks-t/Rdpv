@@ -1,5 +1,21 @@
-#id 287
-SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*') -> IP=100.71.253.58
-NEWBOX
-K287-DONE
+#id 288
+SH export DISPLAY=:10; flatpak list --app --columns=applicat -> io.mrarm.mcpelauncher	v1.8.8
+LOG:
+nohup: failed to run command '/home/RDP/bedrock.sh': No such file or directory
+WINS:
+
+
+
+
+
+
+
+
+
+
+
+
+K288-DONE
+ls: cannot access '/home/RDP/bedrock.sh': No such file or directory
+ls: cannot access '/tmp/b.png': No such file or directory
 
