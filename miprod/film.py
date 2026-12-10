@@ -102,7 +102,7 @@ def build_world(b):
         "sky_time": 0.0, "sky_rotation": 40.0,
         "sunlight_strength": 0.9, "sunlight_angle": 145.0,
         "sunlight_color": "#FFD2A0", "ambient_color": "#5A6E8C", "night_color": "#20283C",
-        "sky_color": "#9FB6D0", "sky_clouds_show": True, "sky_clouds_color": "#E8DCE0",
+        "sky_color": "#9FB6D0", "sky_clouds_show": False, "sky_clouds_color": "#E8DCE0",
         "sky_clouds_speed": 0.4, "sky_clouds_height": 140.0,
         "fog_show": False, "fog_distance": 4000.0, "fog_size": 3000.0, "fog_height": 900.0,
         "fog_color": "#B9C6D4", "fog_color_custom": True, "ground_show": False,
@@ -346,9 +346,12 @@ def add_audio_and_title(b, ids):
         M.log("title failed:", e)
 
 
+CHECK_FRAMES = [0, 120, 300, 400, 600, 880]
+
+
 def render_stills(b, ids):
     os.makedirs(M.p("stills"), exist_ok=True)
-    frames = [20, 150, 260, 350, 400, 480, 600, 760, 880]
+    frames = CHECK_FRAMES if MODE == "check" else [20, 150, 260, 350, 400, 480, 600, 760, 880]
     for f in frames:
         try:
             b.call("set_frame", {"frame": f})
@@ -373,7 +376,7 @@ def main():
         M.log("saved")
     except Exception as e:
         M.log("save:", e)
-    if MODE in ("still", "animatic"):
+    if MODE in ("still", "animatic", "check"):
         render_stills(b, ids)
     if MODE == "movie":
         a, z = RANGE if RANGE else (0, END)
