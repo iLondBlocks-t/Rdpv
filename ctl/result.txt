@@ -1,7 +1,5 @@
-#id 9
-SH grep -a CHAT /tmp/mc.log | tail -14 -> [09:35:01] [Render thread/INFO]: [System] [CHAT]  .LivingDawn7973 joined the lobby!
-[09:35:01] [Render thread/INFO]: [System] [CHAT]  +zSaeeDx joined the lobby!
-[09:35:02] [Render thread/INFO]: [System] [CHAT]  +Aishdvfhvr left the lobby!
-[09:35:03] [Render thread/INFO]: [System] [CHAT]  +MOH15__ left the lobby!
-[09:35:04] [Render thread/INFO]: [System] [CHAT]  +mangoooooooooo left the lobby!
-[09:
+#id 10
+SH grep -a CHAT /tmp/mc.log | grep -aiE 'regist|login|passwo -> [09:33:40] [Render thread/INFO]: [System] [CHAT] │ │ register required
+[09:33:40] [Render thread/INFO]: [System] [CHAT] │ type /register <password> <confirm>
+[09:34:32] [Render thread/INFO]: [System] [CHAT] │ │ registered │ welcome +Quartezman21
+
