@@ -1,10 +1,9 @@
-#id 57
-KEY Escape -> key Escape
-SLEEP 1 -> slept 1
-KEY Escape -> key Escape
-SLEEP 1 -> slept 1
-KEY Escape -> key Escape
-SLEEP 2 -> slept 2
-SEND /rtp -> sent
-SLEEP 6 -> slept 6
-SHOT rtp5 -> shot rtp5 196081 bytes
+#id 200
+SH echo alive; ls -l /home/RDP/.ghtoken; wc -c < /home/RDP/. -> alive
+-rw-------+ 1 RDP RDP 378 Dec 10 10:57 /home/RDP/.ghtoken
+378
+
+SH cp /usr/local/bin/mcboot-farm.sh /home/RDP/mcboot.sh; sed -> 1
+
+SH pkill -f 'Knot[C]lient'; sleep 1; cd /home/RDP/mc-proof;  -> 1
+
