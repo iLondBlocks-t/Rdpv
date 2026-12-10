@@ -1,10 +1,14 @@
-#id 203
-SH xdotool getdisplaygeometry; W=$(xdotool search --name 'Mi -> 1024 576
-Window 2097160
-  Position: 85,48 (screen: 0)
-  Geometry: 854x480
+#id 204
+SH for w in $(xdotool search --name 'Minecraft'); do echo "$ -> 2097160 [Minecraft* 1.21.3 - Multiplayer (3rd-party Server)] Window 2097160   Position: 85,48 (screen: 0)   Geometry: 854x480 
+ACTIVE=
+Your windowmanager claims not to support _NET_ACTIVE_WINDOW, so the attempt to query the active window aborted.
+xdo_get_active_window reported an error
 
-SH curl -sfL https://raw.githubusercontent.com/iLondBlocks-t -> 1
+SH W=$(xdotool search --name 'Minecraft'|head -1); xdotool w -> typed-and-waited
+Your windowmanager claims not to support _NET_ACTIVE_WINDOW, so the attempt to activate the window was aborted.
+xdo_activate_window on window:2097160 reported an error
 
-SH (sleep 8; pkill -f '/home/RDP/farmctl.py') >/dev/null 2>& -> restart-queued
+SHOT s3 -> shot s3 137655 bytes
+SH tail -2 /tmp/mc.log -> [11:38:51] [Render thread/INFO]: [System] [CHAT] cdBearw25 has reached the goal [Sky's the Limit]
+[11:38:52] [Render thread/INFO]: [System] [CHAT]  .ToughBass5056 joined the lobby!
 
