@@ -1,3 +1,7 @@
 #id 300
-SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*') -> IP=100.86.227.115
+SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*') -> IP=100.71.253.58
+bash: line 1: flatpak: command not found
+HTTP/2 403 
+content-length: 5124
+K300-DONE
 
