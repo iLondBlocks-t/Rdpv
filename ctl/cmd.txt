@@ -1,16 +1,9 @@
-#id 226
-KEY Escape
+#id 227
+KEY 4
 SLEEP 1
-SEND /worth iron_ingot
+SEND /worth
 SLEEP 8
-SEND /worth wheat
-SLEEP 8
-SEND /worth gunpowder
-SLEEP 8
-SEND /worth carrot
-SLEEP 8
-SEND /worth gold_ingot
-SLEEP 8
-SEND /worth sugar_cane
-SLEEP 8
-SH grep -ai 'CHAT' /tmp/mc.log | tail -14
+SEND /ah
+SLEEP 7
+SHOT ah1
+SH grep -ai 'CHAT' /tmp/mc.log | tail -8
