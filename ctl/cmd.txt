@@ -1,6 +1,4 @@
-#id 53
-SH wc -l < /tmp/mc.log > /tmp/off
-SEND /rtp
-SLEEP 6
-SH sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-160
-SHOT rtp3
+#id 54
+CLICK 512,497
+SLEEP 3
+SHOT verify1
