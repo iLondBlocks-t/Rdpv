@@ -1,2 +1,2 @@
-#id 274
-SH echo ==FLATPAK==; tail -6 /tmp/bedrock.log; echo ==APK==; tail -4 /tmp/apk.log; ls -l /tmp/mcpe014.apk 2>/dev/null
+#id 275
+SH ls -l /tmp/mcpe014.apk 2>/dev/null; tail -3 /tmp/apk.log; echo ---DISPLAY---; ls /tmp/.X11-unix/; pgrep -a Xorg | head -3; pgrep -a Xvfb | head -3; echo ---FLATPAK-APP---; flatpak list --app --columns=application,version 2>/dev/null | head
