@@ -48,7 +48,7 @@ def sh(cmd, timeout=180):
         return "TIMEOUT after %ss" % timeout
 
 def focus():
-    sh("W=$(xdotool search --name 'Minecraft' 2>/dev/null | head -1); [ -n \"$W\" ] && xdotool windowactivate --sync $W 2>/dev/null; true")
+    sh("W=$(xdotool search --name 'Minecraft' 2>/dev/null | head -1); if [ -n \"$W\" ]; then xdotool windowfocus --sync $W 2>/dev/null; xdotool windowactivate --sync $W 2>/dev/null; fi; sleep 0.3; true")
 
 def shot(name="last"):
     sh("ffmpeg -y -loglevel error -f x11grab -video_size 1024x576 -i :99 -frames:v 1 /tmp/shot.png", 60)
@@ -71,7 +71,7 @@ def handle(line):
         return "typed"
     if cmd == "SEND":
         focus()
-        sh("xdotool type --delay 45 --clearmodifiers %s; sleep 0.4; xdotool key Return" % json_quote(arg))
+        sh("xdotool key --clearmodifiers t; sleep 0.5; xdotool type --delay 45 --clearmodifiers %s; sleep 0.4; xdotool key Return" % json_quote(arg))
         return "sent"
     if cmd == "KEY":
         focus()
