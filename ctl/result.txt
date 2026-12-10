@@ -1,7 +1,8 @@
-#id 253
-KEY t -> key t
+#id 254
+KEY e -> key e
 SLEEP 1 -> slept 1
-TYPE /ah wood -> typed
-KEY Return -> key Return
-SLEEP 3 -> slept 3
-SHOT ahw -> shot ahw 61096 bytes
+SHOT turn1 -> shot turn1 129349 bytes
+SH xdotool mousemove_relative -- 300 0; sleep 0.3; xdotool m -> turn-done
+
+SLEEP 1 -> slept 1
+SHOT turn2 -> shot turn2 141892 bytes
