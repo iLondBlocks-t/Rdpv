@@ -72,6 +72,14 @@ def body_part(parts, *names):
     return None
 
 
+
+ROCKS = [(14.0, 34.0, "mossy_cobblestone", 1.7), (26.0, 36.0, "stone", 1.3),
+         (30.0, 40.5, "cobblestone", 1.0), (18.0, 26.0, "stone", 1.5),
+         (24.0, 24.0, "mossy_cobblestone", 1.1), (37.0, 39.0, "stone", 1.9),
+         (12.0, 47.0, "cobblestone", 2.1), (28.0, 49.0, "stone", 1.6),
+         (8.0, 38.0, "stone", 1.4), (32.0, 47.0, "mossy_cobblestone", 1.2)]
+
+
 def hero_x(frame):
     if frame >= WALK_END:
         return HERO_X1
@@ -94,10 +102,10 @@ def build_world(b):
     M.log("== background")
     bg = b.call("set_background", {
         "sky_time": -45.0, "sky_rotation": 30.0,
-        "sunlight_strength": 0.95, "sunlight_angle": 0.45,
-        "sunlight_color": "#FFC48C", "ambient_color": "#5C6A84", "night_color": "#232A3C",
-        "sky_color": "#8FB0D4", "sky_clouds_show": False, "sky_clouds_color": "#F0E4D8",
-        "sky_clouds_speed": 0.3, "sky_clouds_height": 3000.0, "sky_clouds_size": 1600.0,
+        "sunlight_strength": 1.0, "sunlight_angle": 0.526,
+        "sunlight_color": "#FFD2A0", "ambient_color": "#7A86A0", "night_color": "#2A3348",
+        "sky_color": "#8FB0D4", "sky_clouds_show": True, "sky_clouds_color": "#F2E8DC",
+        "sky_clouds_speed": 0.3, "sky_clouds_height": 2000.0, "sky_clouds_size": 1600.0,
         "fog_show": False, "fog_distance": 12000.0, "fog_size": 2000.0, "fog_height": 2000.0,
         "fog_color": "#C9BBAE", "fog_color_custom": True, "fog_sky": False,
         "ground_show": True, "grass_color": "#6F8A45", "foliage_color": "#5E7638",
@@ -141,6 +149,18 @@ def build_world(b):
         if o.get("part_of") == heid:
             hparts[o.get("part") or o.get("name")] = o["id"]
     M.log("hero parts:", json.dumps(hparts))
+
+    M.log("== rocks")
+    for i, (x, y, blk, sc) in enumerate(ROCKS):
+        try:
+            r = b.call("create_object", {"type": "block", "name": "Rock%d" % i})
+            rid = r.get("id")
+            b.call("set_object_settings", {"id": rid, "settings": {"block": blk}})
+            b.call("set_values", {"id": rid, "frame": 0, "values": dict(vec(x, y, sc * 0.35),
+                                                                        sca_x=sc, sca_y=sc, sca_z=sc,
+                                                                        rot_z=(i * 37) % 360)})
+        except Exception as ex:
+            M.log("rock %d failed: %s" % (i, ex))
 
     M.log("== camera")
     cam = b.call("create_object", {"type": "camera", "name": "Cam"})
@@ -215,27 +235,27 @@ def animate(b, ids):
         K.add(eid, END, {"alpha": 1.0})
 
     shots = [
-        (0, 107, [(0, (18.0, 44.0, 2.5), (34.0, 30.0, 10.0), 50.0),
-                  (107, (19.0, 45.0, 2.7), (34.0, 30.0, 10.4), 48.0)], {}),
+        (0, 107, [(0, (16.0, 48.0, 2.5), (34.0, 30.0, 11.0), 50.0),
+                  (107, (17.0, 49.0, 2.7), (34.0, 30.0, 11.2), 48.0)], {}),
         (108, 191, [(108, (hero_x(108) + 2.2, 38.6, 2.4), (hero_x(108), HERO_Y, 1.2), 40.0),
                     (191, (hero_x(191) + 2.2, 38.6, 2.4), (hero_x(191), HERO_Y, 1.2), 40.0)],
          dict(DOF_ON, cam_dof_depth=5.0)),
-        (192, 287, [(192, (16.0, 44.0, 3.0), (32.0, 31.0, 9.0), 46.0),
-                    (287, (17.0, 45.0, 3.2), (33.0, 31.0, 9.6), 44.0)], {}),
-        (288, 383, [(288, (20.0, 40.0, 1.0), (34.0, 30.0, 13.0), 58.0),
-                    (383, (21.0, 41.0, 0.9), (34.0, 30.0, 13.6), 56.0)], {}),
+        (192, 287, [(192, (14.0, 46.0, 3.0), (32.0, 30.0, 11.0), 46.0),
+                    (287, (15.0, 47.0, 3.2), (33.0, 30.0, 11.2), 44.0)], {}),
+        (288, 383, [(288, (18.0, 40.0, 1.2), (34.0, 30.0, 14.0), 62.0),
+                    (383, (19.0, 41.0, 1.1), (34.0, 30.0, 14.4), 60.0)], {}),
         (384, 431, [(384, (34.0, 45.0, 19.5), (34.0, 33.0, 18.6), 34.0),
                     (431, (34.0, 43.5, 19.2), (34.0, 33.0, 18.6), 30.0)],
          dict(DOF_ON, cam_dof_depth=11.0)),
-        (432, 539, [(432, (22.0, 50.0, 4.0), (33.0, 31.0, 11.0), 46.0),
-                    (539, (21.0, 51.0, 4.3), (33.0, 31.0, 11.0), 44.0)], {}),
-        (540, 659, [(540, (HERO_X1 + 1.6, 37.6, 2.2), (HERO_X1 + 0.1, HERO_Y, 2.6), 38.0),
-                    (659, (HERO_X1 + 1.3, 36.9, 2.5), (HERO_X1, HERO_Y, 3.2), 36.0)],
+        (432, 539, [(432, (20.0, 52.0, 4.0), (33.0, 31.0, 11.0), 46.0),
+                    (539, (19.0, 53.0, 4.3), (33.0, 31.0, 11.0), 44.0)], {}),
+        (540, 659, [(540, (HERO_X1 + 1.6, 37.4, 2.0), (HERO_X1 + 0.1, HERO_Y, 1.5), 38.0),
+                    (659, (HERO_X1 + 1.3, 36.9, 2.2), (HERO_X1, HERO_Y, 2.0), 36.0)],
          dict(DOF_ON, cam_dof_depth=2.6)),
-        (660, 779, [(660, (10.0, 50.0, 3.0), (32.0, 31.0, 11.0), 52.0),
-                    (779, (11.5, 51.0, 3.3), (32.0, 31.0, 11.0), 52.0)], {}),
-        (780, END, [(780, (11.5, 51.0, 3.3), (32.0, 31.0, 11.0), 52.0),
-                    (END, (13.0, 52.0, 3.6), (32.0, 31.0, 11.5), 52.0)], {}),
+        (660, 779, [(660, (8.0, 52.0, 3.0), (32.0, 31.0, 11.0), 50.0),
+                    (779, (9.5, 53.0, 3.3), (32.0, 31.0, 11.0), 50.0)], {}),
+        (780, END, [(780, (9.5, 53.0, 3.3), (32.0, 31.0, 11.0), 50.0),
+                    (END, (11.0, 54.0, 3.6), (32.0, 31.0, 11.5), 50.0)], {}),
     ]
     for (start, end, keys, extra) in shots:
         frames = aim(keys)
