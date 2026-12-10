@@ -29,25 +29,34 @@ class Bridge:
         self.buf = b""
         self.n = 0
 
-    def call(self, cmd, args=None, timeout=900):
-        self.n += 1
-        req = json.dumps({"id": self.n, "cmd": cmd, "args": args or {}}) + "\n"
-        self.s.sendall(req.encode())
-        self.s.settimeout(timeout)
+    def call(self, cmd, args=None, timeout=900, busy_wait=420):
+        """Send a command. While the app reports itself busy (still loading assets,
+        rendering, saving) keep retrying the same command instead of failing."""
+        t0 = time.time()
         while True:
-            while b"\n" not in self.buf:
-                chunk = self.s.recv(1 << 16)
-                if not chunk:
-                    raise RuntimeError("bridge closed the socket")
-                self.buf += chunk
-            line, self.buf = self.buf.split(b"\n", 1)
-            if not line.strip():
-                continue
-            msg = json.loads(line)
-            if msg.get("id") == self.n:
-                if not msg.get("ok"):
-                    raise RuntimeError("%s failed: %s" % (cmd, json.dumps(msg.get("error"))[:900]))
-                return msg.get("result")
+            self.n += 1
+            req = json.dumps({"id": self.n, "cmd": cmd, "args": args or {}}) + "\n"
+            self.s.sendall(req.encode())
+            self.s.settimeout(timeout)
+            while True:
+                while b"\n" not in self.buf:
+                    chunk = self.s.recv(1 << 16)
+                    if not chunk:
+                        raise RuntimeError("bridge closed the socket")
+                    self.buf += chunk
+                line, self.buf = self.buf.split(b"\n", 1)
+                if not line.strip():
+                    continue
+                msg = json.loads(line)
+                if msg.get("id") == self.n:
+                    if msg.get("ok"):
+                        return msg.get("result")
+                    err = msg.get("error") or {}
+                    code = err.get("code") if isinstance(err, dict) else None
+                    if code == "busy" and time.time() - t0 < busy_wait:
+                        time.sleep(2.0)
+                        break
+                    raise RuntimeError("%s failed: %s" % (cmd, json.dumps(err)[:900]))
 
     # convenience
     def status(self):
@@ -71,6 +80,13 @@ def launch(wait=240, extra_args=None):
             b = Bridge()
             st = b.call("get_status", timeout=30)
             log("bridge up in %.1fs" % (time.time() - t0), json.dumps(st)[:300])
+            while time.time() - t0 < wait:
+                state = (st or {}).get("window_state")
+                if state not in ("load_assets", "loading", "startup"):
+                    break
+                time.sleep(3)
+                st = b.call("get_status", timeout=30)
+            log("app ready after %.1fs" % (time.time() - t0), json.dumps(st)[:300])
             return b, proc
         except Exception as e:
             last = e
