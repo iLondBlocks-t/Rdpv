@@ -1,11 +1,8 @@
-#id 235
-CLICK 510,333
-SLEEP 10
-SHOT r1
-SEND /rtp
-SLEEP 7
-SHOT r2
-CLICK 512,205
-SLEEP 14
-SHOT r3
-SH grep -ai 'CHAT' /tmp/mc.log | tail -3
+#id 236
+SEND /kit
+SLEEP 4
+SHOT k1
+SLEEP 5
+SEND /kits
+SLEEP 4
+SHOT k2
