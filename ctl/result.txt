@@ -1,7 +1,9 @@
-#id 271
-SH whoami; id -u; curl -s -o /dev/null -w 'repo:%{http_code} -> RDP
-1002
-repo:200
-
-SH nohup bash -c 'set -x; sudo -n apt-get update -qq; sudo - -> launched
-
+#id 272
+SH tail -25 /tmp/bedrock.log 2>/dev/null; echo ---; flatpak  -> + sudo -n apt-get update -qq
+sudo: interactive authentication is required
++ sudo -n DEBIAN_FRONTEND=noninteractive apt-get install -y -qq flatpak
+sudo: interactive authentication is required
++ flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+bash: line 1: flatpak: command not found
++ flatpak install -y --user flathub io.mrarm.mcpelauncher
+bash: line
