@@ -85,6 +85,8 @@ def body_part(parts, *names):
 # ------------------------------------------------------------------ build
 def build_world(b):
     M.log("== project")
+    import shutil
+    shutil.rmtree(M.p("project"), ignore_errors=True)
     b.call("project_new", {"name": "ColossusAtDawn", "folder": M.p("project"), "discard": True})
     b.call("set_project_settings", {"settings": {
         "tempo": FPS,
