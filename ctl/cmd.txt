@@ -1,2 +1,2 @@
-#id 287
-SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*'); echo IP=$IP; ps -eo pid,args | grep -i 'cmd.txt' | grep -v grep | head -4; if [ "$IP" = "100.86.227.115" ]; then (sleep 8; pkill -f 'cmd.txt') >/dev/null 2>&1 & echo OLDKILL; else echo NEWBOX; fi; echo K287-DONE
+#id 288
+SH export DISPLAY=:10; flatpak list --app --columns=application,version | head -5; ls -l /home/RDP/bedrock.sh; nohup /home/RDP/bedrock.sh >/tmp/bedrock.log 2>&1 </dev/null & sleep 40; echo LOG:; tail -6 /tmp/bedrock.log; echo WINS:; xdotool search --onlyvisible --name '.*' getwindowname %@ 2>/dev/null | head -12; import -window root /tmp/b.png 2>/dev/null; ls -l /tmp/b.png; echo K288-DONE
