@@ -1,27 +1,7 @@
-#id 270
-SH curl -s --max-time 25 'https://api.mcsrvstat.us/3/144.217 -> {
- "online": true,
- "version": "v0.14.x alpha",
- "protocol": null,
- "software": "Genisys 1.1dev-422",
- "plugins": [
-  {
-   "name": "AvatarElements",
-   "version": "2.1.0"
-  },
-  {
-   "name": "JavaBridge",
-   "version": "0.1.0"
-  },
-  {
-   "name": "Leaderboard",
-   "version": "1.1.0"
-  },
-  {
-   "name": "NULLAnomalies",
-   "version": "0.1.0"
-  },
-  {
-   "name": "NULLArabic",
-   "version": "0.1.0"
- 
+#id 271
+SH whoami; id -u; curl -s -o /dev/null -w 'repo:%{http_code} -> RDP
+1002
+repo:200
+
+SH nohup bash -c 'set -x; sudo -n apt-get update -qq; sudo - -> launched
+
