@@ -112,16 +112,18 @@ def build_world(b):
 
     M.log("== terrain")
     ter_ids = []
-    for (tpath, (ox, oy)) in assets.make_film_terrain_tiles(M.p("assets")):
-        try:
-            tr = b.call("import_scenery", {"path": tpath, "name": "ridge_%d_%d" % (ox, oy)}, timeout=900)
-        except Exception as e:
-            M.log("terrain tile %s failed: %s" % (os.path.basename(tpath), e))
-            continue
+    try:
+        t0 = time.time()
+        tpath = assets.make_film_terrain(M.p("assets", "terrain.nbt"))
+        M.log("terrain file:", tpath, os.path.getsize(tpath), "bytes")
+        tr = b.call("import_scenery", {"path": tpath, "name": "Plateau"}, timeout=1800)
         tid = tr.get("id")
-        b.call("set_values", {"id": tid, "frame": 0, "values": vec(ox, oy, 0)})
+        b.call("set_values", {"id": tid, "frame": 0, "values": vec(0, 0, 0)})
         ter_ids.append(tid)
-    M.log("terrain tiles:", ter_ids)
+        M.log("terrain ok in %.1fs:" % (time.time() - t0), json.dumps(tr)[:400])
+    except Exception as e:
+        M.log("TERRAIN IMPORT FAILED:", str(e)[:400])
+    M.log("terrain ids:", ter_ids)
     try:
         rui = b.call("import_scenery", {"path": assets.make_ruins(M.p("assets", "ruins.nbt")),
                                         "name": "Ruins"}, timeout=900)
