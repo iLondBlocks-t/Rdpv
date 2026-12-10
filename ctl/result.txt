@@ -1,9 +1,6 @@
-#id 200
-SH echo alive; ls -l /home/RDP/.ghtoken; wc -c < /home/RDP/. -> alive
--rw-------+ 1 RDP RDP 378 Dec 10 10:57 /home/RDP/.ghtoken
-378
-
-SH cp /usr/local/bin/mcboot-farm.sh /home/RDP/mcboot.sh; sed -> 1
-
-SH pkill -f 'Knot[C]lient'; sleep 1; cd /home/RDP/mc-proof;  -> 1
+#id 201
+SHOT s1 -> shot s1 57142 bytes
+SLEEP 3 -> slept 3
+SH tail -2 /tmp/mc.log -> [11:32:10] [Render thread/INFO]: [System] [CHAT] +salampmgo has reached the goal [Sky's the Limit]
+[11:32:10] [Render thread/INFO]: [System] [CHAT] +salampmgo has made the advancement [Diamonds!]
 
