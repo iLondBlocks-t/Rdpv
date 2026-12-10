@@ -123,12 +123,18 @@ def write_wav(path, samples, rate=44100):
     return path
 
 
-def make_score(path, seconds=40.0, rate=22050, reveal=15.0, climax=24.0):
+def make_score(path, seconds=40.0, rate=22050, reveal=15.0, climax=24.0,
+               walk_end=8.33, groan=(17.9, 23.5)):
     n = int(seconds * rate)
     out = []
     rnd = random.Random(11)
     lp = 0.0
     lp2 = 0.0
+    step_times = []
+    st0 = 0.15
+    while st0 < walk_end:
+        step_times.append(st0)
+        st0 += 0.417
     for i in range(n):
         t = i / rate
         # drone: two detuned low sines with slow swell
@@ -157,10 +163,28 @@ def make_score(path, seconds=40.0, rate=22050, reveal=15.0, climax=24.0):
             k = min(1.0, (t - reveal) / 2.0)
             shim = 0.035 * k * (math.sin(2 * math.pi * 660 * t) + 0.6 * math.sin(2 * math.pi * 990 * t + 1.1))
             shim *= 0.6 + 0.4 * math.sin(2 * math.pi * t / 3.5)
+        # footsteps on stone: short low thud with a scuff of noise
+        step = 0.0
+        for st_t in step_times:
+            dt = t - st_t
+            if 0.0 <= dt < 0.20:
+                e = math.exp(-dt * 26.0)
+                step += e * (0.24 * math.sin(2 * math.pi * (86 - 30 * dt) * dt)
+                             + 0.10 * rnd.uniform(-1, 1))
+        # the colossus grinds as its head turns
+        groan_s = 0.0
+        g0, g1 = groan
+        if g0 < t < g1:
+            k = (t - g0) / (g1 - g0)
+            genv = math.sin(math.pi * k) ** 0.7
+            groan_s = genv * (0.10 * math.sin(2 * math.pi * (37 + 6 * k) * t)
+                              + 0.05 * math.sin(2 * math.pi * (55.5 + 9 * k) * t + 1.3)
+                              + 0.04 * lp * 3.0)
         # gentle fade in/out
         env = min(1.0, t / 1.5) * min(1.0, (seconds - t) / 2.0)
-        l = env * (drone * swell + wind * 0.35 + riser + boom + shim)
-        r = env * (drone * swell * 0.96 + wind * 0.33 + riser * 0.92 + boom + shim * 1.05)
+        l = env * (drone * swell + wind * 0.35 + riser + boom + shim + step + groan_s)
+        r = env * (drone * swell * 0.96 + wind * 0.33 + riser * 0.92 + boom + shim * 1.05
+                   + step * 0.94 + groan_s * 0.97)
         out.append((l, r))
     peak = max(0.001, max(max(abs(a), abs(b)) for a, b in out))
     g = 0.82 / peak
