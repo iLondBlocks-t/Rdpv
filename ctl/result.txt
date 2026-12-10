@@ -1,7 +1,5 @@
-#id 249
-SHOT chop2 -> shot chop2 118301 bytes
+#id 250
 KEY e -> key e
 SLEEP 1 -> slept 1
-SHOT inv2 -> shot inv2 48182 bytes
-KEY e -> key e
-SLEEP 1 -> slept 1
+xdotool mousemove 437 425 click 3; sleep 0.3; xdotool mousem -> unknown: XDOTOOL
+SHOT craft1 -> shot craft1 58779 bytes
