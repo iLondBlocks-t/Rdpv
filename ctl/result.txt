@@ -1,8 +1,5 @@
-#id 301
-SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*') -> IP=100.71.253.58
-bash: line 1: flatpak: command not found
-APKPURE:
-HTTP/2 403 
-content-length: 5124
-K301-DONE
+#id 302
+SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*') -> IP=100.86.227.115
+OLD-KILL-SCHED
+K302-DONE
 
