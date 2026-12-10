@@ -18,6 +18,14 @@ on:
         description: seconds after that before third screenshot
         required: true
         default: "25"
+      ip:
+        description: optional target tailnet ip (skips artifact download)
+        required: false
+        default: ""
+      pw:
+        description: optional rdp password
+        required: false
+        default: ""
 permissions:
   actions: read
   contents: read
@@ -49,6 +57,7 @@ jobs:
           gh run download ${{ github.event.inputs.run_id }} -n rdp-coords -D /tmp/coords -R ${{ github.repository }} || true
           base64 -d /tmp/coords/coords.txt > /tmp/creds.txt || true
           IP=$(sed -n 1p /tmp/creds.txt); PASS=$(sed -n 2p /tmp/creds.txt)
+          if [ -n "${{ github.event.inputs.ip }}" ]; then IP="${{ github.event.inputs.ip }}"; PASS="${{ github.event.inputs.pw }}"; fi
           echo "target=$IP passlen=${#PASS}"
           echo "::add-mask::$PASS"
           export DISPLAY=:0
