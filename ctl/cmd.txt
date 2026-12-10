@@ -1,5 +1,5 @@
-#id 220
-SH xdotool mousemove_relative -- 250 0; sleep 0.6; echo turned
-SHOT g1
-SH xdotool keydown w; sleep 1.5; xdotool keyup w; sleep 0.5; echo walked
-SHOT g2
+#id 221
+SEND #surface
+SLEEP 22
+SHOT h1
+SH grep -ai 'baritone' /tmp/mc.log | tail -4
