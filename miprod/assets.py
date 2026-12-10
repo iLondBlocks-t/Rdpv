@@ -612,3 +612,74 @@ def make_swatch(path):
         for z in range(3):
             blocks.append((i, 0, z, i))
     return write_structure_zup(path, len(palette), 1, 3, palette, blocks)
+
+
+def make_stone_skin(path, glow=(120, 226, 255)):
+    """A 64x64 skin painted as carved stone, with two bright eyes on the face."""
+    W = H = 64
+    px = bytearray(W * H * 4)
+    import random as _r
+    rnd = _r.Random(7)
+
+    def put(x, y, rgb, a=255):
+        i = (y * W + x) * 4
+        px[i:i + 4] = bytes((rgb[0], rgb[1], rgb[2], a))
+
+    def rect(x, y, w, h, rgb, a=255):
+        for yy in range(y, y + h):
+            for xx in range(x, x + w):
+                if 0 <= xx < W and 0 <= yy < H:
+                    put(xx, yy, rgb, a)
+
+    def stone(base, jitter=14):
+        return tuple(max(0, min(255, c + rnd.randint(-jitter, jitter))) for c in base)
+
+    for (x, y, w, h) in [(32, 0, 32, 16), (16, 32, 24, 16), (40, 32, 16, 16),
+                         (48, 48, 16, 16), (0, 32, 16, 16), (0, 48, 16, 16)]:
+        rect(x, y, w, h, (0, 0, 0), 0)
+
+    # whole skin: weathered stone with darker courses
+    for y in range(64):
+        for x in range(64):
+            base = (128, 130, 126)
+            if (y // 4) % 2 == 0:
+                base = (118, 120, 117)
+            put(x, y, stone(base, 12), 255)
+    for y in range(0, 64, 8):
+        rect(0, y, 64, 1, (92, 94, 92))
+    for x in range(0, 64, 16):
+        rect(x, 0, 1, 64, (96, 98, 96))
+
+    # face: sunken sockets with glowing eyes, a heavy brow, a cracked jaw
+    rect(8, 8, 8, 8, (140, 142, 136))
+    rect(8, 8, 8, 2, (104, 106, 102))
+    rect(9, 11, 3, 2, (34, 36, 40))
+    rect(13, 11, 3, 2, (34, 36, 40))
+    rect(9, 12, 3, 1, glow)
+    rect(13, 12, 3, 1, glow)
+    rect(11, 14, 2, 1, (86, 88, 84))
+    rect(8, 15, 8, 1, (98, 100, 96))
+    rect(12, 13, 1, 2, (70, 72, 70))
+    # cracks
+    for _ in range(26):
+        cx, cy = rnd.randint(0, 63), rnd.randint(0, 63)
+        rect(cx, cy, rnd.choice((1, 1, 2)), 1, (84, 86, 84))
+    # legs darker, arms lighter
+    rect(0, 16, 16, 16, (112, 114, 110))
+    rect(40, 16, 16, 16, (140, 142, 137))
+
+    import struct, zlib
+    raw = b"".join(b"\x00" + bytes(px[y * W * 4:(y + 1) * W * 4]) for y in range(H))
+
+    def chunk(tag, data):
+        c = tag + data
+        return struct.pack(">I", len(data)) + c + struct.pack(">I", zlib.crc32(c) & 0xFFFFFFFF)
+
+    png = (b"\x89PNG\r\n\x1a\n"
+           + chunk(b"IHDR", struct.pack(">IIBBBBB", W, H, 8, 6, 0, 0, 0))
+           + chunk(b"IDAT", zlib.compress(raw, 9))
+           + chunk(b"IEND", b""))
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "wb") as f:
+        f.write(png)
+    return path
