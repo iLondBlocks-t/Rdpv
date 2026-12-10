@@ -1,2 +1,2 @@
-#id 312
-SH IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*"); echo IP=$IP; if [ "$IP" = "100.71.253.58" ]; then grep -nE "startswith|elif" /home/RDP/farmctl.py 2>/dev/null | head -10; printf "#!/bin/bash\nexport DISPLAY=:10\nexec flatpak run io.mrarm.mcpelauncher\n" > /home/RDP/bedrock.sh; chmod +x /home/RDP/bedrock.sh; command -v xdotool import scrot; nohup /home/RDP/bedrock.sh >/tmp/bedrock.log 2>&1 </dev/null & sleep 25; tail -6 /tmp/bedrock.log; echo WINS:; DISPLAY=:10 xdotool search --onlyvisible --name ".*" getwindowname %@ 2>/dev/null | head -8; DISPLAY=:10 import -window root /tmp/bed3.png 2>/dev/null; ls -l /tmp/bed3.png; else echo NOT-NEW-BOX; fi; echo K-DONE
+#id 320
+SH echo IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*"); uptime -p; command -v xdotool import; ls /tmp/.X11-unix
