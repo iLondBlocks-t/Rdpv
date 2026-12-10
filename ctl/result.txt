@@ -1,5 +1,4 @@
-#id 285
-SH hostname; flatpak list --app --columns=application,versio -> runnervm5g69j
-io.mrarm.mcpelauncher	v1.8.8
-VERIFY2-DONE
-
+#id 1796918942
+SH ip -4 addr show tailscale0 2>/dev/null | grep -o '100\.[0 -> 100.86.227.115
+66 [kworker/R-edac-poller]
+10969 java -Xmx3G -Xms512m -Djava.library.path=/home/RDP/mc-proof/natives -Djna.tmpdir=/home/RDP/mc-proof/natives -Dfabric.gameJarPath=/home/RDP/.minecraft/versions/1.21.3/1.21.3.jar -cp /home/RDP/.minecraft/libraries/com/fasterxml/jackson/core/jackson-annotations/2.13.4/jackson-annotations-2.13.4.jar:/home/RDP/.minecraft/libraries/com/fasterxml/jackson/co
