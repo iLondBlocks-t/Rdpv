@@ -1,2 +1,3 @@
-#id 270
-SH curl -s --max-time 25 'https://api.mcsrvstat.us/3/144.217.64.5:6837' > /tmp/ms.json; python3 -c "import json;d=json.load(open('/tmp/ms.json'));print(json.dumps({k:d.get(k) for k in ['online','version','protocol','software','plugins','players','motd','hostname','gametype']},indent=1)[:1200])"
+#id 271
+SH whoami; id -u; curl -s -o /dev/null -w 'repo:%{http_code}\n' --max-time 20 https://dl.flathub.org/repo/flathub.flatpakrepo
+SH nohup bash -c 'set -x; sudo -n apt-get update -qq; sudo -n DEBIAN_FRONTEND=noninteractive apt-get install -y -qq flatpak; flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo; flatpak install -y --user flathub io.mrarm.mcpelauncher; echo BEDROCK-INSTALL-EXIT=$?' > /tmp/bedrock.log 2>&1 & echo launched
