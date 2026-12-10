@@ -1,4 +1,4 @@
-#id 22
-SH grep -a Queue /tmp/mc.log | tail -1; tail -1 /tmp/mc.log  -> [09:52:23] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 65 of 229 for survival. Estimated wait: 2m 24s
-[09:52:30] [Render thread/INFO]: [System] [CHAT]  +kalil2323 left the lobby!
+#id 23
+SH grep -a Queue /tmp/mc.log | tail -1; tail -1 /tmp/mc.log  -> [09:53:03] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 55 of 219 for survival. Estimated wait: 1m 51s
+[09:53:12] [Render thread/INFO]: [System] [CHAT]  +FarmAURA_ left the lobby!
 
