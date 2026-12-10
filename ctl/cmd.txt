@@ -1,2 +1,4 @@
-#id 262
-SH echo 'H4sIAEOvGmsC/+2WQQrCMBBFv9XapngG7+ARFAUXulJ0HWpogrGVJmvPrlIUK1KKUHTx32L4GWbebJNAbFKtTtKbNEC4NwevIQIMl8pk2mN8iyuVZ/duDLGWXpVGWodwas9aRhjObJEeHSAueNJ/qe1p2KKQQgoppJBCCv9IWFELqMqn8D7cJHwcbRV+IvwqdEaEwVx6Wf+IEUIIIYSQ7hGIF7k33iiXVO/R1lhV68WIdqp0psjRm+AKUoeK9oUTAAA=' | base64 -d > /home/RDP/.minecraft/schematics/farmd.schematic; echo 'H4sIAEOvGmsC/+3WTwuCMBgG8CfJP5MufYG+Qx+hKOhQp6LOw4YbmYbu3GevGIaKDBFED+9zeHk2tt+uC8HOkRRPrlXkwL2pu5ZgDryDULHUWH3rUaTxbzcAO3EtcsWTAu4meUnuw9smWfQoAPbGP8vK7B7LLQIJJJBAAgkkcEKgSa3AjLbSPGwDy0c7lVHAXmWw+JjvuOb1j5hTmd1juUUggQQSSCCBBE4INKkVmNFWmodtYPlopzIK2KsMFoZgn2qllShCs15cVCJqewH8q8gLlaWYrfEB7uqc74UTAAA=' | base64 -d > /home/RDP/.minecraft/schematics/farml.schematic; ls -l /home/RDP/.minecraft/schematics/; echo ===; grep -iE 'Disconnected|Internal Exception|moved wrongly|flying|kicked' /home/RDP/mc-proof/logs/latest.log | tail -6 | cut -c1-220
+#id 263
+KEY Escape
+SLEEP 2
+SHOT pm1
