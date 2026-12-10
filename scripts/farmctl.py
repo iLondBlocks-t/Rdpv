@@ -27,11 +27,34 @@ def api(path, method="GET", data=None):
         log("api %s %s -> %s" % (method, path, e.code))
         return None
 
+_CACHE = {}
+
 def get_text(path):
-    d = api(path)
-    if not d or "content" not in d:
-        return ""
-    return base64.b64decode(d["content"]).decode("utf-8", "replace")
+    """Conditional GET: a 304 does not consume API quota."""
+    url = "https://api.github.com/repos/%s/contents/%s?ref=%s" % (REPO, path, BR)
+    hdrs = {"Authorization": "Bearer " + TOK, "Accept": "application/vnd.github+json"}
+    etag, cached = _CACHE.get(path, (None, ""))
+    if etag:
+        hdrs["If-None-Match"] = etag
+    req = urllib.request.Request(url, headers=hdrs)
+    try:
+        r = urllib.request.urlopen(req, timeout=25)
+        raw = json.load(r)
+        txt = base64.b64decode(raw["content"]).decode("utf-8", "replace")
+        _CACHE[path] = (r.headers.get("ETag"), txt)
+        return txt
+    except urllib.error.HTTPError as e:
+        if e.code == 304:
+            return cached
+        if e.code in (403, 429):
+            log("rate limited, backing off 90s")
+            time.sleep(90)
+            return cached
+        log("get %s -> %s" % (path, e.code))
+        return cached
+    except Exception as e:
+        log("get err %r" % (e,))
+        return cached
 
 def put(path, raw, msg="ctl"):
     d = api(path)
@@ -147,7 +170,7 @@ def tick(last, idle):
             _idle[0] += 1
             if _idle[0] % 150 == 0:
                 put("ctl/heartbeat.txt", (time.strftime("%Y-%m-%dT%H:%M:%SZ") + " alive\n").encode(), "hb")
-        time.sleep(4)
+        time.sleep(6)
 
 if __name__ == "__main__":
     main()
