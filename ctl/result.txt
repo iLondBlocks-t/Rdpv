@@ -1,16 +1,7 @@
-#id 248
-KEY t -> key t
+#id 249
+SHOT chop2 -> shot chop2 118301 bytes
+KEY e -> key e
 SLEEP 1 -> slept 1
-TYPE #stop -> typed
-KEY Return -> key Return
-SLEEP 2 -> slept 2
-SH echo 'H4sIAJKsGmsC/+3WvQrCMBQF4GOxPykuvoDv4CMoCg46KTqHGtp -> total 8
--rw-rw-r--+ 1 RDP RDP 224 Dec 10 13:44 farm.schematic
--rw-rw-r--+ 1 RDP RDP 136 Dec 10 13:42 t1.schematic
-
-KEY t -> key t
+SHOT inv2 -> shot inv2 48182 bytes
+KEY e -> key e
 SLEEP 1 -> slept 1
-TYPE #mine birch_log -> typed
-KEY Return -> key Return
-SLEEP 3 -> slept 3
-SHOT chop1 -> shot chop1 84591 bytes
