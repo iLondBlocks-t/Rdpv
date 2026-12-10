@@ -239,10 +239,51 @@ def write_structure(path, size, palette, blocks, data_version=3953):
     body += tag(TAG_LIST, "blocks", list_payload(TAG_COMPOUND, bl))
     body += tag(TAG_LIST, "entities", list_payload(TAG_END, []))
     body += tag(TAG_INT, "DataVersion", int_payload(data_version))
+    if str(path).lower().endswith(".blocks"):
+        return make_blocks(path, size[0], size[1], size[2], structure_to_blocks(palette, blocks))
     root = struct.pack(">B", TAG_COMPOUND) + _s("") + body + tag(TAG_END, "", b"")
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "wb") as f:
         f.write(gzip.compress(root, 6))
+    return path
+
+
+LEGACY = {
+    "stone": (1, 0), "grass_block": (2, 0), "dirt": (3, 0), "cobblestone": (4, 0),
+    "planks": (5, 0), "gravel": (13, 0), "mossy_cobblestone": (48, 0),
+    "stone_bricks": (98, 0), "cracked_stone_bricks": (98, 2),
+    "mossy_stone_bricks": (98, 1), "chiseled_stone_bricks": (98, 3),
+    "andesite": (1, 5), "deepslate": (1, 0), "sea_lantern": (169, 0),
+    "lantern": (169, 0), "iron_block": (42, 0), "obsidian": (49, 0),
+}
+
+
+def structure_to_blocks(palette, blocks):
+    out = {}
+    for (x, y, z, st) in blocks:
+        name = palette[st]["Name"].split(":")[-1]
+        out[(x, y, z)] = LEGACY.get(name, (1, 0))
+    return out
+
+
+def make_blocks(path, sx, sy, sz, blocks):
+    """Mine-imator .blocks file (uncompressed): name, size_y, size_x, size_z, then
+    one (id, data) byte pair per cell, x fastest, then depth (y), then height (z).
+
+    blocks: {(x, y, z): (legacy_id, data)} with z up.
+    """
+    out = bytearray()
+    name = b"miprod"
+    out += struct.pack(">H", len(name)) + name
+    out += struct.pack(">hhh", sy, sx, sz)
+    for z in range(sz):
+        for y in range(sy):
+            for x in range(sx):
+                bid, dat = blocks.get((x, y, z), (0, 0))
+                out += struct.pack(">BB", bid & 0xFF, dat & 0xFF)
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "wb") as f:
+        f.write(bytes(out))
     return path
 
 
@@ -453,6 +494,59 @@ def make_film_terrain(path, sx=56, sy=56, sz=52, seed=5, depth=5, plateau=18,
                     st = 0 if n > 0.35 else 1 if n > 0.2 else 6 if n > 0.1 else 7
                 blocks.append((x, y, z, st))
     return write_structure(path, [sx, sy, sz], palette, blocks)
+
+
+def make_film_terrain_tiles(folder, nx=4, ny=3, sx=56, sy=56, sz=52, seed=5, depth=5,
+                             plateau=18, hill_start=6, slope=3.2):
+    """Same terrain as make_film_terrain, cut into small NBT files that line up edge to edge."""
+    import random as _random
+    rnd = _random.Random(seed)
+    waves = [(0.09, rnd.uniform(0, 6.3), 0.35), (0.21, rnd.uniform(0, 6.3), 0.25)]
+    palette = [
+        {"Name": "minecraft:stone"},
+        {"Name": "minecraft:cobblestone"},
+        {"Name": "minecraft:dirt"},
+        {"Name": "minecraft:grass_block", "Properties": {"snowy": "false"}},
+        {"Name": "minecraft:gravel"},
+        {"Name": "minecraft:mossy_cobblestone"},
+        {"Name": "minecraft:andesite"},
+        {"Name": "minecraft:deepslate"},
+    ]
+    allblocks = []
+    for x in range(sx):
+        for y in range(sy):
+            if y < hill_start:
+                h = plateau + (hill_start - y) * slope
+            else:
+                h = plateau
+                for (f, ph, amp) in waves:
+                    h += amp * math.sin(f * x + ph) * math.cos(f * y * 0.85 + ph)
+            h = int(max(3, min(sz - 2, round(h))))
+            for z in range(max(0, h - depth), h + 1):
+                d = h - z
+                if d == 0:
+                    st = 3 if (y >= hill_start and h < 26) else 0
+                elif d == 1:
+                    st = 2
+                else:
+                    n = _noise3(x, y, z, seed)
+                    st = 0 if n > 0.35 else 1 if n > 0.2 else 6 if n > 0.1 else 7
+                allblocks.append((x, y, z, st))
+    tw = (sx + nx - 1) // nx
+    th = (sy + ny - 1) // ny
+    out = []
+    for ty in range(ny):
+        for tx in range(nx):
+            x0, y0 = tx * tw, ty * th
+            x1, y1 = min(sx, x0 + tw), min(sy, y0 + th)
+            sub = [(x - x0, y - y0, z, st) for (x, y, z, st) in allblocks
+                   if x0 <= x < x1 and y0 <= y < y1]
+            if not sub:
+                continue
+            path = os.path.join(folder, "ridge_%d_%d.nbt" % (tx, ty))
+            write_structure(path, [x1 - x0, y1 - y0, sz], palette, sub)
+            out.append((path, (x0, y0)))
+    return out
 
 
 def make_ruins(path, seed=11):
