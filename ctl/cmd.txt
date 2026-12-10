@@ -1,2 +1,2 @@
-#id 295
-SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*'); echo IP=$IP; if [ "$IP" = "100.86.227.115" ]; then PIDS=$(ps -eo pid,args | grep -E 'cmd\.txt' | grep -v grep | awk '{print $1}' | tr '\n' ' '); echo "PIDS=$PIDS"; ps -eo pid,args | grep -E 'cmd\.txt' | grep -v grep | head -4; (sleep 6; kill $PIDS) >/dev/null 2>&1 & echo KILLSCHED; else echo NOT-OLD-BOX; fi; echo K295-DONE
+#id 296
+SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*'); echo IP=$IP; if [ "$IP" = "100.86.227.115" ]; then ps -eo pid,ppid,etime,args --sort=start_time | grep -vE 'ps -eo|grep' | tail -25; else echo NOT-OLD-BOX; fi; echo K296-DONE
