@@ -1,15 +1,19 @@
-#id 244
-SHOT pre
-KEY e
-SLEEP 1
+#id 245
 KEY t
 SLEEP 1
-TYPE #stop
+TYPE #fill
 KEY Return
 SLEEP 2
 KEY t
 SLEEP 1
-TYPE #build
+TYPE #sel
 KEY Return
-SLEEP 3
-SHOT b1
+SLEEP 2
+KEY t
+SLEEP 1
+TYPE #build list
+KEY Return
+SLEEP 2
+SHOT bar1
+SH for p in 445 139 5985 22 3389; do (nc -z -w2 100.86.227.115 $p && echo "OPEN $p") || echo "closed $p"; done
+SH ls -la /home/RDP 2>/dev/null | head -20; echo ---; ls ~ 2>/dev/null | head
