@@ -1,6 +1,7 @@
-#id 28
-SH grep -a Queue /tmp/mc.log | tail -1; echo ---; grep -aiE  -> [10:08:57] [Render thread/INFO]: [System] [CHAT] [Queue] Sending you to survival...
----
-[10:08:58] [pool-5-thread-3/INFO]: [STDOUT]: Baritone world data dir: /home/RDP/.minecraft/baritone/crack.restcraft.net:25566/minecraft/spaw
-[10:08:58] [pool-5-thread-3/INFO]: [STDOUT]: Cached world directory: /home/RDP/.minecraft/baritone/crack.restcraft.net:25566/minecraft/spawn
-[10:08:58] [Render thread/INFO
+#id 29
+SH grep -a CHAT /tmp/mc.log | tail -12 | cut -c1-170 -> [10:09:57] [Render thread/INFO]: [System] [CHAT] +XtheonlyLaboodX » how much
+[10:09:59] [Render thread/INFO]: [System] [CHAT] +Wjfnujj » ابعتولي فلوس
+[10:10:01] [Render thread/INFO]: [System] [CHAT] .Meravel_0 is died by Nova_XA
+[10:10:02] [Render thread/INFO]: [System] [CHAT] .Adam99A90 died.
+[10:10:04] [Render thread/INFO]: [System] [CHAT] .SaltyBirch4576 » حد بده اليترا مقابل 55 مليون اللي بده 
+SHOT -> shot 387692 bytes
