@@ -10,16 +10,16 @@ MODE = (sys.argv[1] if len(sys.argv) > 1 else "still").lower()
 END = 899
 
 # ---------------------------------------------------------------- layout (blocks)
-PLATEAU_Z = 18.0
+PLATEAU_Z = 19.0
 HERO_Y = 40.0
 HERO_X0 = 12.0
 HERO_X1 = 21.0
 WALK_END = 200
-HEAD_CORNER = (10.0, 6.0, 20.0)       # scenery corner: x, y, z(up)
+HEAD_CORNER = (10.0, 6.0, 18.5)       # scenery corner: x, y, z(up)
 HEAD_SIZE = (22, 20, 26)              # nbt w, d, h -> x, y, z
 EYE_Y = 25.4
 EYE_Z = 33.4
-EYE_X = (16.4, 25.6)
+EYE_X = (16.4, 23.4)
 
 
 GRADE = {"cam_vignette": True, "cam_vignette_radius": 0.85, "cam_vignette_softness": 0.55,
@@ -111,6 +111,13 @@ def build_world(b):
     tid = ter.get("id")
     M.log("terrain:", json.dumps(ter)[:400])
     M.log("terrain obj:", json.dumps(b.call("get_object", {"id": tid}))[:900])
+    rui = b.call("import_scenery", {"path": assets.make_ruins(M.p("assets", "ruins.nbt")),
+                                    "name": "Ruins"}, timeout=900)
+    M.log("ruins:", json.dumps(rui)[:300])
+    try:
+        M.log("names:", json.dumps(b.call("list_names", {}))[:3000])
+    except Exception as e:
+        M.log("list_names:", e)
 
     M.log("== colossus")
     head = b.call("import_scenery", {"path": assets.voxel_statue_head(M.p("assets", "head.nbt")),
