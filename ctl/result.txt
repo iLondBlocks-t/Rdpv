@@ -1,9 +1,15 @@
-#id 242
-KEY Escape -> key Escape
-SLEEP 1 -> slept 1
+#id 244
+SHOT pre -> shot pre 70621 bytes
 KEY e -> key e
 SLEEP 1 -> slept 1
-SH for i in $(seq 40); do xdotool mousemove 363 425 click 3; -> planks-done
-
+KEY t -> key t
 SLEEP 1 -> slept 1
-SHOT c2 -> shot c2 72907 bytes
+TYPE #stop -> typed
+KEY Return -> key Return
+SLEEP 2 -> slept 2
+KEY t -> key t
+SLEEP 1 -> slept 1
+TYPE #build -> typed
+KEY Return -> key Return
+SLEEP 3 -> slept 3
+SHOT b1 -> shot b1 154106 bytes
