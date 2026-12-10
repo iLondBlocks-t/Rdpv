@@ -1,34 +1,11 @@
-#id 245
-KEY t -> key t
-SLEEP 1 -> slept 1
-TYPE #fill -> typed
-KEY Return -> key Return
-SLEEP 2 -> slept 2
-KEY t -> key t
-SLEEP 1 -> slept 1
-TYPE #sel -> typed
-KEY Return -> key Return
-SLEEP 2 -> slept 2
-KEY t -> key t
-SLEEP 1 -> slept 1
-TYPE #build list -> typed
-KEY Return -> key Return
-SLEEP 2 -> slept 2
-SHOT bar1 -> shot bar1 48999 bytes
-SH for p in 445 139 5985 22 3389; do (nc -z -w2 100.86.227.1 -> closed 445
-closed 139
-closed 5985
-OPEN 22
-OPEN 3389
-Connection to 100.86.227.115 22 port [tcp/ssh] succeeded!
-Connection to 100.86.227.115 3389 port [tcp/ms-wbt-server] succeeded!
-
-SH ls -la /home/RDP 2>/dev/null | head -20; echo ---; ls ~ 2 -> total 152
-drwxr-x---+ 16 RDP  RDP   4096 Dec 10 11:38 .
-drwxr-xr-x+  6 root root  4096 Dec 10 10:54 ..
--rw-------+  1 RDP  RDP     59 Dec 10 11:01 .Xauthority
--rw-r--r--   1 RDP  RDP    220 Feb 13  2026 .bash_logout
--rw-r--r--   1 RDP  RDP     67 Nov 29 21:33 .bash_profile
--rw-r--r--   1 RDP  RDP   3771 Feb 13  2026 .bashrc
-drwx------+  8 RDP  RDP   4096 Dec 10 11:01 .cache
-drwxr-xr-x+  3 RDP  RDP
+#id 246
+SH ls -la /home/RDP/.minecraft 2>/dev/null | head -30; echo  -> total 84
+drwxrwxr-x+ 15 RDP RDP 4096 Dec 10 12:57 .
+drwxr-x---+ 16 RDP RDP 4096 Dec 10 11:38 ..
+drwxrwxr-x+  4 RDP RDP 4096 Dec 10 10:56 .fabric
+drwxrwxr-x+  5 RDP RDP 4096 Dec 10 11:27 assets
+drwxrwxr-x+  3 RDP RDP 4096 Dec 10 11:27 baritone
+-rw-rw-r--+  1 RDP RDP  248 Dec 10 13:22 command_history.txt
+drwxrwxr-x+  4 RDP RDP 4096 Dec 10 12:57 config
+drwxrwxr-x+  2 RDP RDP 4096 Dec 10 10:56 data
+dr
