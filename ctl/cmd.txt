@@ -1,4 +1,2 @@
-#id 34
-SEND /shop
-SLEEP 3
-SHOT shop1
+#id 35
+SHOT
