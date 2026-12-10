@@ -1,6 +1,5 @@
-#id 295
-SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*') -> IP=100.86.227.115
-PIDS=
-KILLSCHED
-K295-DONE
+#id 296
+SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*') -> IP=100.71.253.58
+NOT-OLD-BOX
+K296-DONE
 
