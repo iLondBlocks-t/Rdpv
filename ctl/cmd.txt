@@ -1,2 +1,2 @@
-#id 288
-SH export DISPLAY=:10; flatpak list --app --columns=application,version | head -5; ls -l /home/RDP/bedrock.sh; nohup /home/RDP/bedrock.sh >/tmp/bedrock.log 2>&1 </dev/null & sleep 40; echo LOG:; tail -6 /tmp/bedrock.log; echo WINS:; xdotool search --onlyvisible --name '.*' getwindowname %@ 2>/dev/null | head -12; import -window root /tmp/b.png 2>/dev/null; ls -l /tmp/b.png; echo K288-DONE
+#id 290
+SH echo APKS:; find /home/RDP -maxdepth 5 -iname '*.apk' -printf '%p %s\n' 2>/dev/null | head; echo VERS:; ls -l /home/RDP/.local/share/mcpelauncher 2>/dev/null; ls -l /home/RDP/.local/share/mcpelauncher/versions 2>/dev/null; echo SCRIPTS:; ls -l /home/RDP/*.sh 2>/dev/null; echo X:; ls /tmp/.X11-unix 2>/dev/null; pgrep -c xrdp; echo K290-DONE
