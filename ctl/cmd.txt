@@ -1,2 +1,2 @@
-#id 13
-SH grep -a CHAT /tmp/mc.log | grep -aiE 'Please use|join any|/server|survival' | head -8
+#id 14
+SH grep -a 'Queue' /tmp/mc.log | tail -3
