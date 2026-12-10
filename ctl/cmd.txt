@@ -1,8 +1,15 @@
-#id 39
-KEY Escape
-SLEEP 1
+#id 40
+SLEEP 12
+SH wc -l < /tmp/mc.log > /tmp/off
+SEND /sellall
+SLEEP 3
+SH echo "== /sellall =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-200
+SH wc -l < /tmp/mc.log > /tmp/off
 SEND /shop
-SLEEP 2
-CLICK 548,206
-SLEEP 2
-SHOT food
+SLEEP 3
+SH echo "== /shop =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-200
+SH wc -l < /tmp/mc.log > /tmp/off
+SEND /help
+SLEEP 3
+SH echo "== /help =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-200
+SHOT h40
