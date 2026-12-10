@@ -1,2 +1,2 @@
-#id 301
-SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*'); echo IP=$IP; command -v flatpak; flatpak list --app --columns=application,version 2>&1 | head -3; echo APKPURE:; curl -sSIL --max-time 20 'https://d.apkpure.com/b/APK/com.mojang.minecraftpe?version=latest' 2>&1 | grep -iE '^(HTTP/|location:|content-length)' | head -6; echo K301-DONE
+#id 302
+SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*'); echo IP=$IP; if [ "$IP" = "100.86.227.115" ]; then (sleep 4; pkill -f 'sup.sh'; sleep 2; pkill -9 -f 'farmctl.py') >/dev/null 2>&1 & echo OLD-KILL-SCHED; else echo NEW-BOX-ALIVE; fi; echo K302-DONE
