@@ -1,12 +1,2 @@
-#id 58
-CLICK 512,497
-SLEEP 3
-SHOT g1
-KEY t
-SLEEP 1
-TYPE /rtp
-SLEEP 1
-SHOT g2
-KEY Return
-SLEEP 5
-SHOT g3
+#id 59
+SH echo alive; pgrep -af 'farmctl' | head -3; pgrep -fc KnotClient; tail -3 /tmp/farmctl.out
