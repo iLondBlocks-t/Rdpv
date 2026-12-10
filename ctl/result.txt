@@ -1,10 +1,10 @@
-#id 224
-MOVE 440,205 -> move
+#id 225
+MOVE 548,205 -> move
 SLEEP 1 -> slept 1
-SHOT u1 -> shot u1 28383 bytes
-MOVE 477,205 -> move
+SHOT u4 -> shot u4 31966 bytes
+MOVE 584,205 -> move
 SLEEP 1 -> slept 1
-SHOT u2 -> shot u2 29427 bytes
-MOVE 512,205 -> move
+SHOT u5 -> shot u5 30713 bytes
+MOVE 512,170 -> move
 SLEEP 1 -> slept 1
-SHOT u3 -> shot u3 31571 bytes
+SHOT u6 -> shot u6 30249 bytes
