@@ -1,7 +1,4 @@
-#id 343
-SH pkill Funkin; sleep 2; cd /home/RDP/fnf; (DISPLAY=:99 LIB -> 
-nohup: failed to run command './Funkin': No such file or directory
-nohup: failed to run command './Funkin': No such file or directory
-bash: line 1: cd: /home/RDP/fnf: No such file or directory
-bash: line 1: convert: command not found
+#id 4000
+SH IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*") -> X99
+STARTED
 
