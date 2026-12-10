@@ -1,6 +1,8 @@
-#id 3
-SH echo "== boot.log =="; tail -25 /tmp/boot.log 2>/dev/null -> == boot.log ==
-	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72) [fabric-loader-0.20.1.jar:?]
-	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23) [fabric-loader-0.20.1.jar:?]
-[09:27:03] [Render thread/INFO]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
-[09:27:03] [Render thread/INFO]: Created: 256x256x4 minecraft:textures/atlas/signs.png-a
+#id 4
+SH L=$(ls -1t /home/RDP/.minecraft/logs/*.log 2>/dev/null |  -> LOG=
+telemetry
+== exc ==
+WARNING: java.lang.System::load has been called by com.sun.jna.Native in an unnamed module (file:/home/RDP/.minecraft/libraries/net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+[09:27:03] [Render thread/ERROR]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalSta
