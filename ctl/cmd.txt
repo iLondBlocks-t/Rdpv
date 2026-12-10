@@ -1,28 +1,4 @@
-#id 32
-SH wc -l < /tmp/mc.log > /tmp/off
-SEND /worth iron_ingot
-SLEEP 1
-SEND /worth gold_ingot
-SLEEP 1
-SEND /worth gunpowder
-SLEEP 1
-SEND /worth sugar_cane
-SLEEP 1
-SEND /worth cactus
-SLEEP 1
-SEND /worth emerald
-SLEEP 1
-SEND /worth blaze_rod
-SLEEP 1
-SEND /worth slime_ball
-SLEEP 1
-SEND /worth netherite_scrap
-SLEEP 1
-SEND /worth coal
-SLEEP 1
-SEND /worth pumpkin
-SLEEP 1
-SEND /worth string
-SLEEP 1
-SLEEP 2
-SH sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-160
+#id 33
+SH curl -sL https://raw.githubusercontent.com/iLondBlocks-t/Rdpv/main/scripts/farmctl.py -o /home/RDP/farmctl2.py; grep -c 'def shot' /home/RDP/farmctl2.py
+SH printf '%s\n' '#!/bin/bash' 'sleep 5' 'pkill -f farmctl[.]py' 'sleep 2' 'cd /home/RDP' 'exec python3 /home/RDP/farmctl2.py' > /home/RDP/restart.sh; chmod +x /home/RDP/restart.sh; echo restart-written
+SH setsid nohup /home/RDP/restart.sh > /tmp/restart.log 2>&1 & echo restarting
