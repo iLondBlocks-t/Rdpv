@@ -1,8 +1,10 @@
-#id 254
-KEY e -> key e
+#id 255
+KEY Escape -> key Escape
 SLEEP 1 -> slept 1
-SHOT turn1 -> shot turn1 129349 bytes
-SH xdotool mousemove_relative -- 300 0; sleep 0.3; xdotool m -> turn-done
+SHOT now1 -> shot now1 340583 bytes
+SH tail -5 /tmp/farmctl.log 2>/dev/null; tail -3 /tmp/farmct -> 13:45:27 ran 249
+13:46:18 ran 250
+13:47:11 ran 251
+13:48:06 ran 253
+13:49:00 ran 254
 
-SLEEP 1 -> slept 1
-SHOT turn2 -> shot turn2 141892 bytes
