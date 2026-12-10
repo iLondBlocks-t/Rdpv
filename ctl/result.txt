@@ -1,4 +1,19 @@
-#id 268
-SH curl -s --max-time 20 'https://api.mcsrvstat.us/bedrock/1 -> 
+#id 269
+SH echo FLATPAK: $(which flatpak || echo none); apt-cache po -> FLATPAK: none
+flatpak:
+  Installed: (none)
+  Candidate: 1.16.6-1
 ---
-{"ip":"144.217.64.5","port":6837,"debug":{"ping":false,"query":true,"bedrock":false,"srv":false,"querymismatch":false,"ipinsrv":false,"cnameinsrv":false,"animatedmotd":false,"cachehit":false,"cachetime":1796917975,"cacheexpire":1796918275,"apiversion":3,"errors":[{"type":"ping","message":"Unknown problem with returned server data."}]},"motd":{"raw":["Minecraft: PE Server"],"clean":["Minecraft
+qemu-system-x86:
+  Installed: (none)
+  Candidate: 1:10.2.1+ds-1ubuntu3.4
+  Version table:
+     1:10.2.1+ds-1ubuntu3.4 500
+        500 mirror+file:/etc/apt/apt-mirrors.txt resolute-updates/main amd64v3 Packages
+---NET---
+flathub:403
+gh:200
+ppa:403
+---KVM---
+crw-rw---- 1 root kvm 10, 232 Dec 10 10:53 /dev/kvm
+
