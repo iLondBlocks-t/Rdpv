@@ -8,7 +8,7 @@ import tex as T
 FPS = 24
 U = 16.0
 MODE_ARG = (sys.argv[1] if len(sys.argv) > 1 else "check").lower()
-_p = MODE_ARG.split(":")
+_p = MODE_ARG.replace("-", "_").split("_")
 MODE = _p[0]
 RANGE = (int(_p[1]), int(_p[2])) if len(_p) == 3 else None
 END = 899
@@ -99,7 +99,7 @@ def build_world(b):
         "render_preset": "balanced", "render_shadows": True, "render_ssao": True,
         "render_glow": True, "render_aa": True, "render_indirect": True,
         "render_reflections": False,
-        "render_samples": int(os.environ.get("MIPROD_SAMPLES", "8"))}})
+        "render_samples": int(os.environ.get("MIPROD_SAMPLES", "4"))}})
 
     M.log("== background")
     bg = b.call("set_background", {
