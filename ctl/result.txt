@@ -1,19 +1,27 @@
-#id 269
-SH echo FLATPAK: $(which flatpak || echo none); apt-cache po -> FLATPAK: none
-flatpak:
-  Installed: (none)
-  Candidate: 1.16.6-1
----
-qemu-system-x86:
-  Installed: (none)
-  Candidate: 1:10.2.1+ds-1ubuntu3.4
-  Version table:
-     1:10.2.1+ds-1ubuntu3.4 500
-        500 mirror+file:/etc/apt/apt-mirrors.txt resolute-updates/main amd64v3 Packages
----NET---
-flathub:403
-gh:200
-ppa:403
----KVM---
-crw-rw---- 1 root kvm 10, 232 Dec 10 10:53 /dev/kvm
-
+#id 270
+SH curl -s --max-time 25 'https://api.mcsrvstat.us/3/144.217 -> {
+ "online": true,
+ "version": "v0.14.x alpha",
+ "protocol": null,
+ "software": "Genisys 1.1dev-422",
+ "plugins": [
+  {
+   "name": "AvatarElements",
+   "version": "2.1.0"
+  },
+  {
+   "name": "JavaBridge",
+   "version": "0.1.0"
+  },
+  {
+   "name": "Leaderboard",
+   "version": "1.1.0"
+  },
+  {
+   "name": "NULLAnomalies",
+   "version": "0.1.0"
+  },
+  {
+   "name": "NULLArabic",
+   "version": "0.1.0"
+ 
