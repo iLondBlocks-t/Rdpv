@@ -1,13 +1,2 @@
-#id 50
-SH wc -l < /tmp/mc.log > /tmp/off
-SEND /rules
-SLEEP 7
-SH echo "== /rules =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-200
-SH wc -l < /tmp/mc.log > /tmp/off
-SEND /warps
-SLEEP 7
-SH echo "== /warps =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-200
-SH wc -l < /tmp/mc.log > /tmp/off
-SEND /menu
-SLEEP 7
-SH echo "== /menu =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-200
+#id 51
+SHOT m51
