@@ -1,16 +1,19 @@
-#id 36
-MOVE 388,206
+#id 37
+KEY Escape
 SLEEP 1
-SHOT c1
-MOVE 428,206
-SLEEP 1
-SHOT c2
-MOVE 468,206
-SLEEP 1
-SHOT c3
-MOVE 508,206
-SLEEP 1
-SHOT c4
-MOVE 548,206
-SLEEP 1
-SHOT c5
+SH wc -l < /tmp/mc.log > /tmp/off
+SEND /sell
+SLEEP 2
+SH echo "== /sell =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-180
+SH wc -l < /tmp/mc.log > /tmp/off
+SEND /sell hand
+SLEEP 2
+SH echo "== /sell hand =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-180
+SH wc -l < /tmp/mc.log > /tmp/off
+SEND /shop sell
+SLEEP 2
+SH echo "== /shop sell =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-180
+SH wc -l < /tmp/mc.log > /tmp/off
+SEND /worth
+SLEEP 2
+SH echo "== /worth =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-180
