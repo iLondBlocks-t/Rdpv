@@ -1,8 +1,13 @@
-#id 247
-SH mkdir -p /home/RDP/.minecraft/schematics && echo 'H4sIABusGmsC/3WKwQrCMBAFn9E0SfEP/Ao/QVHwoCdFz0tcmqUxlWb/H603D53TMEyLcI2JX6QSDexDnpqwNGhOLF3Sn565dFP1CBdSHoVyhd3ldyKHZp+H2FcAGzuPw+pAStNl5gnwx6KiwrX9rghY3yTzX/Nwdx6rDAWLLT7Dj0n+vwAAAA==' | base64 -d > /home/RDP/.minecraft/schematics/t1.schematic && ls -l /home/RDP/.minecraft/schematics/
+#id 248
 KEY t
 SLEEP 1
-TYPE #build t1
+TYPE #stop
 KEY Return
-SLEEP 5
-SHOT t1
+SLEEP 2
+SH echo 'H4sIAJKsGmsC/+3WvQrCMBQF4GOxPykuvoDv4CMoCg46KTqHGtpgbKXN7LOrBKUtJYSCtMM9w+UkJF/WxGDHJBN3rmXiwb/Iq87APAQ7IdNMY/Gue5Gnn90I7MC1KCVXFfyVemQ8RLBWRXKrAPbEL/PadI/lFoEEEkgggQQSOB7QN2kUmNFV2odtoFk6lkHAXuVvCTHdcM2bHzGvNt1juUUggQQSSCCBBI4INGkUmNFV2odt4PdRpzII2Kv8LQzRNtdSS1HFZj07SSUaexHCsygrWeSYLPECgdV9PYUTAAA=' | base64 -d > /home/RDP/.minecraft/schematics/farm.schematic && ls -l /home/RDP/.minecraft/schematics/
+KEY t
+SLEEP 1
+TYPE #mine birch_log
+KEY Return
+SLEEP 3
+SHOT chop1
