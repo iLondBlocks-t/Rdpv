@@ -1,11 +1,10 @@
-#id 246
-SH ls -la /home/RDP/.minecraft 2>/dev/null | head -30; echo  -> total 84
-drwxrwxr-x+ 15 RDP RDP 4096 Dec 10 12:57 .
-drwxr-x---+ 16 RDP RDP 4096 Dec 10 11:38 ..
-drwxrwxr-x+  4 RDP RDP 4096 Dec 10 10:56 .fabric
-drwxrwxr-x+  5 RDP RDP 4096 Dec 10 11:27 assets
-drwxrwxr-x+  3 RDP RDP 4096 Dec 10 11:27 baritone
--rw-rw-r--+  1 RDP RDP  248 Dec 10 13:22 command_history.txt
-drwxrwxr-x+  4 RDP RDP 4096 Dec 10 12:57 config
-drwxrwxr-x+  2 RDP RDP 4096 Dec 10 10:56 data
-dr
+#id 247
+SH mkdir -p /home/RDP/.minecraft/schematics && echo 'H4sIABu -> total 4
+-rw-rw-r--+ 1 RDP RDP 136 Dec 10 13:42 t1.schematic
+
+KEY t -> key t
+SLEEP 1 -> slept 1
+TYPE #build t1 -> typed
+KEY Return -> key Return
+SLEEP 5 -> slept 5
+SHOT t1 -> shot t1 185159 bytes
