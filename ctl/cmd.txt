@@ -1,2 +1,2 @@
-#id 4011
+#id 4012
 SH IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*"); if [ "$IP" = "100.117.27.64" ]; then cat /home/RDP/fnf.log | tail -3; tail -2 /home/RDP/apt.log; ls /home/RDP/fnf | head -3; ldd /home/RDP/fnf/Funkin 2>/dev/null | grep -c "not found"; else echo WRONGBOX $IP; fi
