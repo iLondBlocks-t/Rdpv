@@ -1,9 +1,12 @@
-#id 288
-SH export DISPLAY=:10; flatpak list --app --columns=applicat -> LOG:
-nohup: failed to run command '/home/RDP/bedrock.sh': No such file or directory
-WINS:
-K288-DONE
-bash: line 1: flatpak: command not found
-ls: cannot access '/home/RDP/bedrock.sh': No such file or directory
-ls: cannot access '/tmp/b.png': No such file or directory
+#id 290
+SH echo APKS:; find /home/RDP -maxdepth 5 -iname '*.apk' -pr -> APKS:
+VERS:
+SCRIPTS:
+-rwxr-xr-x+ 1 RDP RDP 1242 Dec 10 11:30 /home/RDP/mcboot.sh
+-rwxrwxr-x+ 1 RDP RDP   97 Dec 10 11:38 /home/RDP/sup.sh
+X:
+X10
+X99
+4
+K290-DONE
 
