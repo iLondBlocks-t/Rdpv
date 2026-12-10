@@ -1,4 +1,8 @@
-#id 241
-SH for c in "363 425 1" "540 197 3" "363 425 1" "648 223 1" "540 197 3" "589 197 3" "540 247 3" "589 247 3" "648 223 1" "363 425 1"; do set -- $c; xdotool mousemove $1 $2 click $3; sleep 0.4; done; echo crafted
+#id 242
+KEY Escape
 SLEEP 1
-SHOT c1
+KEY e
+SLEEP 1
+SH for i in $(seq 40); do xdotool mousemove 363 425 click 3; sleep 0.12; xdotool keydown shift; xdotool mousemove 648 223 click 1; xdotool keyup shift; sleep 0.12; done; echo planks-done
+SLEEP 1
+SHOT c2
