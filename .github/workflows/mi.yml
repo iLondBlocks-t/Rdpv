@@ -2,19 +2,26 @@ name: miprod
 on:
   workflow_dispatch:
     inputs:
-      stage:
-        description: build or smoke
-        default: build
+      driver:
+        description: script in miprod/ to run
+        default: film.py
+      mode:
+        description: argument passed to the driver
+        default: still
+      rebuild:
+        description: rebuild Mine-imator even if cached
+        default: "false"
 permissions:
   contents: read
 jobs:
   prod:
     runs-on: windows-latest
-    timeout-minutes: 355
+    timeout-minutes: 350
     env:
       DEV_DIR: C:\Dev
       MI_EXE: C:\Dev\Mine-imator\install\Mine-imator\Mine-imator.exe
       MI_OUT: C:\Dev\out
+      PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v4
 
@@ -25,10 +32,7 @@ jobs:
           "ram_gb=" + [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1GB,1)
           Get-CimInstance Win32_VideoController | ForEach-Object { "gpu=" + $_.Name + " driver=" + $_.DriverVersion }
           "os=" + (Get-CimInstance Win32_OperatingSystem).Caption
-          try { (perl -v | Select-String 'This is perl') } catch { "no perl" }
-          cmake --version | Select-Object -First 1
           python --version
-          git --version
           if (Test-Path 'C:\Program Files\7-Zip\7z.exe') { "7z=ok" } else { "7z=missing" }
           if (Test-Path 'C:\Strawberry\perl\bin\perl.exe') { "strawberry=ok" } else { "strawberry=missing" }
 
@@ -53,62 +57,67 @@ jobs:
           New-Item -ItemType Directory -Force C:\Dev | Out-Null
           if (!(Test-Path 'C:\Dev\Mine-imator\.git')) {
             git clone --depth 1 https://github.com/raph559/Mine-imator-extended.git C:\Dev\Mine-imator
-          } else { "already cloned" }
+          }
           git -C C:\Dev\Mine-imator log -1 --format='%H %ci'
 
-      - name: Qt and third-party libraries
+      - name: Build app if needed
         shell: pwsh
         run: |
-          $env:Path = "C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;" + $env:Path
-          if (Test-Path 'C:\Dev\Qt\5.15.19\install\bin\qmake.exe') { "qt cached"; exit 0 }
-          Set-Location C:\Dev\Mine-imator
-          $sw = [Diagnostics.Stopwatch]::StartNew()
-          & powershell -NoProfile -ExecutionPolicy Bypass -File .\Setup.ps1 Qt
-          "setup_qt_exit=$LASTEXITCODE seconds=" + [int]$sw.Elapsed.TotalSeconds
-          if ($LASTEXITCODE -ne 0) { throw "Setup.ps1 Qt failed" }
-
-      - name: Build Mine-imator release
-        shell: pwsh
-        run: |
+          $need = $true
+          if ((Test-Path $env:MI_EXE) -and ('${{ inputs.rebuild }}' -ne 'true')) { $need = $false; "cached build present" }
+          if (-not $need) { exit 0 }
           $env:Path = "C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;" + $env:Path
           Set-Location C:\Dev\Mine-imator
+          if (!(Test-Path 'C:\Dev\Qt\5.15.19\install\bin\qmake.exe')) {
+            $sw = [Diagnostics.Stopwatch]::StartNew()
+            & powershell -NoProfile -ExecutionPolicy Bypass -File .\Setup.ps1 Qt
+            "setup_qt_exit=$LASTEXITCODE seconds=" + [int]$sw.Elapsed.TotalSeconds
+            if ($LASTEXITCODE -ne 0) { throw "Setup.ps1 Qt failed" }
+          }
           $sw = [Diagnostics.Stopwatch]::StartNew()
           & powershell -NoProfile -ExecutionPolicy Bypass -File .\Setup.ps1 Release
           "release_exit=$LASTEXITCODE seconds=" + [int]$sw.Elapsed.TotalSeconds
           if ($LASTEXITCODE -ne 0) { throw "Setup.ps1 Release failed" }
-          Get-ChildItem 'C:\Dev\Mine-imator\install\Mine-imator' | Sort-Object Length -Descending | Select-Object -First 15 Name,Length | Format-Table | Out-String | Write-Host
+          Get-ChildItem 'C:\Dev\Mine-imator\install\Mine-imator' | Sort-Object Length -Descending | Select-Object -First 12 Name,Length | Format-Table | Out-String | Write-Host
 
       - name: Mesa software OpenGL
         shell: pwsh
         continue-on-error: true
         run: |
+          if (Test-Path 'C:\Dev\mesa\x64\opengl32.dll') { "mesa cached"; exit 0 }
           Invoke-WebRequest -Uri 'https://github.com/pal1000/mesa-dist-win/releases/download/26.3.1/mesa3d-26.3.1-release-msvc.7z' -OutFile C:\Dev\mesa.7z
           & 'C:\Program Files\7-Zip\7z.exe' x C:\Dev\mesa.7z -oC:\Dev\mesa -y | Out-Null
-          Get-ChildItem C:\Dev\mesa | Select-Object Name | Out-String | Write-Host
-          Get-ChildItem C:\Dev\mesa\x64 -ErrorAction SilentlyContinue | Select-Object Name | Out-String | Write-Host
+          Get-ChildItem C:\Dev\mesa\x64 | Select-Object Name | Out-String | Write-Host
 
-      - name: Smoke test the bridge
+      - name: Write upgrade key
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force "$env:APPDATA\Mine-imator" | Out-Null
+          Set-Content -Path "$env:APPDATA\Mine-imator\key.midata" -Value "RSCB87RS" -NoNewline
+          "key written: " + (Get-Content "$env:APPDATA\Mine-imator\key.midata")
+
+      - name: Run driver
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force C:\Dev\out | Out-Null
-          $env:PYTHONUNBUFFERED = '1'
-          python miprod\smoke.py
+          python miprod\${{ inputs.driver }} ${{ inputs.mode }}
           $rc = $LASTEXITCODE
-          "smoke_exit=$rc"
-          if ($rc -ne 0 -and (Test-Path 'C:\Dev\mesa\x64')) {
+          "driver_exit=$rc"
+          if ($rc -ne 0 -and (Test-Path 'C:\Dev\mesa\x64\opengl32.dll')) {
             "retrying with Mesa software OpenGL"
             Copy-Item 'C:\Dev\mesa\x64\*.dll' 'C:\Dev\Mine-imator\install\Mine-imator\' -Force
             Get-Process Mine-imator -ErrorAction SilentlyContinue | Stop-Process -Force
             Start-Sleep 3
-            python miprod\smoke.py
-            "smoke_retry_exit=$LASTEXITCODE"
+            python miprod\${{ inputs.driver }} ${{ inputs.mode }}
+            "driver_retry_exit=$LASTEXITCODE"
           }
+          Get-Process Mine-imator -ErrorAction SilentlyContinue | Stop-Process -Force
 
-      - name: Upload smoke output
+      - name: Upload output
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: mi-smoke
+          name: mi-out
           path: |
             C:\Dev\out
           if-no-files-found: warn
