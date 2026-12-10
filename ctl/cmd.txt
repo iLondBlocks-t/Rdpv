@@ -1,2 +1,2 @@
-#id 297
-SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*'); echo IP=$IP; if [ "$IP" = "100.71.253.58" ]; then command -v flatpak; flatpak list --app --columns=application,version 2>&1 | head -5; echo HEAD1:; curl -sSIL --max-time 25 'https://d.apkpure.com/b/APK/com.mojang.minecraftpe?version=latest' 2>&1 | grep -iE '^(HTTP/|location|content-length|content-type)' | head -8; echo HEAD2:; curl -sSL --max-time 25 -o /dev/null -w 'apkcombo:%{http_code} %{size_download} %{url_effective}\n' 'https://apkcombo.app/minecraft/com.mojang.minecraftpe/download/apk'; else echo NOT-NEW-BOX; fi; echo K297-DONE
+#id 298
+SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*'); echo IP=$IP; if [ "$IP" = "100.86.227.115" ]; then P=$$; for i in 1 2 3 4 5; do ps -o pid,ppid,args -p $P --no-headers 2>/dev/null | cut -c1-160; P=$(ps -o ppid= -p $P 2>/dev/null | tr -d ' '); [ -z "$P" ] && break; done; else echo NOT-OLD-BOX; fi; echo K298-DONE
