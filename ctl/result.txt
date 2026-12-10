@@ -1,7 +1,12 @@
-#id 29
-SH grep -a CHAT /tmp/mc.log | tail -12 | cut -c1-170 -> [10:09:57] [Render thread/INFO]: [System] [CHAT] +XtheonlyLaboodX » how much
-[10:09:59] [Render thread/INFO]: [System] [CHAT] +Wjfnujj » ابعتولي فلوس
-[10:10:01] [Render thread/INFO]: [System] [CHAT] .Meravel_0 is died by Nova_XA
-[10:10:02] [Render thread/INFO]: [System] [CHAT] .Adam99A90 died.
-[10:10:04] [Render thread/INFO]: [System] [CHAT] .SaltyBirch4576 » حد بده اليترا مقابل 55 مليون اللي بده 
-SHOT -> shot 387692 bytes
+#id 30
+SEND /balance -> sent
+SLEEP 2 -> slept 2
+SEND /worth diamond -> sent
+SLEEP 2 -> slept 2
+SEND /baltop -> sent
+SLEEP 3 -> slept 3
+SH grep -a CHAT /tmp/mc.log | tail -14 | cut -c1-200 -> [10:10:45] [Render thread/INFO]: [System] [CHAT] +7Vortx » مين يبيع بلاست بروتكشن يرسلي تيبي
+[10:10:45] [Render thread/INFO]: [System] [CHAT] .OrSentier651384 » +salsealy يلااا كلب خرا عليك
+[10:10:46] [Render thread/INFO]: [System] [CHAT] This command is not available.
+[10:10:48] [Render thread/INFO]: [System] [CHAT] +mechaoui » سواني
+[10:10:48] [Render thread/INFO]: [System] [CHAT] +anes6783gf go
