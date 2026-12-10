@@ -1,2 +1,2 @@
-#id 329
-SH IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*"); if [ "$IP" = "100.71.253.58" ]; then cd /home/RDP/fnf && (DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1 nohup ./Funkin > /home/RDP/fnf-run.log 2>&1 </dev/null &) ; sleep 40; tail -4 /home/RDP/fnf-run.log; pgrep -a Funkin | cut -c1-60; DISPLAY=:99 xdotool search --onlyvisible --name ".*" getwindowname %@ 2>&1 | head -4; DISPLAY=:99 import -window root /home/RDP/fnf-shot.png 2>&1 | head -2; ls -l /home/RDP/fnf-shot.png; else echo WRONGBOX; fi
+#id 330
+SH IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*"); echo $IP; grep -nE "SHOT|DISPLAY|import|scrot" /home/RDP/farmctl.py | head -8; cat /home/RDP/fnf-shot.png | head -c 200
