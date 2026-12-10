@@ -1,12 +1,5 @@
-#id 207
-SEND /login azertyui -> sent
-SLEEP 9 -> slept 9
-SHOT s6 -> shot s6 96444 bytes
-SEND /server survival -> sent
-SLEEP 14 -> slept 14
-SHOT s7 -> shot s7 99956 bytes
-SH grep -a CHAT /tmp/mc.log | tail -5 -> [11:44:25] [Render thread/INFO]: [System] [CHAT] +ISLAME_PRO has reached the goal [Sky's the Limit]
-[11:44:25] [Render thread/INFO]: [System] [CHAT] +ISLAME_PRO has made the advancement [Diamonds!]
-[11:44:25] [Render thread/INFO]: [System] [CHAT]  .KING_GIMAR6161 left the lobby!
-[11:44:25] [Render thread/INFO]: [System] [CHAT]  +ISLAME_PRO joined the lobby!
-[11:44:26] [Render thread/INFO]: [System
+#id 208
+SHOT q1 -> shot q1 101959 bytes
+SH tail -2 /tmp/mc.log -> [11:45:15] [Render thread/INFO]: [System] [CHAT]  +SonDGoffy247 left the lobby!
+[11:45:16] [Render thread/INFO]: [System] [CHAT]  +amir_3mk_123 left the lobby!
+
