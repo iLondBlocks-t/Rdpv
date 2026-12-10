@@ -1,6 +1,9 @@
-#id 261
-SH grep -iE 'kicked|disconnect|lost connection|timed out|Int -> [13:54:37] [Render thread/INFO]: [System] [CHAT] +Its_RostX has made the advancement [Diamonds!]
-[13:54:38] [Render thread/INFO]: [System] [CHAT]  +saad0 joined the lobby!
-[13:54:38] [Render thread/INFO]: [System] [CHAT] +younjsa » ريييست ربي يهديك كبر حجم السيرفر
-[13:54:40] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 409 of 441 for survival. Estimated wait: 2h 11m
-[13:54:43] [R
+#id 262
+SH echo 'H4sIAEOvGmsC/+2WQQrCMBBFv9XapngG7+ARFAUXulJ0HWpogrG -> total 16
+-rw-rw-r--+ 1 RDP RDP 224 Dec 10 13:44 farm.schematic
+-rw-rw-r--+ 1 RDP RDP 194 Dec 10 13:55 farmd.schematic
+-rw-rw-r--+ 1 RDP RDP 224 Dec 10 13:55 farml.schematic
+-rw-rw-r--+ 1 RDP RDP 136 Dec 10 13:42 t1.schematic
+===
+[13:48:46] [Render thread/INFO]: [System] [CHAT] You have been kicked from the server.\n\nReason: Unfair advantage detected (Simulation)
+
