@@ -1,5 +1,10 @@
-#id 323
-SH IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*") -> DU=https://ninja-muffin24.itch.io/funkin/download/eyJpZCI6NzkyNzc4LCJleHBpcmVzIjoxNzk2OTI0ODk
-CDN=https://itchio-mirror.cb031a832f44726753d6267436f3b414.r2.cloudflarestorage.com/build/1878204/723930
-curl: (3) unmatched close brace/bracket in URL position 391:
-https://itchio-mirror.cb031a832f44726753d6267436f3b414.r2.cloudflarestorage.com/build/1878204/7239300-archive-default?X-Amz-Algorithm=AWS4-H
+#id 324
+SH IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*") -> DU=https://ninja-muffin24.itch.io/funkin/download/eyJpZCI6NzkyNzc4LCJleHBpcmVzIjoxNzk2OTI0OTU
+CDN=
+curl: option : blank argument where content is expected
+curl: try 'curl --help' or 'curl --manual' for more information
+ls: cannot access 'funkin-linux.bin': No such file or directory
+funkin-linux.bin: cannot open `funkin-linux.bin' (No such file or directory)
+FNF-DL-DONE
+total 0
+
