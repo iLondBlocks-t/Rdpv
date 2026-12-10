@@ -1,12 +1,12 @@
-#id 206
-CLICK 510,204 -> click 510,204
-SLEEP 1 -> slept 1
-SHOT s5a -> shot s5a 31490 bytes
+#id 207
+SEND /login azertyui -> sent
+SLEEP 9 -> slept 9
+SHOT s6 -> shot s6 96444 bytes
 SEND /server survival -> sent
-SLEEP 12 -> slept 12
-SHOT s5 -> shot s5 54302 bytes
-SH tail -4 /tmp/mc.log -> [11:43:04] [Render thread/INFO]: [System] [CHAT] +Wenstrun has made the advancement [Cover Me with Diamonds]
-[11:43:04] [Render thread/INFO]: [System] [CHAT]  +B7Rmc joined the lobby!
-[11:43:05] [Render thread/INFO]: [System] [CHAT]  +Wenstrun joined the lobby!
-[11:43:05] [Render thread/INFO]: [System] [CHAT]  +YORU_X left the lobby!
-
+SLEEP 14 -> slept 14
+SHOT s7 -> shot s7 99956 bytes
+SH grep -a CHAT /tmp/mc.log | tail -5 -> [11:44:25] [Render thread/INFO]: [System] [CHAT] +ISLAME_PRO has reached the goal [Sky's the Limit]
+[11:44:25] [Render thread/INFO]: [System] [CHAT] +ISLAME_PRO has made the advancement [Diamonds!]
+[11:44:25] [Render thread/INFO]: [System] [CHAT]  .KING_GIMAR6161 left the lobby!
+[11:44:25] [Render thread/INFO]: [System] [CHAT]  +ISLAME_PRO joined the lobby!
+[11:44:26] [Render thread/INFO]: [System
