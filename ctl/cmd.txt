@@ -1,8 +1,3 @@
-#id 207
-SEND /login azertyui
-SLEEP 9
-SHOT s6
-SEND /server survival
-SLEEP 14
-SHOT s7
-SH grep -a CHAT /tmp/mc.log | tail -5
+#id 208
+SHOT q1
+SH tail -2 /tmp/mc.log
