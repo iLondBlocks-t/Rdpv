@@ -349,3 +349,39 @@ def voxel_shoulders(path, w=54, h=18, d=18, seed=9):
                 st = 4 if n > 0.9 else 3 if n > 0.82 else 1 if n > 0.66 else 0
                 blocks.append((x, y, z, st))
     return write_structure(path, [w, h, d], STONE_PALETTE, blocks)
+
+
+def make_film_terrain(path, sx=48, sy=48, sz=52, seed=5, depth=5, plateau=18, wall_start=30):
+    """A ridge plateau (z=plateau) in front, a hillside rising behind it (toward y=0)."""
+    rnd = random.Random(seed)
+    waves = [(0.09, rnd.uniform(0, 6.3), 1.6), (0.21, rnd.uniform(0, 6.3), 0.9), (0.44, rnd.uniform(0, 6.3), 0.4)]
+    palette = [
+        {"Name": "minecraft:stone"},
+        {"Name": "minecraft:cobblestone"},
+        {"Name": "minecraft:dirt"},
+        {"Name": "minecraft:grass_block", "Properties": {"snowy": "false"}},
+        {"Name": "minecraft:gravel"},
+        {"Name": "minecraft:mossy_cobblestone"},
+        {"Name": "minecraft:andesite"},
+        {"Name": "minecraft:deepslate"},
+    ]
+    blocks = []
+    for x in range(sx):
+        for y in range(sy):
+            h = plateau
+            if y < wall_start:
+                h = plateau + (wall_start - y) * 1.15
+            for (f, ph, amp) in waves:
+                h += amp * math.sin(f * x + ph) * math.cos(f * y * 0.85 + ph)
+            h = int(max(3, min(sz - 2, round(h))))
+            for z in range(max(0, h - depth), h + 1):
+                d = h - z
+                if d == 0:
+                    st = 3 if (y >= wall_start and h < 26) else 0
+                elif d == 1:
+                    st = 2
+                else:
+                    n = _noise3(x, y, z, seed)
+                    st = 0 if n > 0.35 else 1 if n > 0.2 else 6 if n > 0.1 else 7
+                blocks.append((x, y, z, st))
+    return write_structure(path, [sx, sy, sz], palette, blocks)
