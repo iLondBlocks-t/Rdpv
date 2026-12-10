@@ -84,8 +84,8 @@ def build_world(b):
     b.call("project_new", {"name": "ColossusAtDawn", "folder": M.p("project"), "discard": True})
     b.call("set_project_settings", {"settings": {
         "tempo": FPS,
-        "video_width": 1920 if MODE == "movie" else 1280,
-        "video_height": 1080 if MODE == "movie" else 720,
+        "video_width": 1920 if MODE in ("movie", "final") else 1280,
+        "video_height": 1080 if MODE in ("movie", "final") else 720,
         "render_preset": "balanced", "render_shadows": True, "render_ssao": True,
         "render_glow": True, "render_aa": True, "render_indirect": True,
         "render_reflections": False,
