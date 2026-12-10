@@ -1,5 +1,6 @@
-#id 16
-SH grep -a Queue /tmp/mc.log | tail -1; grep -acE 'joined|Su -> [09:38:05] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 190 of 225 for survival. Estimated wait: --
-[09:38:06] [Render thread/INFO]: [System] [CHAT] +1_GO_A has reached the goal [Sky's the Limit]
-[09:38:06] [Render thread/INFO]: [System] [CHAT]  +1_GO_A joined the lobby!
-
+#id 17
+SH pgrep -af 'mousemove_relative' | head -2; echo "---"; pgr -> 10655 bash -c while true; do sleep 140; W=$(xdotool search --name Minecraft 2>/dev/null | head -1); if [ -n "$W" ]; then xdotool windowactivate --sync $W 2>/dev/null; xdotool mousemove_relative -- 3 1; sleep 1; xdotool mousemove_relative -- -3 -1; fi; done
+10711 bash -lc pgrep -af 'mousemove_relative' | head -2; echo "---"; pgrep -af KnotClient | wc -l; grep -a Queue /tmp/mc.log | tail -1
+---
+2
+[0
