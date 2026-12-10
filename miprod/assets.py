@@ -247,6 +247,12 @@ def write_structure(path, size, palette, blocks, data_version=3953):
     return path
 
 
+def write_structure_zup(path, sx, sy, sz, palette, blocks):
+    """Write a structure whose blocks use (x, y, z-up); NBT wants (x, y-up, z)."""
+    return write_structure(path, [sx, sz, sy], palette,
+                           [(x, z, y, st) for (x, y, z, st) in blocks])
+
+
 LEGACY = {
     "stone": (1, 0), "grass_block": (2, 0), "dirt": (3, 0), "cobblestone": (4, 0),
     "planks": (5, 0), "gravel": (13, 0), "mossy_cobblestone": (48, 0),
@@ -367,7 +373,7 @@ def make_terrain(path, sx=48, sy=32, sz=48, seed=5, plateau=None):
                 if ((x * 3 + y * 5) % 29) == 0:
                     st = 6
             blocks.append((x, y, z, st))
-    return write_structure(path, [sx, sy, sz], palette, blocks)
+    return write_structure_zup(path, sx, sy, sz, palette, blocks)
 
 # ---------------- voxel statues ----------------
 
@@ -492,7 +498,7 @@ def make_film_terrain(path, sx=56, sy=56, sz=52, seed=5, depth=5, plateau=18,
                     n = _noise3(x, y, z, seed)
                     st = 0 if n > 0.35 else 1 if n > 0.2 else 6 if n > 0.1 else 7
                 blocks.append((x, y, z, st))
-    return write_structure(path, [sx, sy, sz], palette, blocks)
+    return write_structure_zup(path, sx, sy, sz, palette, blocks)
 
 
 def make_film_terrain_tiles(folder, nx=4, ny=3, sx=56, sy=56, sz=52, seed=5, depth=5,
@@ -543,7 +549,7 @@ def make_film_terrain_tiles(folder, nx=4, ny=3, sx=56, sy=56, sz=52, seed=5, dep
             if not sub:
                 continue
             path = os.path.join(folder, "ridge_%d_%d.nbt" % (tx, ty))
-            write_structure(path, [x1 - x0, y1 - y0, sz], palette, sub)
+            write_structure_zup(path, x1 - x0, y1 - y0, sz, palette, sub)
             out.append((path, (x0, y0)))
     return out
 
@@ -588,4 +594,4 @@ def make_ruins(path, seed=11):
         if 9 <= px <= 27 and 36 <= py <= 44:
             continue
         put(px, py, base + 1, rnd.choice([4, 0, 1]))
-    return write_structure(path, [56, 56, 52], palette, blocks)
+    return write_structure_zup(path, 56, 56, 52, palette, blocks)
