@@ -1,9 +1,13 @@
-#id 227
-KEY 4
+#id 228
+MOVE 360,118
 SLEEP 1
-SEND /worth
-SLEEP 8
-SEND /ah
-SLEEP 7
-SHOT ah1
-SH grep -ai 'CHAT' /tmp/mc.log | tail -8
+SHOT a1
+MOVE 360,190
+SLEEP 1
+SHOT a2
+MOVE 458,225
+SLEEP 1
+SHOT a3
+MOVE 590,118
+SLEEP 1
+SHOT a4
