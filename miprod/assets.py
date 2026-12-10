@@ -595,3 +595,20 @@ def make_ruins(path, seed=11):
             continue
         put(px, py, base + 1, rnd.choice([4, 0, 1]))
     return write_structure_zup(path, 56, 56, 52, palette, blocks)
+
+
+def make_swatch(path):
+    """A small wall of known blocks, for checking textures and lighting."""
+    palette = [
+        {"Name": "minecraft:grass_block", "Properties": {"snowy": "false"}},
+        {"Name": "minecraft:stone"},
+        {"Name": "minecraft:cobblestone"},
+        {"Name": "minecraft:stone_bricks"},
+        {"Name": "minecraft:deepslate"},
+        {"Name": "minecraft:sea_lantern"},
+    ]
+    blocks = []
+    for i in range(len(palette)):
+        for z in range(3):
+            blocks.append((i, 0, z, i))
+    return write_structure_zup(path, len(palette), 1, 3, palette, blocks)
