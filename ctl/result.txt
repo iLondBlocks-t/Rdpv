@@ -1,3 +1,5 @@
-#id 15
-SH grep -a Queue /tmp/mc.log | tail -1 -> [09:37:45] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 191 of 220 for survival. Estimated wait: 10m 31s
+#id 16
+SH grep -a Queue /tmp/mc.log | tail -1; grep -acE 'joined|Su -> [09:38:05] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 190 of 225 for survival. Estimated wait: --
+[09:38:06] [Render thread/INFO]: [System] [CHAT] +1_GO_A has reached the goal [Sky's the Limit]
+[09:38:06] [Render thread/INFO]: [System] [CHAT]  +1_GO_A joined the lobby!
 
