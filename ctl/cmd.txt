@@ -1,2 +1,7 @@
-#id 10
-SH grep -a CHAT /tmp/mc.log | grep -aiE 'regist|login|password|already|success' | tail -6
+#id 11
+KEY 1
+SLEEP 1
+MOVE 512,300
+CLICK 512,300,3
+SLEEP 4
+SHOT
