@@ -1,10 +1,9 @@
-#id 324
-SH IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*") -> DU=https://ninja-muffin24.itch.io/funkin/download/eyJpZCI6NzkyNzc4LCJleHBpcmVzIjoxNzk2OTI0OTU
-CDN=
-curl: option : blank argument where content is expected
-curl: try 'curl --help' or 'curl --manual' for more information
-ls: cannot access 'funkin-linux.bin': No such file or directory
-funkin-linux.bin: cannot open `funkin-linux.bin' (No such file or directory)
+#id 325
+SH IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*") -> DU=https://ninja-muffin24.itch.io/funkin/download/eyJpZCI6NzkyNzc4LCJleHBpcmVzIjoxNzk2OTI1MDI
+CDN=https://itchio-mirror.cb031a832f44726753d6267436f3b414.r2.cloudflarestorage.com/build/1878204/723930
+HTTP 200
+-rw-rw-r--+ 1 RDP RDP 822428806 Dec 10 17:50 funkin-linux.bin
+funkin-linux.bin: Zip archive data, at least v2.0 to extract, compression method=store
 FNF-DL-DONE
-total 0
-
+total 803156
+-rw-rw-r--+ 1 RDP 
