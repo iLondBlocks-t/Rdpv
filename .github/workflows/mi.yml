@@ -18,8 +18,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 350
     env:
-      DEV_DIR: C:\Dev
-      MI_EXE: C:\Dev\Mine-imator\install\Mine-imator\Mine-imator.exe
+      MI_EXE: C:\MI\bin\Mine-imator.exe
       MI_OUT: C:\Dev\out
       PYTHONUNBUFFERED: "1"
     steps:
@@ -33,10 +32,10 @@ jobs:
           Get-CimInstance Win32_VideoController | ForEach-Object { "gpu=" + $_.Name + " driver=" + $_.DriverVersion }
           "os=" + (Get-CimInstance Win32_OperatingSystem).Caption
           python --version
-          if (Test-Path 'C:\Program Files\7-Zip\7z.exe') { "7z=ok" } else { "7z=missing" }
 
-      - name: Cache dev tree
-        uses: actions/cache@v4
+      - name: Restore dev tree
+        id: cache-dev
+        uses: actions/cache/restore@v4
         with:
           path: |
             C:\Dev\Qt
@@ -46,26 +45,19 @@ jobs:
             C:\Dev\OpenAL
             C:\Dev\Libzip
             C:\Dev\x264
-            C:\Dev\Mine-imator\CppProject\External
-            C:\Dev\Mine-imator\install
-          key: mi-dev-v1
-
-      - name: Clone fork
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force C:\Dev | Out-Null
-          if (Test-Path $env:MI_EXE) { "cached install present, skipping clone"; exit 0 }
-          if (!(Test-Path 'C:\Dev\Mine-imator\.git')) {
-            git clone --depth 1 https://github.com/raph559/Mine-imator-extended.git C:\Dev\Mine-imator
-          }
-          git -C C:\Dev\Mine-imator log -1 --format='%H %ci'
+            C:\MI\bin
+            C:\Dev\mesa
+          key: mi-dev-v2
 
       - name: Build app if needed
         shell: pwsh
         run: |
-          $need = $true
-          if ((Test-Path $env:MI_EXE) -and ('${{ inputs.rebuild }}' -ne 'true')) { $need = $false; "cached build present" }
-          if (-not $need) { exit 0 }
+          if ((Test-Path $env:MI_EXE) -and ('${{ inputs.rebuild }}' -ne 'true')) { "cached build present"; exit 0 }
+          New-Item -ItemType Directory -Force C:\Dev | Out-Null
+          if (!(Test-Path 'C:\Dev\Mine-imator\.git')) {
+            git clone --depth 1 https://github.com/raph559/Mine-imator-extended.git C:\Dev\Mine-imator
+          }
+          git -C C:\Dev\Mine-imator log -1 --format='%H %ci'
           $env:Path = "C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;" + $env:Path
           Set-Location C:\Dev\Mine-imator
           if (!(Test-Path 'C:\Dev\Qt\5.15.19\install\bin\qmake.exe')) {
@@ -78,40 +70,76 @@ jobs:
           & powershell -NoProfile -ExecutionPolicy Bypass -File .\Setup.ps1 Release
           "release_exit=$LASTEXITCODE seconds=" + [int]$sw.Elapsed.TotalSeconds
           if ($LASTEXITCODE -ne 0) { throw "Setup.ps1 Release failed" }
-          Get-ChildItem 'C:\Dev\Mine-imator\install\Mine-imator' | Sort-Object Length -Descending | Select-Object -First 12 Name,Length | Format-Table | Out-String | Write-Host
+          New-Item -ItemType Directory -Force C:\MI\bin | Out-Null
+          Copy-Item 'C:\Dev\Mine-imator\install\Mine-imator\*' C:\MI\bin -Recurse -Force
+          "installed=" + (Test-Path $env:MI_EXE)
+
+      - name: Save dev tree
+        if: always() && steps.cache-dev.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          key: ${{ steps.cache-dev.outputs.cache-primary-key }}
+          path: |
+            C:\Dev\Qt
+            C:\Dev\Jom
+            C:\Dev\FFmpeg
+            C:\Dev\OpenSSL
+            C:\Dev\OpenAL
+            C:\Dev\Libzip
+            C:\Dev\x264
+            C:\MI\bin
+            C:\Dev\mesa
 
       - name: Mesa software OpenGL
         shell: pwsh
         continue-on-error: true
         run: |
-          if (Test-Path 'C:\Dev\mesa\x64\opengl32.dll') { "mesa cached"; exit 0 }
-          Invoke-WebRequest -Uri 'https://github.com/pal1000/mesa-dist-win/releases/download/26.3.1/mesa3d-26.3.1-release-msvc.7z' -OutFile C:\Dev\mesa.7z
-          & 'C:\Program Files\7-Zip\7z.exe' x C:\Dev\mesa.7z -oC:\Dev\mesa -y | Out-Null
-          Get-ChildItem C:\Dev\mesa\x64 | Select-Object Name | Out-String | Write-Host
+          if (!(Test-Path 'C:\Dev\mesa\x64\opengl32.dll')) {
+            Invoke-WebRequest -Uri 'https://github.com/pal1000/mesa-dist-win/releases/download/26.3.1/mesa3d-26.3.1-release-msvc.7z' -OutFile C:\Dev\mesa.7z
+            & 'C:\Program Files\7-Zip\7z.exe' x C:\Dev\mesa.7z -oC:\Dev\mesa -y | Out-Null
+          }
+          Copy-Item 'C:\Dev\mesa\x64\*.dll' 'C:\MI\bin\' -Force
+          "mesa dlls copied"
 
       - name: Write upgrade key
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force "$env:APPDATA\Mine-imator" | Out-Null
           Set-Content -Path "$env:APPDATA\Mine-imator\key.midata" -Value "RSCB87RS" -NoNewline
-          "key written: " + (Get-Content "$env:APPDATA\Mine-imator\key.midata")
+          "key written"
 
       - name: Run driver
         shell: pwsh
+        env:
+          GALLIUM_DRIVER: llvmpipe
+          LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
           New-Item -ItemType Directory -Force C:\Dev\out | Out-Null
           python miprod\${{ inputs.driver }} ${{ inputs.mode }}
           $rc = $LASTEXITCODE
           "driver_exit=$rc"
-          if ($rc -ne 0 -and (Test-Path 'C:\Dev\mesa\x64\opengl32.dll')) {
-            "retrying with Mesa software OpenGL"
-            Copy-Item 'C:\Dev\mesa\x64\*.dll' 'C:\Dev\Mine-imator\install\Mine-imator\' -Force
+          if ($rc -ne 0) {
+            "retry once without Mesa"
             Get-Process Mine-imator -ErrorAction SilentlyContinue | Stop-Process -Force
+            Remove-Item 'C:\MI\bin\opengl32.dll' -ErrorAction SilentlyContinue
+            Remove-Item 'C:\MI\bin\libgallium_wgl.dll' -ErrorAction SilentlyContinue
+            Remove-Item 'C:\MI\bin\dxil.dll' -ErrorAction SilentlyContinue
             Start-Sleep 3
             python miprod\${{ inputs.driver }} ${{ inputs.mode }}
             "driver_retry_exit=$LASTEXITCODE"
           }
           Get-Process Mine-imator -ErrorAction SilentlyContinue | Stop-Process -Force
+
+      - name: Collect app log
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force C:\Dev\out | Out-Null
+          Get-ChildItem "$env:APPDATA\Mine-imator" -ErrorAction SilentlyContinue | Select-Object Name,Length | Out-String | Write-Host
+          foreach ($p in @("$env:APPDATA\Mine-imator\log.txt", "$env:APPDATA\Mine-imator\log.log", "$env:APPDATA\Mine-imator\crash.txt")) {
+            if (Test-Path $p) { Copy-Item $p ('C:\Dev\out\app-' + (Split-Path $p -Leaf)) -Force; "copied $p" }
+          }
 
       - name: Upload output
         if: always()
