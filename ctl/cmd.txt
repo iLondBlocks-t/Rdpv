@@ -1,4 +1,6 @@
-#id 201
-SHOT s1
-SLEEP 3
-SH tail -2 /tmp/mc.log
+#id 202
+SEND /server survival
+SLEEP 14
+SHOT s2
+SLEEP 2
+SH tail -3 /tmp/mc.log
