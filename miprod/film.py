@@ -6,7 +6,10 @@ import assets
 
 FPS = 24
 U = 16.0
-MODE = (sys.argv[1] if len(sys.argv) > 1 else "still").lower()
+MODE_ARG = (sys.argv[1] if len(sys.argv) > 1 else "still").lower()
+_parts = MODE_ARG.split(":")
+MODE = _parts[0]
+RANGE = (int(_parts[1]), int(_parts[2])) if len(_parts) == 3 else None
 END = 899
 
 # ---------------------------------------------------------------- layout (blocks)
@@ -360,11 +363,13 @@ def main():
     if MODE in ("still", "animatic"):
         render_stills(b, ids)
     if MODE == "movie":
+        a, z = RANGE if RANGE else (0, END)
+        name = "seg_%04d_%04d.mp4" % (a, z) if RANGE else "FINAL_CINEMATIC.mp4"
         t0 = time.time()
-        b.call("export_movie", {"path": M.p("FINAL_CINEMATIC.mp4"), "overwrite": True,
-                                "start_frame": 0, "end_frame": END, "frame_rate": FPS,
-                                "high_quality": True, "include_audio": True}, timeout=3600)
-        M.log("export_movie %.1fs for %d frames (%.2f s/frame)" % (time.time() - t0, END + 1, (time.time() - t0) / (END + 1)))
+        b.call("export_movie", {"path": M.p("video", name), "overwrite": True,
+                                "start_frame": a, "end_frame": z, "frame_rate": FPS,
+                                "high_quality": True, "include_audio": False}, timeout=7200)
+        M.log("export_movie %.1fs for %d frames (%.2f s/frame)" % (time.time() - t0, z - a + 1, (time.time() - t0) / (z - a + 1)))
     try:
         b.call("screenshot", {"path": M.p("view.png"), "overwrite": True})
     except Exception:
