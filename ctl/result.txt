@@ -1,2 +1,16 @@
-#id 35
-SHOT -> shot last 88468 bytes
+#id 36
+MOVE 388,206 -> move
+SLEEP 1 -> slept 1
+SHOT c1 -> shot c1 116951 bytes
+MOVE 428,206 -> move
+SLEEP 1 -> slept 1
+SHOT c2 -> shot c2 109276 bytes
+MOVE 468,206 -> move
+SLEEP 1 -> slept 1
+SHOT c3 -> shot c3 106692 bytes
+MOVE 508,206 -> move
+SLEEP 1 -> slept 1
+SHOT c4 -> shot c4 106194 bytes
+MOVE 548,206 -> move
+SLEEP 1 -> slept 1
+SHOT c5 -> shot c5 108453 bytes
