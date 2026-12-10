@@ -18,6 +18,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 350
     env:
+      DEV_DIR: C:\Dev
       MI_EXE: C:\MI\bin\Mine-imator.exe
       MI_OUT: C:\Dev\out
       PYTHONUNBUFFERED: "1"
