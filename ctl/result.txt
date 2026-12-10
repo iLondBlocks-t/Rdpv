@@ -1,7 +1,11 @@
-#id 11
-KEY 1 -> key 1
-SLEEP 1 -> slept 1
-MOVE 512,300 -> move
-CLICK 512,300,3 -> click 512,300,3
-SLEEP 4 -> slept 4
-SHOT -> shot 101168 bytes
+#id 12
+SH grep -a CHAT /tmp/mc.log | grep -aiE 'compass|/server|joi -> [09:36:01] [Render thread/INFO]: [System] [CHAT] \nRESTCRAFT » Need help, found a bug or want to report a player?\n» Open a ticket in our Discord: discord.gg/restcraft\n
+
+SEND /server survival -> sent
+SLEEP 8 -> slept 8
+SH grep -a CHAT /tmp/mc.log | tail -4 -> [09:36:22] [Render thread/INFO]: [System] [CHAT]  .Yahya7829 joined the lobby!
+[09:36:22] [Render thread/INFO]: [System] [CHAT]  +Y7ssiriq left the lobby!
+[09:36:22] [Render thread/INFO]: [System] [CHAT] +rami1234567890 has reached the goal [Sky's the Limit]
+[09:36:22] [Render thread/INFO]: [System] [CHAT]  +rami1234567890 joined the lobby!
+
+SHOT -> shot 102637 bytes
