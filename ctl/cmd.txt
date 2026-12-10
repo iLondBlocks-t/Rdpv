@@ -1,2 +1,8 @@
-#id 38
-SHOT s38
+#id 39
+KEY Escape
+SLEEP 1
+SEND /shop
+SLEEP 2
+CLICK 548,206
+SLEEP 2
+SHOT food
