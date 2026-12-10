@@ -1,9 +1,13 @@
-#id 341
-SH pgrep -a Funkin | cut -c1-40; DISPLAY=:99 xwd -root -sile -> 11947 ./Funkin
-mean=0 size=1024x5766291508
-source/Main.hx:162:  HXVLC  LibVLC instance initialized!
-source/funkin/Conductor.hx:899:  CONDUCTOR  Done mapping single time change to 102 BPM
-source/funkin/ui/title/TitleState.hx:190: Opening Attract state in 37.5 seconds...
-/home/RDP/bedrock.sh
-/home/RDP/fnf.sh
-
+#id 342
+SH export DISPLAY=:99; W=$(xdotool search --name "Friday Nig -> W=6291508
+  Absolute upper-left X:  -128
+  Absolute upper-left Y:  -72
+  Width: 1280
+  Height: 720
+  Map State: IsViewable
+winmean=0
+direct rendering: Yes
+Extended renderer info (GLX_MESA_query_renderer):
+OpenGL renderer string: llvmpipe (LLVM 22.1.2, 256 bits)
+Xvfb :99 -screen 0 1024x576x24 -nolisten tcp
+bash -lc export DISPLAY=:99; W=$(xdotool search --name "Friday Night" | head -1); echo W=$W; 
