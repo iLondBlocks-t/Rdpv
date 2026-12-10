@@ -1,12 +1,9 @@
-#id 217
-SEND /balance -> sent
-SLEEP 8 -> slept 8
-SHOT e1 -> shot e1 313696 bytes
-SEND /rtp -> sent
-SLEEP 9 -> slept 9
-SHOT e2 -> shot e2 110272 bytes
-SH grep -ai 'CHAT' /tmp/mc.log | tail -6 -> [12:59:42] [Render thread/INFO]: [System] [CHAT] +zaki110022 is died by Nova_XA
-[12:59:43] [Render thread/INFO]: [System] [CHAT] +abdmlami555 » alg
-[12:59:44] [Render thread/INFO]: [System] [CHAT] VIP +XGigaXmc » كنت بنق 500 بس مدري الامور تمام
-[12:59:46] [Render thread/INFO]: [System] [CHAT] Rivo_iq964 is died by +MrRox_
-[12:59:52] [Render thread/INFO]: [System] [CHAT] VIP +Faris48 » baloo عملي ر
+#id 218
+CLICK 512,205 -> click 512,205
+SLEEP 14 -> slept 14
+SHOT e3 -> shot e3 59240 bytes
+SH grep -ai 'CHAT\|teleport' /tmp/mc.log | tail -4 -> [13:00:55] [Render thread/INFO]: [System] [CHAT] DIVINE PixelCraftX1 » قاعد اصور فيديو اسحبوني اقيم بيسات
+[13:00:57] [Render thread/INFO]: [System] [CHAT] +fadil is no longer with us.
+[13:01:00] [Render thread/INFO]: [System] [CHAT] +hamohassan6 » مين يبيع لافا بوكيتتتتتت
+[13:01:01] [Render thread/INFO]: [System] [CHAT] +ahmad555 is died by +iam_chest
+
