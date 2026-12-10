@@ -1,10 +1,21 @@
-#id 225
-MOVE 548,205 -> move
+#id 226
+KEY Escape -> key Escape
 SLEEP 1 -> slept 1
-SHOT u4 -> shot u4 31966 bytes
-MOVE 584,205 -> move
-SLEEP 1 -> slept 1
-SHOT u5 -> shot u5 30713 bytes
-MOVE 512,170 -> move
-SLEEP 1 -> slept 1
-SHOT u6 -> shot u6 30249 bytes
+SEND /worth iron_ingot -> sent
+SLEEP 8 -> slept 8
+SEND /worth wheat -> sent
+SLEEP 8 -> slept 8
+SEND /worth gunpowder -> sent
+SLEEP 8 -> slept 8
+SEND /worth carrot -> sent
+SLEEP 8 -> slept 8
+SEND /worth gold_ingot -> sent
+SLEEP 8 -> slept 8
+SEND /worth sugar_cane -> sent
+SLEEP 8 -> slept 8
+SH grep -ai 'CHAT' /tmp/mc.log | tail -14 -> [13:09:18] [Render thread/INFO]: [System] [CHAT] Omar21272 is died by +MrRox_
+[13:09:23] [Render thread/INFO]: [System] [CHAT] This item cannot be sold.
+[13:09:27] [Render thread/INFO]: [System] [CHAT] YOUSEF700 got killed by +izakkakahi
+[13:09:27] [Render thread/INFO]: [System] [CHAT] +morfine died.
+[13:09:36] [Render thread/INFO]: [System] [CHAT] This item cannot be sold.
+[13:09:39] [Render thre
