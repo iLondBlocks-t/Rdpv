@@ -1,6 +1,7 @@
-#id 256
-KEY 1
-SLEEP 1
-SH xdotool mousemove 512 288 click 3; sleep 0.5; xdotool mousemove 512 288 click 3; sleep 1; echo clicked
-SLEEP 2
-SHOT lob1
+#id 257
+SH xdotool mousemove 512 205; sleep 1.2; echo h1
+SHOT hov1
+SH xdotool mousemove 585 205; sleep 1.2; echo h2
+SHOT hov2
+SH xdotool mousemove 512 247; sleep 1.2; echo h3
+SHOT hov3
