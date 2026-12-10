@@ -11,16 +11,25 @@ END = 899
 
 # ---------------------------------------------------------------- layout (blocks)
 PLATEAU_Z = 18.0
-HERO_Y = 46.0
-HERO_X0 = 4.0
-HERO_X1 = 14.0
+HERO_Y = 40.0
+HERO_X0 = 12.0
+HERO_X1 = 21.0
 WALK_END = 200
-HEAD_CORNER = (10.0, 18.0, 20.0)      # scenery corner: x, y, z(up)
+HEAD_CORNER = (10.0, 6.0, 20.0)       # scenery corner: x, y, z(up)
 HEAD_SIZE = (22, 20, 26)              # nbt w, d, h -> x, y, z
-SHOULDER_CORNER = (2.0, 12.0, 4.0)
-EYE_Y = 38.6
-EYE_Z = 33.5
-EYE_X = (17.6, 24.4)
+EYE_Y = 25.4
+EYE_Z = 33.4
+EYE_X = (16.4, 25.6)
+
+
+GRADE = {"cam_vignette": True, "cam_vignette_radius": 0.85, "cam_vignette_softness": 0.55,
+         "cam_vignette_strength": 0.34, "cam_grain": True, "cam_grain_strength": 0.05,
+         "cam_grain_size": 1.0, "cam_contrast": 1.06, "cam_saturation": 1.06,
+         "cam_brightness": 1.0, "cam_bloom": True, "cam_bloom_intensity": 0.12,
+         "cam_bloom_threshold": 0.72, "cam_bloom_radius": 4.0, "cam_bloom_ratio": 0.5,
+         "cam_bloom_blend": 1.0}
+DOF_ON = {"cam_dof": True, "cam_dof_range": 26.0, "cam_dof_blur_size": 3.0, "cam_dof_bias": 0.2}
+DOF_OFF = {"cam_dof": False}
 
 
 def bk(v):
@@ -75,10 +84,12 @@ def build_world(b):
     M.log("== project")
     b.call("project_new", {"name": "ColossusAtDawn", "folder": M.p("project"), "discard": True})
     b.call("set_project_settings", {"settings": {
-        "tempo": FPS, "video_width": 1920, "video_height": 1080,
+        "tempo": FPS,
+        "video_width": 1920 if MODE == "movie" else 1280,
+        "video_height": 1080 if MODE == "movie" else 720,
         "render_preset": "balanced", "render_shadows": True, "render_ssao": True,
         "render_glow": True, "render_aa": True, "render_indirect": True,
-        "render_reflections": False, "render_samples": 24}})
+        "render_reflections": False, "render_samples": 24 if MODE == "movie" else 8}})
     M.log("settings:", json.dumps(b.call("get_project_settings"))[:2200])
 
     M.log("== background")
@@ -106,12 +117,8 @@ def build_world(b):
                                      "name": "ColossusHead"}, timeout=900)
     hid = head.get("id")
     M.log("head:", json.dumps(head)[:300])
-    sh = b.call("import_scenery", {"path": assets.voxel_shoulders(M.p("assets", "shoulders.nbt")),
-                                   "name": "ColossusBody"}, timeout=900)
-    sid = sh.get("id")
-    M.log("shoulders:", json.dumps(sh)[:300])
+    sid = None
     b.call("set_values", {"id": hid, "frame": 0, "values": vec(*HEAD_CORNER)})
-    b.call("set_values", {"id": sid, "frame": 0, "values": vec(*SHOULDER_CORNER)})
     M.log("head obj:", json.dumps(b.call("get_object", {"id": hid}))[:800])
 
     M.log("== hero")
@@ -137,7 +144,8 @@ def build_world(b):
             b.call("set_object_settings", {"id": eid, "settings": {"block": "sea_lantern", "glow": True, "shadows": False}})
         except Exception as ex:
             M.log("eye settings:", ex)
-        b.call("set_values", {"id": eid, "frame": 0, "values": dict(vec(x, EYE_Y, EYE_Z), alpha=0.0)})
+        b.call("set_values", {"id": eid, "frame": 0, "values": dict(vec(x, EYE_Y, EYE_Z), alpha=0.0,
+                                                                  sca_x=2.2, sca_y=1.1, sca_z=1.65)})
         eyes.append(eid)
     M.log("eyes:", eyes)
 
@@ -249,34 +257,37 @@ def animate(b, ids):
     # ---- camera: nine shots, hard cuts between them
     shots = []
 
-    def shot(start, end, keys):
-        shots.append((start, end, keys))
+    def shot(start, end, keys, extra=None):
+        shots.append((start, end, keys, extra or {}))
 
-    shot(0, 107, [(0, (34.0, 60.0, 21.0), (10.0, 44.0, 19.0), 44.0),
-                  (107, (30.0, 57.0, 20.4), (12.0, 44.0, 19.0), 42.0)])
-    shot(108, 191, [(108, (hero_x(108) + 3.0, HERO_Y - 7.0, PLATEAU_Z + 1.6), (hero_x(108), HERO_Y, PLATEAU_Z + 1.2), 38.0),
-                    (191, (hero_x(191) + 3.0, HERO_Y - 7.0, PLATEAU_Z + 1.6), (hero_x(191), HERO_Y, PLATEAU_Z + 1.2), 38.0)])
-    shot(192, 287, [(192, (HERO_X1 + 1.0, HERO_Y - 8.0, PLATEAU_Z + 1.5), (HERO_X1, HERO_Y, PLATEAU_Z + 1.3), 40.0),
-                    (287, (HERO_X1 - 6.0, HERO_Y - 6.0, PLATEAU_Z + 2.4), (HERO_X1, HERO_Y, PLATEAU_Z + 2.2), 42.0)])
-    shot(288, 383, [(288, (HERO_X1 - 2.0, HERO_Y - 4.0, PLATEAU_Z + 2.0), (21.0, 28.0, 40.0), 40.0),
-                    (383, (HERO_X1 + 4.0, HERO_Y + 6.0, PLATEAU_Z + 9.0), (21.0, 28.0, 36.0), 34.0)])
-    shot(384, 431, [(384, (18.0, 33.0, 33.0), (21.0, 36.0, 33.0), 32.0),
-                    (431, (19.0, 34.0, 33.4), (21.0, 36.0, 33.2), 28.0)])
-    shot(432, 539, [(432, (16.0, 30.0, 22.0), (21.0, 36.0, 32.0), 46.0),
-                    (539, (17.0, 31.0, 23.0), (21.0, 36.0, 31.0), 44.0)])
-    shot(540, 659, [(540, (HERO_X1 + 1.6, HERO_Y - 1.2, PLATEAU_Z + 1.0), (HERO_X1 + 0.2, HERO_Y, PLATEAU_Z + 2.2), 40.0),
-                    (659, (HERO_X1 + 1.2, HERO_Y - 2.6, PLATEAU_Z + 1.6), (HERO_X1, HERO_Y, PLATEAU_Z + 3.0), 38.0)])
-    shot(660, 779, [(660, (22.0, 56.0, 26.0), (16.0, 40.0, 26.0), 50.0),
-                    (779, (26.0, 62.0, 30.0), (16.0, 40.0, 28.0), 52.0)])
-    shot(780, END, [(780, (26.0, 62.0, 30.0), (16.0, 40.0, 28.0), 52.0),
-                    (END, (28.0, 64.0, 31.0), (16.0, 40.0, 28.0), 52.0)])
+    shot(0, 107, [(0, (34.0, 54.0, 21.5), (16.0, 34.0, 20.0), 44.0),
+                  (107, (30.0, 51.0, 20.6), (18.0, 35.0, 19.5), 42.0)])
+    shot(108, 191, [(108, (hero_x(108) + 2.6, 33.0, PLATEAU_Z + 1.7), (hero_x(108), HERO_Y, PLATEAU_Z + 1.2), 38.0),
+                    (191, (hero_x(191) + 2.6, 33.0, PLATEAU_Z + 1.7), (hero_x(191), HERO_Y, PLATEAU_Z + 1.2), 38.0)],
+         dict(DOF_ON, cam_dof_depth=7.4))
+    shot(192, 287, [(192, (HERO_X1 - 1.0, 32.0, PLATEAU_Z + 1.6), (HERO_X1, HERO_Y, PLATEAU_Z + 1.3), 40.0),
+                    (287, (HERO_X1 + 5.5, 34.0, PLATEAU_Z + 2.6), (HERO_X1, HERO_Y, PLATEAU_Z + 2.4), 42.0)])
+    shot(288, 383, [(288, (HERO_X1 - 1.0, 35.0, PLATEAU_Z + 2.2), (21.0, 16.0, 30.0), 40.0),
+                    (383, (HERO_X1 + 2.0, 33.0, PLATEAU_Z + 7.5), (21.0, 18.0, 33.0), 34.0)])
+    shot(384, 431, [(384, (18.5, 31.0, 31.0), (21.0, 24.0, 33.4), 32.0),
+                    (431, (19.5, 30.0, 32.0), (21.0, 24.0, 33.4), 28.0)],
+         dict(DOF_ON, cam_dof_depth=8.0))
+    shot(432, 539, [(432, (17.0, 34.0, 19.5), (21.0, 24.0, 32.0), 48.0),
+                    (539, (18.0, 34.5, 20.0), (21.0, 24.0, 31.0), 46.0)])
+    shot(540, 659, [(540, (HERO_X1 + 1.7, 38.6, PLATEAU_Z + 1.1), (HERO_X1 + 0.1, HERO_Y, PLATEAU_Z + 2.4), 40.0),
+                    (659, (HERO_X1 + 1.3, 37.6, PLATEAU_Z + 1.7), (HERO_X1, HERO_Y, PLATEAU_Z + 3.2), 38.0)],
+         dict(DOF_ON, cam_dof_depth=2.0))
+    shot(660, 779, [(660, (22.0, 46.0, 25.0), (18.0, 26.0, 26.0), 50.0),
+                    (779, (25.0, 52.0, 28.0), (18.0, 26.0, 28.0), 52.0)])
+    shot(780, END, [(780, (25.0, 52.0, 28.0), (18.0, 26.0, 28.0), 52.0),
+                    (END, (27.0, 54.0, 29.0), (18.0, 26.0, 28.0), 52.0)])
 
-    for (start, end, keys) in shots:
+    for (start, end, keys, extra) in shots:
         frames = aim(keys)
         for i, (f, d) in enumerate(frames):
-            if i == 0 and start > 0:
-                pass
             vals = dict(d)
+            vals.update(GRADE)
+            vals.update(extra)
             if i == len(frames) - 1 and end < END:
                 vals["transition"] = "instant"
             K.add(cam_id, f, vals)
@@ -305,7 +316,7 @@ def add_audio_and_title(b, ids):
         tid = t.get("id")
         b.call("set_object_settings", {"id": tid, "settings": {"text": "COLOSSUS AT DAWN"}})
         b.call("set_values", {"id": tid, "frame": 0, "values": dict(vec(16.0, 20.0, 34.0), alpha=0.0,
-                                                                   rot_z=90.0, sca_x=220, sca_y=220, sca_z=220)})
+                                                                   rot_z=90.0, sca_x=2.4, sca_y=2.4, sca_z=2.4)})
         b.call("set_values", {"id": tid, "frame": 700, "values": {"alpha": 0.0}})
         b.call("set_values", {"id": tid, "frame": 800, "values": {"alpha": 1.0}})
         M.log("title:", tid)
