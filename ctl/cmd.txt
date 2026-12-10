@@ -1,3 +1,2 @@
-#id 209
-SHOT q2
-SH tail -2 /tmp/mc.log
+#id 210
+SH grep -ai 'position\|queue' /tmp/mc.log | tail -6
