@@ -1,8 +1,4 @@
-#id 242
-KEY Escape
+#id 243
+SH xdotool mousemove 400 325 click 1; sleep 0.2; for i in $(seq 38); do xdotool mousemove 363 425 click 3; sleep 0.1; xdotool mousemove 648 223 click 1; sleep 0.1; x=$(echo "400+37*(($i-1)/16)" | bc); xdotool mousemove $x 325 click 1; sleep 0.1; done; echo conv-done
 SLEEP 1
-KEY e
-SLEEP 1
-SH for i in $(seq 40); do xdotool mousemove 363 425 click 3; sleep 0.12; xdotool keydown shift; xdotool mousemove 648 223 click 1; xdotool keyup shift; sleep 0.12; done; echo planks-done
-SLEEP 1
-SHOT c2
+SHOT c3
