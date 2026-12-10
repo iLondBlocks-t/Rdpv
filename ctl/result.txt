@@ -1,10 +1,12 @@
-#id 205
-SH echo ACTIVE=$(xdotool getactivewindow getwindowname 2>&1) -> ACTIVE=Your windowmanager claims not to support _NET_ACTIVE_WINDOW, so the attempt to query the active window aborted. xdo_get_active_window reported an error
-FOCUS=Minecraft* 1.21.3 - Multiplayer (3rd-party Server)
-XDO=2097160
-
-SHOT s4 -> shot s4 135988 bytes
-SH tail -3 /tmp/mc.log -> [11:41:54] [Render thread/INFO]: [System] [CHAT]  +_thegoat_ joined the lobby!
-[11:41:55] [Render thread/INFO]: [System] [CHAT]  +MimiChan left the lobby!
-[11:41:56] [Render thread/INFO]: [System] [CHAT]  +Xm_OnV left the lobby!
+#id 206
+CLICK 510,204 -> click 510,204
+SLEEP 1 -> slept 1
+SHOT s5a -> shot s5a 31490 bytes
+SEND /server survival -> sent
+SLEEP 12 -> slept 12
+SHOT s5 -> shot s5 54302 bytes
+SH tail -4 /tmp/mc.log -> [11:43:04] [Render thread/INFO]: [System] [CHAT] +Wenstrun has made the advancement [Cover Me with Diamonds]
+[11:43:04] [Render thread/INFO]: [System] [CHAT]  +B7Rmc joined the lobby!
+[11:43:05] [Render thread/INFO]: [System] [CHAT]  +Wenstrun joined the lobby!
+[11:43:05] [Render thread/INFO]: [System] [CHAT]  +YORU_X left the lobby!
 
