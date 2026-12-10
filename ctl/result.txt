@@ -1,7 +1,7 @@
 #id 45
 CLICK 512,202 -> click 512,202
 SLEEP 3 -> slept 3
-SHOT chk2 -> shot chk2 317772 bytes
+SHOT chk2 -> shot chk2 285715 bytes
 SEND /shop -> sent
 SLEEP 4 -> slept 4
-SHOT shop5 -> shot shop5 320360 bytes
+SHOT shop5 -> shot shop5 297432 bytes
