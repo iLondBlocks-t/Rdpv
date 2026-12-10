@@ -1,9 +1,5 @@
-#id 240
-SEND #stop -> sent
-SLEEP 3 -> slept 3
-KEY e -> key e
-SLEEP 2 -> slept 2
-SHOT o1 -> shot o1 73436 bytes
-SH grep -ai 'baritone' /tmp/mc.log | tail -2 -> [13:30:06] [Render thread/INFO]: [CHAT] [Baritone] > stop
-[13:30:06] [Render thread/INFO]: [CHAT] [Baritone] ok canceled
+#id 241
+SH for c in "363 425 1" "540 197 3" "363 425 1" "648 223 1"  -> crafted
 
+SLEEP 1 -> slept 1
+SHOT c1 -> shot c1 75554 bytes
