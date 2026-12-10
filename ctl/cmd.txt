@@ -1,7 +1,6 @@
-#id 11
-KEY 1
-SLEEP 1
-MOVE 512,300
-CLICK 512,300,3
-SLEEP 4
+#id 12
+SH grep -a CHAT /tmp/mc.log | grep -aiE 'compass|/server|join any|discord' | head -6
+SEND /server survival
+SLEEP 8
+SH grep -a CHAT /tmp/mc.log | tail -4
 SHOT
