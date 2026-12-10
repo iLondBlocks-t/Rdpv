@@ -1,9 +1,10 @@
-#id 202
-SEND /server survival -> sent
-SLEEP 14 -> slept 14
-SHOT s2 -> shot s2 135423 bytes
-SLEEP 2 -> slept 2
-SH tail -3 /tmp/mc.log -> [11:33:17] [Render thread/INFO]: [System] [CHAT] +NEMR5566 has reached the goal [Sky's the Limit]
-[11:33:17] [Render thread/INFO]: [System] [CHAT] +NEMR5566 has made the advancement [Diamonds!]
-[11:33:18] [Render thread/INFO]: [System] [CHAT]  .FiveOsprey2387 left the lobby!
+#id 203
+SH xdotool getdisplaygeometry; W=$(xdotool search --name 'Mi -> 1024 576
+Window 2097160
+  Position: 85,48 (screen: 0)
+  Geometry: 854x480
+
+SH curl -sfL https://raw.githubusercontent.com/iLondBlocks-t -> 1
+
+SH (sleep 8; pkill -f '/home/RDP/farmctl.py') >/dev/null 2>& -> restart-queued
 
