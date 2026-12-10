@@ -246,6 +246,42 @@ def write_structure(path, size, palette, blocks, data_version=3953):
     return path
 
 
+def short_payload(v):
+    return struct.pack(">h", int(v))
+
+
+def byte_array_payload(data):
+    return struct.pack(">i", len(data)) + bytes(data)
+
+
+def write_schematic(path, width, height, length, blocks, data=None):
+    """MCEdit .schematic (legacy ids). blocks: {(x,y,z): id}, y is vertical."""
+    n = width * height * length
+    arr = bytearray(n)
+    for (x, y, z), bid in blocks.items():
+        if 0 <= x < width and 0 <= y < height and 0 <= z < length:
+            arr[(y * length + z) * width + x] = bid & 0xFF
+    dat = bytearray(n)
+    if data:
+        for (x, y, z), v in data.items():
+            dat[(y * length + z) * width + x] = v & 0xFF
+    sch = b""
+    sch += tag(TAG_SHORT, "Width", short_payload(width))
+    sch += tag(TAG_SHORT, "Height", short_payload(height))
+    sch += tag(TAG_SHORT, "Length", short_payload(length))
+    sch += tag(TAG_STRING, "Materials", _s("Alpha"))
+    sch += tag(TAG_BYTE_ARRAY, "Blocks", byte_array_payload(arr))
+    sch += tag(TAG_BYTE_ARRAY, "Data", byte_array_payload(dat))
+    sch += tag(TAG_LIST, "Entities", list_payload(TAG_COMPOUND, []))
+    sch += tag(TAG_LIST, "TileEntities", list_payload(TAG_COMPOUND, []))
+    sch += tag(TAG_END, "", b"")
+    root = tag(TAG_COMPOUND, "", tag(TAG_COMPOUND, "Schematic", sch) + tag(TAG_END, "", b""))
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "wb") as f:
+        f.write(gzip.compress(root, 6))
+    return path
+
+
 def make_terrain(path, sx=48, sy=32, sz=48, seed=5, plateau=None):
     """A ridge with a plateau. Heightmap is a couple of smooth octaves."""
     rnd = random.Random(seed)
