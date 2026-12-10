@@ -1,2 +1,8 @@
-#id 246
-SH ls -la /home/RDP/.minecraft 2>/dev/null | head -30; echo ---GAMEDIR---; ls -d /home/RDP/.minecraft/schematics 2>/dev/null || echo no-schem-dir; echo ---BARITONE---; ls /home/RDP/.minecraft/config 2>/dev/null | head; echo ---MODS---; ls /home/RDP/.minecraft/mods 2>/dev/null; echo ---JARS---; find /home/RDP -maxdepth 4 -name '*.jar' 2>/dev/null | head -20
+#id 247
+SH mkdir -p /home/RDP/.minecraft/schematics && echo 'H4sIABusGmsC/3WKwQrCMBAFn9E0SfEP/Ao/QVHwoCdFz0tcmqUxlWb/H603D53TMEyLcI2JX6QSDexDnpqwNGhOLF3Sn565dFP1CBdSHoVyhd3ldyKHZp+H2FcAGzuPw+pAStNl5gnwx6KiwrX9rghY3yTzX/Nwdx6rDAWLLT7Dj0n+vwAAAA==' | base64 -d > /home/RDP/.minecraft/schematics/t1.schematic && ls -l /home/RDP/.minecraft/schematics/
+KEY t
+SLEEP 1
+TYPE #build t1
+KEY Return
+SLEEP 5
+SHOT t1
