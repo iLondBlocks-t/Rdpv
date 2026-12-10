@@ -1,4 +1,7 @@
-#id 47
-SEND /rtp -> sent
-SLEEP 5 -> slept 5
-SHOT rtp2 -> shot rtp2 238246 bytes
+#id 48
+KEY 1 -> key 1
+SLEEP 1 -> slept 1
+MOVE 512,300 -> move
+CLICK 512,300,3 -> click 512,300,3
+SLEEP 3 -> slept 3
+SHOT comp1 -> shot comp1 329505 bytes
