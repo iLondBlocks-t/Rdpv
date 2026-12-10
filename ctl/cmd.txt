@@ -1,4 +1,5 @@
-#id 46
+#id 47
 SEND /rtp
-SLEEP 4
-SHOT rtp1
+SLEEP 5
+SHOT rtp2
+SH wc -l < /tmp/mc.log > /tmp/off
