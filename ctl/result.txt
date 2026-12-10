@@ -1,4 +1,8 @@
-#id 259
-SH ls -t /home/RDP/.minecraft/logs/*.log 2>/dev/null | head  -> ---
----END
-
+#id 260
+SH find /home/RDP -maxdepth 4 -name 'latest.log' 2>/dev/null -> /home/RDP/mc-proof/logs/latest.log
+---
+/home/RDP/.minecraft/logs
+/home/RDP/.nvm/.git/logs
+/home/RDP/mc-proof/logs
+---
+RDP        10969  112  9.1 7844228 1498868 ?     Ssl  11:30 161:52 java -Xmx3G -Xms512m -Djava.library.path=/home/RDP/mc-proof/natives -Djna.tmpdir=/home/RDP/mc-proof/natives -Dfabric.gameJarPath=/home/RDP/.minecraft/versions/1.21.3/1.21.3.jar -cp /home/RDP/.minecraft/libraries/com
