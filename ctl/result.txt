@@ -1,5 +1,5 @@
-#id 13
-SH grep -a CHAT /tmp/mc.log | grep -aiE 'Please use|join any -> [09:36:15] [Render thread/INFO]: [System] [CHAT] [Queue] You joined the queue for survival. Position 211/211
-[09:36:25] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 207 of 211 for survival. Estimated wait: 1h 35m
-[09:36:35] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 207 of 213 for survival. Estimated wait: 1h 6m
-[09:36:45] [Render thread/INFO]: [System] [CHAT]
+#id 14
+SH grep -a 'Queue' /tmp/mc.log | tail -3 -> [09:37:05] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 199 of 210 for survival. Estimated wait: 2h 37m
+[09:37:15] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 198 of 217 for survival. Estimated wait: --
+[09:37:25] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 195 of 218 for survival. Estimated wait: 1h 44m
+
