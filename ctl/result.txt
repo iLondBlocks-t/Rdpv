@@ -2,11 +2,8 @@
 SH echo APKS:; find /home/RDP -maxdepth 5 -iname '*.apk' -pr -> APKS:
 VERS:
 SCRIPTS:
--rwxr-xr-x+ 1 RDP RDP 1242 Dec 10 11:30 /home/RDP/mcboot.sh
--rwxrwxr-x+ 1 RDP RDP   97 Dec 10 11:38 /home/RDP/sup.sh
 X:
-X10
 X99
-4
+2
 K290-DONE
 
