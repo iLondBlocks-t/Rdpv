@@ -1,5 +1,4 @@
-#id 267
-SH printf '%s\n' 'import socket,struct,time' 'magic=bytes([0 -> play.hivebedrock.network DNS-ERR [Errno -5] No address associated with hostname
-144.217.64.5 6837 ERR timed out
-144.217.64.5 19132 ERR timed out
-
+#id 268
+SH curl -s --max-time 20 'https://api.mcsrvstat.us/bedrock/1 -> 
+---
+{"ip":"144.217.64.5","port":6837,"debug":{"ping":false,"query":true,"bedrock":false,"srv":false,"querymismatch":false,"ipinsrv":false,"cnameinsrv":false,"animatedmotd":false,"cachehit":false,"cachetime":1796917975,"cacheexpire":1796918275,"apiversion":3,"errors":[{"type":"ping","message":"Unknown problem with returned server data."}]},"motd":{"raw":["Minecraft: PE Server"],"clean":["Minecraft
