@@ -1,4 +1,9 @@
-#id 340
-SH DISPLAY=:99 xwd -root -silent | convert xwd:- -resize 800 -> 1595 /home/RDP/s.jpg
-B64START
-/9j/4AAQSkZJRgABAQAAAQABAAD//gAIeHdkdW1w/9sAQwAKBwcIBwYKCAgICwoKCw4YEA4NDQ4dFRYRGCMfJSQiHyIhJis3LyYpNCkhIjBBMTQ5Oz4+PiUuRElDPEg3PT47/8AACwgBwgMgAQERAP/EABUAAQEAAAAAAAAAAAAAAAAAAAAH/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwCMgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+#id 341
+SH pgrep -a Funkin | cut -c1-40; DISPLAY=:99 xwd -root -sile -> 11947 ./Funkin
+mean=0 size=1024x5766291508
+source/Main.hx:162:  HXVLC  LibVLC instance initialized!
+source/funkin/Conductor.hx:899:  CONDUCTOR  Done mapping single time change to 102 BPM
+source/funkin/ui/title/TitleState.hx:190: Opening Attract state in 37.5 seconds...
+/home/RDP/bedrock.sh
+/home/RDP/fnf.sh
+
