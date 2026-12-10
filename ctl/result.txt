@@ -1,6 +1,5 @@
-#id 213
-SH grep -ai 'position\|queue\|survival\|Welcome\|teleport' / -> [12:42:17] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 43 of 409 for survival. Estimated wait: 3m 0s
-[12:42:27] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 43 of 410 for survival. Estimated wait: 13m 32s
-[12:42:37] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 44 of 413 for survival. Estimated wait: --
+#id 214
+SH grep -ai 'position\|queue\|survival\|Welcome\|teleport' / -> [12:44:38] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 38 of 409 for survival. Estimated wait: 2m 38s
+[12:44:48] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 39 of 406 for survival. Estimated wait: --
+[12:44:58] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 38 of 406 for survival. Estimated wait: 2m 27s
 
-SHOT q5 -> shot q5 98030 bytes
