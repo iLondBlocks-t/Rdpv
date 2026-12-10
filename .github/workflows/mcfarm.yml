@@ -73,6 +73,7 @@ jobs:
           sudo chmod +x /usr/local/bin/mcboot-farm.sh
           grep -nE 'gameJarPath|username|server|version 1' /usr/local/bin/mcboot-farm.sh
           ls -l /home/RDP/.minecraft/mods
+          sudo -u RDP mkdir -p /home/RDP/Desktop
           printf '[Desktop Entry]\nType=Application\nName=Minecraft Farm\nExec=/usr/local/bin/mcboot-farm.sh\nTerminal=false\nIcon=minecraft-launcher\n' | sudo tee /home/RDP/Desktop/Minecraft-Farm.desktop > /dev/null
           sudo chmod +x /home/RDP/Desktop/Minecraft-Farm.desktop
           sudo chown -R RDP:RDP /home/RDP/Desktop
