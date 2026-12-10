@@ -1,9 +1,6 @@
-#id 43
-KEY Escape
-SLEEP 1
+#id 44
 KEY Escape
 SLEEP 2
-SHOT chk
 SEND /shop
 SLEEP 4
-SHOT shop3
+SHOT shop4
