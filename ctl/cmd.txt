@@ -1,9 +1,9 @@
-#id 42
+#id 43
+KEY Escape
+SLEEP 1
+KEY Escape
+SLEEP 2
+SHOT chk
 SEND /shop
 SLEEP 4
-SHOT shop2
-CLICK 548,206
-SLEEP 3
-MOVE 388,206
-SLEEP 2
-SHOT food2
+SHOT shop3
