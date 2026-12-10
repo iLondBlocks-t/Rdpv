@@ -1,41 +1,7 @@
-#id 32
-SEND /worth iron_ingot -> sent
-SLEEP 1 -> slept 1
-SEND /worth gold_ingot -> sent
-SLEEP 1 -> slept 1
-SEND /worth gunpowder -> sent
-SLEEP 1 -> slept 1
-SEND /worth sugar_cane -> sent
-SLEEP 1 -> slept 1
-SEND /worth cactus -> sent
-SLEEP 1 -> slept 1
-SEND /worth emerald -> sent
-SLEEP 1 -> slept 1
-SEND /worth blaze_rod -> sent
-SLEEP 1 -> slept 1
-SEND /worth slime_ball -> sent
-SLEEP 1 -> slept 1
-SEND /worth netherite_scrap -> sent
-SLEEP 1 -> slept 1
-SEND /worth coal -> sent
-SLEEP 1 -> slept 1
-SEND /worth pumpkin -> sent
-SLEEP 1 -> slept 1
-SEND /worth string -> sent
-SLEEP 1 -> slept 1
-SLEEP 2 -> slept 2
-SH sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | gre -> .MEGA5212 died.
-.HornScroll9025 died.
-This item cannot be sold.
-This command is not available.
-This item cannot be sold.
-+adam201 got killed by +Yosef789
-This command is not available.
-This command is not available.
-.Omar_66214 met an unfortunate end.
-This item cannot be sold.
-This item cannot be sold.
-This item cannot be sold.
-+koshyy_67 is no longer with us.
-This item cannot be sold.
-+riad5555 i
+#id 33
+SH curl -sL https://raw.githubusercontent.com/iLondBlocks-t/ -> 1
+
+SH printf '%s\n' '#!/bin/bash' 'sleep 5' 'pkill -f farmctl[. -> restart-written
+
+SH setsid nohup /home/RDP/restart.sh > /tmp/restart.log 2>&1 -> restarting
+
