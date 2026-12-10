@@ -121,7 +121,7 @@ def build_world(b):
     cid = col.get("id")
     b.call("set_values", {"id": cid, "frame": 0, "values": dict(vec(*COLOSSUS),
                                                                  sca_x=COL_SCALE, sca_y=COL_SCALE, sca_z=COL_SCALE,
-                                                                 rot_y=180.0)})
+                                                                 rot_z=180.0)})
     M.log("colossus:", json.dumps(col)[:300])
     parts = {}
     for o in b.call("get_scene").get("objects", []):
@@ -247,19 +247,19 @@ def animate(b, ids):
                   (119, (15.2, 45.4, 2.35), (34.0, 30.0, 10.6), 46.0)], {}),
         (120, 239, [(120, hero_cam(120)[0], hero_cam(120)[1], 40.0),
                     (239, hero_cam(239)[0], hero_cam(239)[1], 40.0)],
-         dict(DOF_ON, cam_dof_depth=5.0)),
+         dict(cam_dof=False)),
         (240, 359, [(240, A_POS, A_TGT, 40.0),
                     (359, (14.4, 45.7, 2.25), (34.0, 30.0, 10.6), 38.0)], {}),
         (360, 479, [(360, (14.4, 45.7, 2.25), (34.0, 30.0, 10.6), 36.0),
                     (479, (14.0, 45.9, 2.2), (34.0, 30.0, 10.7), 34.0)], {}),
         (480, 599, [(480, hero_cam(480, -2.2)[0], hero_cam(480, -2.2)[1], 38.0),
                     (599, hero_cam(599, -2.2)[0], hero_cam(599, -2.2)[1], 38.0)],
-         dict(DOF_ON, cam_dof_depth=4.0)),
+         dict(cam_dof=False)),
         (600, 719, [(600, (16.0, 44.6, 2.4), (34.0, 30.0, 10.8), 46.0),
                     (719, (17.2, 44.0, 2.5), (34.0, 30.0, 10.9), 44.0)], {}),
         (720, 809, [(720, hero_cam(720)[0], hero_cam(720)[1], 40.0),
                     (809, hero_cam(809)[0], hero_cam(809)[1], 40.0)],
-         dict(DOF_ON, cam_dof_depth=5.0)),
+         dict(cam_dof=False)),
         (810, END, [(810, A_POS, A_TGT, 44.0),
                     (END, (14.6, 45.8, 2.3), (34.0, 30.0, 10.6), 42.0)], {}),
     ]
