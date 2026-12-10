@@ -1,2 +1,2 @@
-#id 341
-SH pgrep -a Funkin | cut -c1-40; DISPLAY=:99 xwd -root -silent | convert xwd:- -format "mean=%[mean] size=%wx%h" info:; DISPLAY=:99 xdotool search --name Funkin | head -2; tail -3 /home/RDP/fnf-run.log | cut -c1-200; ls /home/RDP/*.py /home/RDP/*.sh 2>/dev/null
+#id 342
+SH export DISPLAY=:99; W=$(xdotool search --name "Friday Night" | head -1); echo W=$W; xwininfo -id $W 2>&1 | grep -E "Map State|Width|Height|Absolute"; xwd -id $W -silent | convert xwd:- -format "winmean=%[mean]" info:; echo; (glxinfo -B 2>&1 | grep -E "renderer|direct|Error" | head -3); ps -eo cmd | grep -E "^Xvfb|Xorg|Xvnc" | head -3 | cut -c1-120
