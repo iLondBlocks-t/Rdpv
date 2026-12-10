@@ -23,7 +23,7 @@ jobs:
           sudo systemctl enable xrdp
       - name: Create RDP user
         run: |
-          PASS=$(tr -dc 'A-Za-z0-9!@#%^_+=' </dev/urandom | head -c 16)
+          PASS=$(openssl rand -hex 8)
           sudo useradd -m -s /bin/bash RDP
           echo "RDP:$PASS" | sudo chpasswd
           sudo usermod -aG sudo RDP
@@ -58,29 +58,37 @@ jobs:
           name: rdp-coords
           path: coords.txt
           retention-days: 1
-      - name: Minecraft 1.21.4 with Litematica for the farm account
+      - name: Minecraft 1.21.3 with Baritone, Litematica and printer
         run: |
           set -e
           B=https://raw.githubusercontent.com/iLondBlocks-t/apk-emulator-test/mc-deb-test
-          curl -sL $B/mcprep_root.sh -o /tmp/mcprep_root.sh && sudo bash /tmp/mcprep_root.sh 2>&1 | tail -8
-          curl -sL $B/mcprep_user.sh -o /tmp/mcprep_user.sh
-          sudo -u RDP -H env MC_RES_SCALE="${{ github.event.inputs.res_scale || '45' }}" bash /tmp/mcprep_user.sh 2>&1 | tail -10
-          M=/home/RDP/.minecraft/mods
-          sudo -u RDP -H curl -fsSL -o $M/litematica.jar 'https://cdn.modrinth.com/data/bEpr0Arc/versions/Z7jnVo9V/litematica-fabric-1.21.4-0.21.7.jar'
-          sudo -u RDP -H curl -fsSL -o $M/malilib.jar 'https://cdn.modrinth.com/data/GcWjdA9I/versions/ifi4uRpL/malilib-fabric-1.21.4-0.23.5.jar'
-          sudo -u RDP -H curl -fsSL -o $M/litematica-printer.jar 'https://cdn.modrinth.com/data/3llatzyE/versions/LEkczcJV/litematica-printer-1.21.4-3.2.1.jar'
-          ls -l $M/litematica.jar $M/malilib.jar $M/litematica-printer.jar
-          echo "MOD-JAR-COUNT $(ls -1 $M/*.jar | wc -l)"
+          curl -sL $B/mcprep_root.sh -o /tmp/mcprep_root.sh && sudo bash /tmp/mcprep_root.sh 2>&1 | tail -6
+          curl -sL $B/mcprep_farm.sh -o /tmp/mcprep_farm.sh
+          sudo -u RDP -H bash /tmp/mcprep_farm.sh 2>&1 | tail -14
           sudo curl -sL $B/mcboot.sh -o /usr/local/bin/mcboot-farm.sh
-          sudo sed -i 's/--username Lond/--username Quartezman21/' /usr/local/bin/mcboot-farm.sh
-          sudo sed -i 's/--userType legacy/--server crack.restcraft.net --port 25566 --userType legacy/' /usr/local/bin/mcboot-farm.sh
+          sudo sed -i 's|versions/1.21.4/1.21.4.jar|versions/1.21.3/1.21.3.jar|g' /usr/local/bin/mcboot-farm.sh
+          sudo sed -i 's|--version 1.21.4|--version 1.21.3|' /usr/local/bin/mcboot-farm.sh
+          sudo sed -i 's|--username Lond|--username Quartezman21|' /usr/local/bin/mcboot-farm.sh
+          sudo sed -i 's|--userType legacy|--server crack.restcraft.net --port 25566 --userType legacy|' /usr/local/bin/mcboot-farm.sh
           sudo chmod +x /usr/local/bin/mcboot-farm.sh
-          grep -nE 'username|server|userType' /usr/local/bin/mcboot-farm.sh
+          grep -nE 'gameJarPath|username|server|version 1' /usr/local/bin/mcboot-farm.sh
+          ls -l /home/RDP/.minecraft/mods
           printf '[Desktop Entry]\nType=Application\nName=Minecraft Farm\nExec=/usr/local/bin/mcboot-farm.sh\nTerminal=false\nIcon=minecraft-launcher\n' | sudo tee /home/RDP/Desktop/Minecraft-Farm.desktop > /dev/null
           sudo chmod +x /home/RDP/Desktop/Minecraft-Farm.desktop
           sudo chown -R RDP:RDP /home/RDP/Desktop
           timeout 12 bash -c 'exec 3<>/dev/tcp/crack.restcraft.net/25566; head -c 24 <&3 | xxd | head -2' || echo "server probe failed"
           echo FARM-PREP-DONE
+      - name: Smoke test mod load
+        continue-on-error: true
+        run: |
+          sudo -u RDP -H bash -c 'cd $HOME/mc-proof && (timeout 100 /usr/local/bin/mcboot-farm.sh > /tmp/boot.log 2>&1 || true)'
+          L=/home/RDP/.minecraft/logs/latest.log
+          echo "--- log tail ---"
+          sudo tail -25 $L || true
+          echo "--- mods seen ---"
+          sudo grep -aiE 'baritone|litematica|malilib|printer' $L | head -20 || true
+          echo "--- errors ---"
+          sudo grep -aiE 'error|exception|failed to load|incompatible' $L | head -15 || true
       - name: Maintain connection
         run: |
           HOLD="${{ github.event.inputs.hold_minutes || '360' }}"
