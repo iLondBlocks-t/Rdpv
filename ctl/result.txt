@@ -1,5 +1,5 @@
 #id 302
-SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*') -> IP=100.86.227.115
-OLD-KILL-SCHED
+SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*') -> IP=100.71.253.58
+NEW-BOX-ALIVE
 K302-DONE
 
