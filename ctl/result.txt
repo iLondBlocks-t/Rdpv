@@ -1,7 +1,14 @@
-#id 234
-SEND #mine stone 32 -> sent
-SLEEP 50 -> slept 50
-SHOT m1 -> shot m1 57948 bytes
-SH grep -ai 'baritone' /tmp/mc.log | tail -3 -> [13:08:19] [ForkJoinPool.commonPool-worker-17/INFO]: [STDOUT]: Saving region 0,0 to disk /home/RDP/.minecraft/baritone/crack.restcraft.net:25566/minecraft/spawn_384/cache
-[13:08:19] [ForkJoinPool.commonPool-worker-18/INFO]: [STDOUT]: Saving region -1,-1 to disk /home/RDP/.minecraft/baritone/crack.restcraft.net:25566/minecraft/spawn_384/cache
-[13:17:54] [Render thread/INFO]: [CHAT] [Baritone] Death
+#id 235
+CLICK 510,333 -> click 510,333
+SLEEP 10 -> slept 10
+SHOT r1 -> shot r1 57690 bytes
+SEND /rtp -> sent
+SLEEP 7 -> slept 7
+SHOT r2 -> shot r2 38177 bytes
+CLICK 512,205 -> click 512,205
+SLEEP 14 -> slept 14
+SHOT r3 -> shot r3 213928 bytes
+SH grep -ai 'CHAT' /tmp/mc.log | tail -3 -> [13:20:59] [Render thread/INFO]: [System] [CHAT] VIP real_z3tran » اول واحد يعيطي 10مليون اله اليترا
+[13:20:59] [Render thread/INFO]: [System] [CHAT] VIP +abo_el3ba » netherite for fighting emo58022
+[13:21:02] [Render thread/INFO]: [System] [CHAT] +B4__ » شباب مين معاه بون ميل
+
