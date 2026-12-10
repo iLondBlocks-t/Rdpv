@@ -1,0 +1,21 @@
+name: rptest
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: pack url
+        required: true
+      expect:
+        description: expected bytes
+        required: true
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch exactly as the session will
+        run: |
+          mkdir -p /tmp/rp
+          curl -fsSL -o /tmp/rp/p.zip "${{ inputs.url }}" -w 'http=%{http_code} size=%{size_download}\n'
+          test "$(stat -c%s /tmp/rp/p.zip)" = "${{ inputs.expect }}"
+          python3 -c "import zipfile,json; z=zipfile.ZipFile('/tmp/rp/p.zip'); print('entries', len(z.namelist())); m=json.loads(z.read('pack.mcmeta')); print('pack', json.dumps(m['pack'])[:220]); sf=m['pack'].get('supported_formats'); print('ok_for_46', 46==m['pack'].get('pack_format') or (isinstance(sf,list) and sf[0]<=46<=sf[1]) or (isinstance(sf,dict) and sf.get('min_inclusive',999)<=46<=sf.get('max_inclusive',-1)))"
+          echo LINK-OK
