@@ -1,6 +1,5 @@
-#id 55
-SEND /rtp -> sent
-SLEEP 6 -> slept 6
-SH sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | gre -> +adamousmoi2009 got killed by +7Vortx
+#id 56
+SH curl -sL https://raw.githubusercontent.com/iLondBlocks-t/ -> 0
 
-SHOT rtp4 -> shot rtp4 189235 bytes
+SH setsid nohup /home/RDP/restart.sh > /tmp/restart.log 2>&1 -> restarting
+
