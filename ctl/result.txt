@@ -1,4 +1,4 @@
 #id 54
 CLICK 512,497 -> click 512,497
 SLEEP 3 -> slept 3
-SHOT verify1 -> shot verify1 319492 bytes
+SHOT verify1 -> shot verify1 337361 bytes
