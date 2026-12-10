@@ -1,2 +1,3 @@
-#id 215
-SH grep -ai 'position\|queue\|Welcome\|teleport\|joined' /tmp/mc.log | tail -3
+#id 216
+SH grep -ai 'position\|queue\|Welcome to\|teleport\|survival' /tmp/mc.log | tail -4
+SHOT q6
