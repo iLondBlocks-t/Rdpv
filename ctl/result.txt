@@ -1,4 +1,11 @@
-#id 292
-SH grep -oE 'href="[^"]+\.apk"' /tmp/ar.html | tail -12; ech -> ---
-K292-DONE
+#id 293
+SH flatpak remote-info --user flathub io.mrarm.mcpelauncher  -> bash: line 1: flatpak: command not found
+---
+bash: line 1: flatpak: command not found
+---
+/dev/mapper/cow-root  145G   58G   87G  40% /
+---
+/usr/bin/openssl
+/usr/bin/unzip
+K293-DONE
 
