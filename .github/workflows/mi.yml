@@ -106,9 +106,14 @@ jobs:
       - name: Write upgrade key
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force "$env:APPDATA\Mine-imator" | Out-Null
-          Set-Content -Path "$env:APPDATA\Mine-imator\key.midata" -Value "RSCB87RS" -NoNewline
-          "key written"
+          $key = "A5JOV0E9"
+          $dirs = @("C:\MI\bin\Data", "C:\MI\bin", "$env:APPDATA\Mine-imator", "$env:LOCALAPPDATA\Mine-imator")
+          foreach ($d in $dirs) {
+            New-Item -ItemType Directory -Force $d | Out-Null
+            Set-Content -Path (Join-Path $d "key.midata") -Value $key -NoNewline
+            "key written to $d"
+          }
+          Get-ChildItem -Path C:\MI\bin\Data\key.midata -ErrorAction SilentlyContinue | Select-Object FullName,Length | Out-String | Write-Host
 
       - name: Run driver
         shell: pwsh
