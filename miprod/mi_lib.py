@@ -69,7 +69,7 @@ class Bridge:
         return self.call("get_scene")
 
 
-def launch(wait=600, extra_args=None):
+def launch(wait=1500, extra_args=None):
     args = [EXE, "--bridge", "--background"] + list(extra_args or [])
     log("launch:", " ".join(args))
     proc = subprocess.Popen(args, cwd=os.path.dirname(EXE))
