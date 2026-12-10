@@ -79,14 +79,9 @@ def launch(wait=1500, extra_args=None):
         try:
             b = Bridge()
             st = b.call("get_status", timeout=30)
-            log("bridge up in %.1fs" % (time.time() - t0), json.dumps(st)[:300])
-            while time.time() - t0 < wait:
-                state = (st or {}).get("window_state")
-                if state not in ("load_assets", "loading", "startup"):
-                    break
-                time.sleep(3)
-                st = b.call("get_status", timeout=30)
-            log("app ready after %.1fs" % (time.time() - t0), json.dumps(st)[:300])
+            log("bridge up in %.1fs" % (time.time() - t0), json.dumps(st)[:200])
+            # The bridge answers before the app finishes loading assets;
+            # Bridge.call retries while the app reports itself busy, so do not wait here.
             return b, proc
         except Exception as e:
             last = e
