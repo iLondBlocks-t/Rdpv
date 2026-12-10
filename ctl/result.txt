@@ -3,4 +3,4 @@ SEND /rtp -> sent
 SLEEP 6 -> slept 6
 SH sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | gre -> +yahya__craft got killed by +koushehpro2
 
-SHOT rtp3 -> shot rtp3 195604 bytes
+SHOT rtp3 -> shot rtp3 205743 bytes
