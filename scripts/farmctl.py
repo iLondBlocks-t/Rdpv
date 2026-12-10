@@ -109,9 +109,15 @@ def handle(line):
         sh("xdotool type --delay 45 --clearmodifiers %s" % json_quote(arg))
         return "typed"
     if cmd == "SEND":
+        # Escape x3 always leaves the pause menu open (any other screen closes first);
+        # click "Back to Game" to close it deterministically, then open chat with t.
         focus()
-        sh("for i in 1 2 3; do xdotool key --clearmodifiers Escape; sleep 0.35; done; sleep 0.4; xdotool key --clearmodifiers t; sleep 0.6; xdotool type --delay 50 --clearmodifiers %s; sleep 0.5; xdotool key Return" % json_quote(arg))
+        sh("for i in 1 2 3; do xdotool key --clearmodifiers Escape; sleep 0.35; done; sleep 0.3; xdotool mousemove 510 204 click 1; sleep 0.7; xdotool key --clearmodifiers t; sleep 0.7; xdotool type --delay 50 --clearmodifiers %s; sleep 0.6; xdotool key Return" % json_quote(arg))
         return "sent"
+    if cmd == "CHAT":
+        focus()
+        sh("xdotool key --clearmodifiers t; sleep 0.7; xdotool type --delay 50 --clearmodifiers %s; sleep 0.6; xdotool key Return" % json_quote(arg))
+        return "chat"
     if cmd == "RESET":
         focus()
         sh("for i in 1 2 3; do xdotool key --clearmodifiers Escape; sleep 0.35; done; echo reset")
