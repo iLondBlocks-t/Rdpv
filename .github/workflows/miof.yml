@@ -1,0 +1,54 @@
+name: miof
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Download official build
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force C:\MI | Out-Null
+          Invoke-WebRequest -Uri 'https://www.mineimator.com/dl/mineimator-2.0.2-zip' -OutFile C:\MI\mi.zip -MaximumRedirection 5
+          (Get-Item C:\MI\mi.zip).Length
+          & 'C:\Program Files\7-Zip\7z.exe' x C:\MI\mi.zip -oC:\MI\app -y | Select-Object -Last 5
+          Get-ChildItem C:\MI\app -Recurse -Depth 1 | Select-Object FullName,Length | Format-Table -AutoSize | Out-String -Width 200 | Write-Host
+
+      - name: Sample projects and formats
+        shell: pwsh
+        run: |
+          Get-ChildItem C:\MI\app -Recurse -Include *.miproject,*.miobject,*.schematic,*.nbt,*.mimodel,*.miparticles,*.mirender | Select-Object FullName,Length | Format-Table -AutoSize | Out-String -Width 200 | Write-Host
+          $exe = Get-ChildItem C:\MI\app -Recurse -Filter 'Mine-imator.exe' | Select-Object -First 1
+          "exe=" + $exe.FullName
+          "exe_size=" + $exe.Length
+          $exe.FullName | Out-File -Encoding ascii C:\MI\exe_path.txt
+
+      - name: Launch and capture
+        shell: pwsh
+        run: |
+          $exe = (Get-Content C:\MI\exe_path.txt).Trim()
+          $p = Start-Process -FilePath $exe -PassThru
+          Start-Sleep -Seconds 40
+          "alive=" + (-not $p.HasExited)
+          if ($p.HasExited) { "exitcode=" + $p.ExitCode }
+          Get-Process | Where-Object { $_.MainWindowTitle } | Select-Object Name,MainWindowTitle | Format-Table -AutoSize | Out-String -Width 200 | Write-Host
+          Add-Type -AssemblyName System.Windows.Forms
+          Add-Type -AssemblyName System.Drawing
+          $bounds = [System.Windows.Forms.SystemInformation]::VirtualScreen
+          $bmp = New-Object System.Drawing.Bitmap $bounds.Width, $bounds.Height
+          $g = [System.Drawing.Graphics]::FromImage($bmp)
+          $g.CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
+          $bmp.Save('C:\MI\screen.png')
+          "screen=" + (Get-Item C:\MI\screen.png).Length
+          Get-ChildItem "$env:APPDATA\Mine-imator" -Recurse -ErrorAction SilentlyContinue | Select-Object FullName | Out-String | Write-Host
+
+      - name: Upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: miof-out
+          path: |
+            C:\MI\screen.png
+            C:\MI\exe_path.txt
+          if-no-files-found: warn
