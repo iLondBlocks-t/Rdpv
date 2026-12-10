@@ -1,7 +1,6 @@
-#id 26
-SH grep -a Queue /tmp/mc.log | tail -2; echo ---; grep -aiE  -> [10:07:20] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 9 of 273 for survival. Estimated wait: --
-[10:07:30] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 9 of 272 for survival. Estimated wait: --
+#id 27
+SH grep -a Queue /tmp/mc.log | tail -1; echo ---; grep -aiE  -> [10:07:50] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 9 of 269 for survival. Estimated wait: 4m 42s
 ---
-[10:07:20] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 9 of 273 for survival. Estimated wait: --
-[10:07:21] [Render thread/INFO]: [System] [CHAT]
-SHOT -> shot 317400 bytes
+[09:34:32] [Render thread/INFO]: [System] [CHAT] │ │ registered │ welcome +Quartezman21
+
+SHOT -> shot 319772 bytes
