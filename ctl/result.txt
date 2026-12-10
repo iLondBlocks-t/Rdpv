@@ -1,4 +1,7 @@
-#id 251
-SH for i in 1 2 3; do xdotool mousemove 437 425 click 3; sle -> craft-test-done
-
-SHOT craft2 -> shot craft2 201103 bytes
+#id 253
+KEY t -> key t
+SLEEP 1 -> slept 1
+TYPE /ah wood -> typed
+KEY Return -> key Return
+SLEEP 3 -> slept 3
+SHOT ahw -> shot ahw 61096 bytes
