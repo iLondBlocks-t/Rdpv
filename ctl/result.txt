@@ -1,8 +1,20 @@
-#id 39
-KEY Escape -> key Escape
-SLEEP 1 -> slept 1
+#id 40
+SLEEP 12 -> slept 12
+SEND /sellall -> sent
+SLEEP 3 -> slept 3
+SH echo "== /sellall =="; sed -n "$(( $(cat /tmp/off) + 1 )) -> == /sellall ==
+
 SEND /shop -> sent
-SLEEP 2 -> slept 2
-CLICK 548,206 -> click 548,206
-SLEEP 2 -> slept 2
-SHOT food -> shot food 284120 bytes
+SLEEP 3 -> slept 3
+SH echo "== /shop =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$ -> == /shop ==
+
+SEND /help -> sent
+SLEEP 3 -> slept 3
+SH echo "== /help =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$ -> == /help ==
++ssaa22 is died by Nova_XA
+This command is not available.
++moustapha__vv is died by +ATAAAAAE
++adam201 got killed by +Bermodui
++Bermodui is no longer with us.
+
+SHOT h40 -> shot h40 206808 bytes
