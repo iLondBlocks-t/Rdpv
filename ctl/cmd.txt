@@ -1,2 +1,2 @@
-#id 298
-SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*'); echo IP=$IP; if [ "$IP" = "100.86.227.115" ]; then P=$$; for i in 1 2 3 4 5; do ps -o pid,ppid,args -p $P --no-headers 2>/dev/null | cut -c1-160; P=$(ps -o ppid= -p $P 2>/dev/null | tr -d ' '); [ -z "$P" ] && break; done; else echo NOT-OLD-BOX; fi; echo K298-DONE
+#id 300
+SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*'); echo IP=$IP; if [ "$IP" = "100.86.227.115" ]; then pkill -f 'sup.sh'; pkill -f 'farmctl.py'; echo OLDKILLED; else command -v flatpak; flatpak list --app --columns=application,version 2>&1 | head -3; curl -sSIL --max-time 20 'https://d.apkpure.com/b/APK/com.mojang.minecraftpe?version=latest' 2>&1 | grep -iE '^(HTTP/|location:|content-length)' | head -6; fi; echo K300-DONE
