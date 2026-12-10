@@ -1,7 +1,20 @@
-#id 48
-KEY 1 -> key 1
-SLEEP 1 -> slept 1
-MOVE 512,300 -> move
-CLICK 512,300,3 -> click 512,300,3
-SLEEP 3 -> slept 3
-SHOT comp1 -> shot comp1 329505 bytes
+#id 49
+SEND /wild -> sent
+SLEEP 4 -> slept 4
+SH echo "== /wild =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$ -> == /wild ==
+This command is not available.
+
+SEND /tpr -> sent
+SLEEP 4 -> slept 4
+SH echo "== /tpr =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p -> == /tpr ==
+Please wait 5s before chatting again.
+
+SEND /rtp overworld -> sent
+SLEEP 4 -> slept 4
+SH echo "== /rtp overworld =="; sed -n "$(( $(cat /tmp/off)  -> == /rtp overworld ==
+
+SEND /spawn -> sent
+SLEEP 4 -> slept 4
+SH echo "== /spawn =="; sed -n "$(( $(cat /tmp/off) + 1 )),\ -> == /spawn ==
++adam201 got killed by .AlbinoSeal44857
+
