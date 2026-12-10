@@ -1,8 +1,9 @@
-#id 221
-SEND #surface -> sent
-SLEEP 22 -> slept 22
-SHOT h1 -> shot h1 25833 bytes
-SH grep -ai 'baritone' /tmp/mc.log | tail -4 -> [13:01:07] [pool-5-thread-2/INFO]: [STDOUT]: Saving region 45,67 to disk /home/RDP/.minecraft/baritone/crack.restcraft.net:25566/minecraft/overworld_384/cache
-[13:01:07] [ForkJoinPool.commonPool-worker-15/INFO]: [STDOUT]: Saving region 46,67 to disk /home/RDP/.minecraft/baritone/crack.restcraft.net:25566/minecraft/overworld_384/cache
-[13:03:41] [Render thread/INFO]: [CHAT] [Baritone] > surface
-[13
+#id 222
+SH xdotool mousemove 500 300; sleep 0.3; xdotool mousemove 8 -> warped
+
+SHOT j1 -> shot j1 29072 bytes
+SH xdotool key --clearmodifiers F3; sleep 1.5; echo f3sent -> f3sent
+
+SHOT j2 -> shot j2 53144 bytes
+SH xdotool key --clearmodifiers F3; echo f3off -> f3off
+
