@@ -1,2 +1,2 @@
-#id 328
-SH IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*"); if [ "$IP" = "100.71.253.58" ]; then (echo d981c97a1aba2c56 | sudo -S DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libvlc5 vlc-plugin-base imagemagick > /home/RDP/apt.log 2>&1; echo APT-EXIT=$? >> /home/RDP/apt.log) ; tail -3 /home/RDP/apt.log; ldd /home/RDP/fnf/Funkin | grep -c "not found"; else echo WRONGBOX; fi
+#id 329
+SH IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*"); if [ "$IP" = "100.71.253.58" ]; then cd /home/RDP/fnf && (DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1 nohup ./Funkin > /home/RDP/fnf-run.log 2>&1 </dev/null &) ; sleep 40; tail -4 /home/RDP/fnf-run.log; pgrep -a Funkin | cut -c1-60; DISPLAY=:99 xdotool search --onlyvisible --name ".*" getwindowname %@ 2>&1 | head -4; DISPLAY=:99 import -window root /home/RDP/fnf-shot.png 2>&1 | head -2; ls -l /home/RDP/fnf-shot.png; else echo WRONGBOX; fi
