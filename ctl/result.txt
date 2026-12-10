@@ -1,12 +1,8 @@
-#id 297
-SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*') -> IP=100.71.253.58
-bash: line 1: flatpak: command not found
-HEAD1:
-HTTP/2 403 
-content-type: text/html; charset=UTF-8
-content-length: 5132
-HEAD2:
-apkcombo:000 0 https://apkcombo.app/minecraft/com.mojang.minecraftpe/download/apk
-K297-DONE
-curl: (6) Could not resolve host: apkcombo.app
+#id 298
+SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*') -> IP=100.86.227.115
+  27259   11502 bash -lc IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*'); echo IP=$IP; if [ "$IP" = "100.86.227.115" ]; then P=$$; for i in 1 2 3 4 5;
+  11502   11500 python3 /home/RDP/farmctl.py
+  11500       1 bash /home/RDP/sup.sh
+      1       0 /sbin/init
+K298-DONE
 
