@@ -1,7 +1,4 @@
-#id 33
-SH curl -sL https://raw.githubusercontent.com/iLondBlocks-t/ -> 1
-
-SH printf '%s\n' '#!/bin/bash' 'sleep 5' 'pkill -f farmctl[. -> restart-written
-
-SH setsid nohup /home/RDP/restart.sh > /tmp/restart.log 2>&1 -> restarting
-
+#id 34
+SEND /shop -> sent
+SLEEP 3 -> slept 3
+SHOT shop1 -> shot shop1 110927 bytes
