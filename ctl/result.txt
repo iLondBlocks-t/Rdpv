@@ -1,5 +1,5 @@
-#id 208
-SHOT q1 -> shot q1 101959 bytes
-SH tail -2 /tmp/mc.log -> [11:45:15] [Render thread/INFO]: [System] [CHAT]  +SonDGoffy247 left the lobby!
-[11:45:16] [Render thread/INFO]: [System] [CHAT]  +amir_3mk_123 left the lobby!
+#id 209
+SHOT q2 -> shot q2 102556 bytes
+SH tail -2 /tmp/mc.log -> [11:55:50] [Render thread/INFO]: [System] [CHAT] +younjsa has reached the goal [Sky's the Limit]
+[11:55:50] [Render thread/INFO]: [System] [CHAT] +younjsa has made the advancement [Diamonds!]
 
