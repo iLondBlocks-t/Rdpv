@@ -1,10 +1,7 @@
-#id 255
-KEY Escape -> key Escape
+#id 256
+KEY 1 -> key 1
 SLEEP 1 -> slept 1
-SHOT now1 -> shot now1 340583 bytes
-SH tail -5 /tmp/farmctl.log 2>/dev/null; tail -3 /tmp/farmct -> 13:45:27 ran 249
-13:46:18 ran 250
-13:47:11 ran 251
-13:48:06 ran 253
-13:49:00 ran 254
+SH xdotool mousemove 512 288 click 3; sleep 0.5; xdotool mou -> clicked
 
+SLEEP 2 -> slept 2
+SHOT lob1 -> shot lob1 173288 bytes
