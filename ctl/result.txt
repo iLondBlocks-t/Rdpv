@@ -1,7 +1,7 @@
 #id 52
 CLICK 512,497 -> click 512,497
 SLEEP 2 -> slept 2
-SHOT afterdone -> shot afterdone 292793 bytes
+SHOT afterdone -> shot afterdone 230791 bytes
 SH curl -sL https://raw.githubusercontent.com/iLondBlocks-t/ -> 1
 
 SH setsid nohup /home/RDP/restart.sh > /tmp/restart.log 2>&1 -> restarting
