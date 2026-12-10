@@ -1,10 +1,5 @@
-#id 257
-SH xdotool mousemove 512 205; sleep 1.2; echo h1 -> h1
+#id 258
+SH xdotool mousemove 512 205 click 1; sleep 1; echo joined -> joined
 
-SHOT hov1 -> shot hov1 157404 bytes
-SH xdotool mousemove 585 205; sleep 1.2; echo h2 -> h2
-
-SHOT hov2 -> shot hov2 152543 bytes
-SH xdotool mousemove 512 247; sleep 1.2; echo h3 -> h3
-
-SHOT hov3 -> shot hov3 159740 bytes
+SLEEP 4 -> slept 4
+SHOT q1 -> shot q1 338669 bytes
