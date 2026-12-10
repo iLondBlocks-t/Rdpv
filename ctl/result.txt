@@ -1,7 +1,5 @@
-#id 277
-SH export DISPLAY=:10; export XAUTHORITY=/home/RDP/.Xauthori -> ---WINLIST---
-545 |  | pid= | geo=WINDOW=545 X=0 Y=0 WIDTH=1920 HEIGHT=1080 SCREEN=0 
-12589410 |  | pid= | geo=WINDOW=12589410 X=0 Y=0 WIDTH=1920 HEIGHT=1080 SCREEN=0 
-12589721 |  | pid= | geo=WINDOW=12589721 X=0 Y=27 WIDTH=828 HEIGHT=517 SCREEN=0 
-12591930 |  | pid= | geo=WINDOW=12591930 X=828 Y=27 WIDTH=828 HEIGHT=517 SCREEN=0 
-12597563 |  | pid= | geo=WINDOW=12597563 X=0 Y=544 WIDTH=828 HEIGHT=
+#id 279
+SH ps aux | grep -iE 'mcpel|qemu|emul|waydroid|minecraft' |  -> RDP        10969  122  9.1 7844160 1497372 ?     Ssl  11:30 331:00 java -Xmx3G -Xms512m -Djava.library.path=/home/RDP/mc-proof/natives -Djna
+RDP        25986  0.0  0.0   3788  2308 ?        S    15:59   0:00 bwrap --args 69 -- mcpelauncher-ui-qt
+RDP        26033  0.0  0.0   3796  1576 ?        S    15:59   0:00 bwrap --args 69 -- mcpelauncher-ui-qt
+RDP        26034  0.6  1.7 1379680 287460 ?      
