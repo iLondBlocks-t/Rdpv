@@ -1,7 +1,9 @@
-#id 239
-SEND #mine birch_log -> sent
-SLEEP 20 -> slept 20
-SHOT n2 -> shot n2 125395 bytes
-SH grep -ai 'baritone' /tmp/mc.log | tail -2 -> [13:27:23] [Render thread/INFO]: [CHAT] [Baritone] > mine birch_log
-[13:27:23] [Render thread/INFO]: [CHAT] [Baritone] Mining [BlockOptionalMeta{block=Block{minecraft:birch_log},properties={}}]
+#id 240
+SEND #stop -> sent
+SLEEP 3 -> slept 3
+KEY e -> key e
+SLEEP 2 -> slept 2
+SHOT o1 -> shot o1 73436 bytes
+SH grep -ai 'baritone' /tmp/mc.log | tail -2 -> [13:30:06] [Render thread/INFO]: [CHAT] [Baritone] > stop
+[13:30:06] [Render thread/INFO]: [CHAT] [Baritone] ok canceled
 
