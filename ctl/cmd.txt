@@ -1,8 +1,7 @@
-#id 236
-SEND /kit
-SLEEP 4
-SHOT k1
-SLEEP 5
-SEND /kits
-SLEEP 4
-SHOT k2
+#id 237
+KEY Escape
+SLEEP 1
+SEND #mine birch_log 40
+SLEEP 90
+SHOT n1
+SH grep -ai 'baritone' /tmp/mc.log | tail -2
