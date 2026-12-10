@@ -227,8 +227,7 @@ def write_structure(path, size, palette, blocks, data_version=3953):
         if props:
             inner = b"".join(tag(TAG_STRING, k, _s(v)) for k, v in sorted(props.items()))
             comp += tag(TAG_COMPOUND, "Properties", inner) + tag(TAG_END, "", b"")
-        else:
-            comp += tag(TAG_END, "", b"")
+        comp += tag(TAG_END, "", b"")
         pal.append(comp)
     body += tag(TAG_LIST, "palette", list_payload(TAG_COMPOUND, pal))
     bl = []
