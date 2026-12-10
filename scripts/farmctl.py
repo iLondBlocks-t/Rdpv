@@ -50,14 +50,14 @@ def sh(cmd, timeout=180):
 def focus():
     sh("W=$(xdotool search --name 'Minecraft' 2>/dev/null | head -1); [ -n \"$W\" ] && xdotool windowactivate --sync $W 2>/dev/null; true")
 
-def shot():
+def shot(name="last"):
     sh("ffmpeg -y -loglevel error -f x11grab -video_size 1024x576 -i :99 -frames:v 1 /tmp/shot.png", 60)
     try:
         raw = open("/tmp/shot.png", "rb").read()
     except OSError:
         return "no screenshot"
-    put("ctl/shot.png", raw, "shot")
-    return "shot %d bytes" % len(raw)
+    put("ctl/shot-%s.png" % name, raw, "shot")
+    return "shot %s %d bytes" % (name, len(raw))
 
 def handle(line):
     line = line.rstrip("\n")
@@ -85,7 +85,8 @@ def handle(line):
         sh("xdotool mousemove %s" % arg.replace(",", " "))
         return "move"
     if cmd == "SHOT":
-        return shot()
+        name = arg.strip() or "last"
+        return shot(name)
     if cmd == "SH":
         return sh(arg)
     if cmd == "BOOTMC":
@@ -120,7 +121,8 @@ def main():
                 r = handle(ln)
                 if r:
                     out.append("%s -> %s" % (ln[:60], r[:400]))
-            put("ctl/result.txt", ("#id %s\n%s\n" % (cid, "\n".join(out))).encode(), "result")
+            body = "#id %s\n%s\n" % (cid, "\n".join(out))
+            put("ctl/result.txt", body[-9000:].encode(), "result")
             log("ran %s" % cid)
             idle = 0
         else:
