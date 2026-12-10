@@ -1,2 +1,3 @@
-#id 272
-SH tail -25 /tmp/bedrock.log 2>/dev/null; echo ---; flatpak list 2>/dev/null | head -10; which flatpak
+#id 273
+SH nohup bash -c 'set -x; echo ab76bd21d1147e63 | sudo -S apt-get update -qq; echo ab76bd21d1147e63 | sudo -S DEBIAN_FRONTEND=noninteractive apt-get install -y -qq flatpak; flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo; flatpak install -y --user flathub io.mrarm.mcpelauncher; echo FLATPAK-EXIT=$?' > /tmp/bedrock.log 2>&1 & echo launched
+SH nohup bash -c 'cd /tmp; curl -sL "https://www.mediafire.com/file/dhpw9g1v14ngtyk/1-1-1-1-1-ReplayMod-MCPE-0.14.3-build93-headlayer.apk/file" -o mf.html; grep -oE "https://download[0-9]*\\.mediafire\\.com/[^\"]+" mf.html | head -3 > mflink.txt; head -c 200 mflink.txt; L=$(head -1 mflink.txt); [ -n "$L" ] && curl -sL "$L" -o /tmp/mcpe014.apk && ls -l /tmp/mcpe014.apk' > /tmp/apk.log 2>&1 & echo apk-launched
