@@ -1,11 +1,7 @@
-#id 238
-SEND #help mine -> sent
-SLEEP 5 -> slept 5
-SHOT p1 -> shot p1 189254 bytes
-SEND #mine minecraft:birch_log 40 -> sent
-SLEEP 45 -> slept 45
-SHOT p2 -> shot p2 203452 bytes
-SH grep -ai 'baritone' /tmp/mc.log | tail -3 -> [13:25:33] [Render thread/INFO]: [CHAT] [Baritone] Click to return to the help menu
-[13:25:45] [Render thread/INFO]: [CHAT] [Baritone] > mine minecraft:birch_log 40
-[13:25:45] [Render thread/INFO]: [CHAT] [Baritone] Error at argument #2: Expected aa
+#id 239
+SEND #mine birch_log -> sent
+SLEEP 20 -> slept 20
+SHOT n2 -> shot n2 125395 bytes
+SH grep -ai 'baritone' /tmp/mc.log | tail -2 -> [13:27:23] [Render thread/INFO]: [CHAT] [Baritone] > mine birch_log
+[13:27:23] [Render thread/INFO]: [CHAT] [Baritone] Mining [BlockOptionalMeta{block=Block{minecraft:birch_log},properties={}}]
 
