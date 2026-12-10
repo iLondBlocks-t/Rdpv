@@ -1,4 +1,8 @@
-#id 0
-SH echo hello-from-runner -> hello-from-runner
+#id 1
+SH echo alive; date -u; pgrep -af Xvfb | head -2; ls -l /tmp -> alive
+Thu Dec 10 09:29:17 UTC 2026
+9218 Xvfb :99 -screen 0 1024x576x24 -nolisten tcp
+9511 bash -lc echo alive; date -u; pgrep -af Xvfb | head -2; ls -l /tmp/xvfb.log; tail -3 /tmp/xvfb.log
+-rw-r--r-- 1 RDP RDP 0 Dec 10 09:26 /tmp/xvfb.log
 
 SHOT -> shot 3196 bytes
