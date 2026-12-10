@@ -1,6 +1,2 @@
-#id 12
-SH grep -a CHAT /tmp/mc.log | grep -aiE 'compass|/server|join any|discord' | head -6
-SEND /server survival
-SLEEP 8
-SH grep -a CHAT /tmp/mc.log | tail -4
-SHOT
+#id 13
+SH grep -a CHAT /tmp/mc.log | grep -aiE 'Please use|join any|/server|survival' | head -8
