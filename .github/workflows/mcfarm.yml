@@ -42,9 +42,22 @@ jobs:
           sudo systemctl restart xrdp
           sleep 3
           ss -tlnp | grep 3389
-      - name: Join tailnet and publish coords
+      - name: Join tailnet
+        uses: tailscale/github-action@v4
+        with:
+          authkey: ${{ secrets.TAILSCALE_AUTH_KEY }}
+          hostname: gh-farm-${{ github.run_id }}
+      - name: Publish coords
         run: |
-          true
+          TS=$(tailscale ip -4 2>/dev/null || sudo tailscale ip -4)
+          echo "TAILSCALE_IP=$TS" >> "$GITHUB_ENV"
+          printf '%s\n%s\n' "$TS" "$(cat /tmp/rdp_pass)" | base64 > coords.txt
+      - name: Upload coords
+        uses: actions/upload-artifact@v4
+        with:
+          name: rdp-coords
+          path: coords.txt
+          retention-days: 1
       - name: Minecraft 1.21.4 with Litematica for the farm account
         run: |
           set -e
