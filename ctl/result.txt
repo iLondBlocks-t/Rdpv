@@ -1,4 +1,6 @@
-#id 54
-CLICK 512,497 -> click 512,497
-SLEEP 3 -> slept 3
-SHOT verify1 -> shot verify1 320312 bytes
+#id 55
+SEND /rtp -> sent
+SLEEP 6 -> slept 6
+SH sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | gre -> +adamousmoi2009 got killed by +7Vortx
+
+SHOT rtp4 -> shot rtp4 196219 bytes
