@@ -1,3 +1,8 @@
-#id 216
-SH grep -ai 'position\|queue\|Welcome to\|teleport\|survival' /tmp/mc.log | tail -4
-SHOT q6
+#id 217
+SEND /balance
+SLEEP 8
+SHOT e1
+SEND /rtp
+SLEEP 9
+SHOT e2
+SH grep -ai 'CHAT' /tmp/mc.log | tail -6
