@@ -203,6 +203,8 @@ def _s(v):
 
 
 def tag(t, name, payload):
+    if t == TAG_END:
+        return b"\x00"          # TAG_End carries no name and no payload
     return struct.pack(">B", t) + _s(name) + payload
 
 
