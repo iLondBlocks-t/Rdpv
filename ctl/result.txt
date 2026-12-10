@@ -1,6 +1,6 @@
-#id 17
-SH pgrep -af 'mousemove_relative' | head -2; echo "---"; pgr -> 10655 bash -c while true; do sleep 140; W=$(xdotool search --name Minecraft 2>/dev/null | head -1); if [ -n "$W" ]; then xdotool windowactivate --sync $W 2>/dev/null; xdotool mousemove_relative -- 3 1; sleep 1; xdotool mousemove_relative -- -3 -1; fi; done
-10711 bash -lc pgrep -af 'mousemove_relative' | head -2; echo "---"; pgrep -af KnotClient | wc -l; grep -a Queue /tmp/mc.log | tail -1
+#id 18
+SH grep -a Queue /tmp/mc.log | tail -2; echo ---; tail -3 /t -> [09:49:23] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 70 of 219 for survival. Estimated wait: --
+[09:49:33] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 70 of 219 for survival. Estimated wait: --
 ---
-2
-[0
+[09:49:38] [Render thread/WARN]: Ignoring player info update for unknown player 3e439753-f22e-34db-a84a-bc4fb5ebc8d5 ([UPDATE_LIST_ORDER])
+[09:49:38] [Render thre
