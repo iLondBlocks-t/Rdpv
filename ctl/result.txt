@@ -1,20 +1,17 @@
-#id 49
-SEND /wild -> sent
-SLEEP 4 -> slept 4
-SH echo "== /wild =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$ -> == /wild ==
+#id 50
+SEND /rules -> sent
+SLEEP 7 -> slept 7
+SH echo "== /rules =="; sed -n "$(( $(cat /tmp/off) + 1 )),\ -> == /rules ==
+This command is not available.
 This command is not available.
 
-SEND /tpr -> sent
-SLEEP 4 -> slept 4
-SH echo "== /tpr =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p -> == /tpr ==
-Please wait 5s before chatting again.
+SEND /warps -> sent
+SLEEP 7 -> slept 7
+SH echo "== /warps =="; sed -n "$(( $(cat /tmp/off) + 1 )),\ -> == /warps ==
+This command is not available.
+This command is not available.
 
-SEND /rtp overworld -> sent
-SLEEP 4 -> slept 4
-SH echo "== /rtp overworld =="; sed -n "$(( $(cat /tmp/off)  -> == /rtp overworld ==
-
-SEND /spawn -> sent
-SLEEP 4 -> slept 4
-SH echo "== /spawn =="; sed -n "$(( $(cat /tmp/off) + 1 )),\ -> == /spawn ==
-+adam201 got killed by .AlbinoSeal44857
+SEND /menu -> sent
+SLEEP 7 -> slept 7
+SH echo "== /menu =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$ -> == /menu ==
 
