@@ -1,13 +1,7 @@
-#id 248
-KEY t
+#id 249
+SHOT chop2
+KEY e
 SLEEP 1
-TYPE #stop
-KEY Return
-SLEEP 2
-SH echo 'H4sIAJKsGmsC/+3WvQrCMBQF4GOxPykuvoDv4CMoCg46KTqHGtpgbKXN7LOrBKUtJYSCtMM9w+UkJF/WxGDHJBN3rmXiwb/Iq87APAQ7IdNMY/Gue5Gnn90I7MC1KCVXFfyVemQ8RLBWRXKrAPbEL/PadI/lFoEEEkgggQQSOB7QN2kUmNFV2odtoFk6lkHAXuVvCTHdcM2bHzGvNt1juUUggQQSSCCBBI4INGkUmNFV2odt4PdRpzII2Kv8LQzRNtdSS1HFZj07SSUaexHCsygrWeSYLPECgdV9PYUTAAA=' | base64 -d > /home/RDP/.minecraft/schematics/farm.schematic && ls -l /home/RDP/.minecraft/schematics/
-KEY t
+SHOT inv2
+KEY e
 SLEEP 1
-TYPE #mine birch_log
-KEY Return
-SLEEP 3
-SHOT chop1
