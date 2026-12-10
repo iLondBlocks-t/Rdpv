@@ -1,17 +1,13 @@
-#id 49
+#id 50
 SH wc -l < /tmp/mc.log > /tmp/off
-SEND /wild
-SLEEP 4
-SH echo "== /wild =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-160
+SEND /rules
+SLEEP 7
+SH echo "== /rules =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-200
 SH wc -l < /tmp/mc.log > /tmp/off
-SEND /tpr
-SLEEP 4
-SH echo "== /tpr =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-160
+SEND /warps
+SLEEP 7
+SH echo "== /warps =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-200
 SH wc -l < /tmp/mc.log > /tmp/off
-SEND /rtp overworld
-SLEEP 4
-SH echo "== /rtp overworld =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-160
-SH wc -l < /tmp/mc.log > /tmp/off
-SEND /spawn
-SLEEP 4
-SH echo "== /spawn =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-160
+SEND /menu
+SLEEP 7
+SH echo "== /menu =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$p" /tmp/mc.log | grep -a CHAT | sed 's/.*\[CHAT\] //' | grep -av '»' | cut -c1-200
