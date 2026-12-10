@@ -1,4 +1,2 @@
-#id 280
-SH export DISPLAY=:10; export XAUTHORITY=/home/RDP/.Xauthority; for w in $(xdotool search --name 'Minecraft' 2>/dev/null); do echo "WIN $w $(xdotool getwindowname $w)"; done; echo ---; for w in $(xdotool search --name 'Minecraft' 2>/dev/null | head -1); do xdotool windowmove $w 0 0; xdotool windowsize $w 1024 576; xdotool windowraise $w; xdotool windowactivate $w; done; sleep 2; echo moved
-SLEEP 1
-SHOT bed2
+#id 281
+SH echo ab76bd21d1147e63 | sudo -S DEBIAN_FRONTEND=noninteractive apt-get install -y -qq sshpass >/dev/null 2>&1; which sshpass; sshpass -p d981c97a1aba2c56 ssh -o StrictHostKeyChecking=no -o ConnectTimeout=12 RDP@100.71.253.58 'hostname; flatpak list --app --columns=application,version; ls -l ~/bedrock.sh; echo ---; ls ~/.var/app 2>/dev/null' 2>&1 | tail -12
