@@ -1,5 +1,10 @@
-#id 56
-SH curl -sL https://raw.githubusercontent.com/iLondBlocks-t/ -> 0
-
-SH setsid nohup /home/RDP/restart.sh > /tmp/restart.log 2>&1 -> restarting
-
+#id 57
+KEY Escape -> key Escape
+SLEEP 1 -> slept 1
+KEY Escape -> key Escape
+SLEEP 1 -> slept 1
+KEY Escape -> key Escape
+SLEEP 2 -> slept 2
+SEND /rtp -> sent
+SLEEP 6 -> slept 6
+SHOT rtp5 -> shot rtp5 197273 bytes
