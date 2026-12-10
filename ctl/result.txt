@@ -1,3 +1,4 @@
-#id 4020
-SH IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*") -> WRONGBOX 100.71.253.58
+#id 4021
+SH IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*") -> APT=0
+0
 
