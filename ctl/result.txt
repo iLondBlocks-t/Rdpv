@@ -1,9 +1,9 @@
-#id 41
-KEY Escape -> key Escape
-SLEEP 1 -> slept 1
-SH grep -a CHAT /tmp/mc.log | sed 's/.*\[CHAT\] //' | grep - -> [Queue] You are position 17 of 270 for survival. Estimated wait: --
-[Queue] You are position 18 of 274 for survival. Estimated wait: --
-[Queue] You are position 17 of 269 for survival. Estimated wait: --
-[Queue] You are position 15 of 268 for survival. Estimated wait: 2m 34s
-[Queue] You are position 13 of 271 for survival. Estimated wait: 51s
-[Queue] You are position 13 of 271 for survival. Estima
+#id 42
+SEND /shop -> sent
+SLEEP 4 -> slept 4
+SHOT shop2 -> shot shop2 198730 bytes
+CLICK 548,206 -> click 548,206
+SLEEP 3 -> slept 3
+MOVE 388,206 -> move
+SLEEP 2 -> slept 2
+SHOT food2 -> shot food2 196364 bytes
