@@ -1,7 +1,5 @@
-#id 257
-SH xdotool mousemove 512 205; sleep 1.2; echo h1
-SHOT hov1
-SH xdotool mousemove 585 205; sleep 1.2; echo h2
-SHOT hov2
-SH xdotool mousemove 512 247; sleep 1.2; echo h3
-SHOT hov3
+#id 258
+SH xdotool mousemove 512 205 click 1; sleep 1; echo joined
+SLEEP 4
+SHOT q1
+SH grep -iE 'kicked|disconnect|lost connection|timed out|moved|flying' /home/RDP/.minecraft/logs/latest.log 2>/dev/null | tail -25
