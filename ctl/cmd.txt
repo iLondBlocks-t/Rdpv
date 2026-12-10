@@ -1,8 +1,5 @@
-#id 238
-SEND #help mine
-SLEEP 5
-SHOT p1
-SEND #mine minecraft:birch_log 40
-SLEEP 45
-SHOT p2
-SH grep -ai 'baritone' /tmp/mc.log | tail -3
+#id 239
+SEND #mine birch_log
+SLEEP 20
+SHOT n2
+SH grep -ai 'baritone' /tmp/mc.log | tail -2
