@@ -5,12 +5,9 @@ on:
       hold_minutes:
         description: minutes to keep the session alive
         default: "360"
-      res_scale:
-        description: render scale percent
-        default: "45"
 permissions:
   actions: read
-  contents: read
+  contents: write
 jobs:
   session:
     runs-on: ubuntu-latest
@@ -19,7 +16,7 @@ jobs:
       - name: Install xrdp and desktop
         run: |
           sudo apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive sudo apt-get install -y -qq xrdp xorgxrdp xvfb x11-apps netpbm xserver-xorg-core xserver-xorg-input-all xfce4 xfce4-terminal dbus-x11 freerdp3-x11
+          sudo DEBIAN_FRONTEND=noninteractive sudo apt-get install -y -qq xrdp xorgxrdp xvfb x11-apps netpbm xserver-xorg-core xserver-xorg-input-all xfce4 xfce4-terminal dbus-x11 openbox
           sudo systemctl enable xrdp
       - name: Create RDP user
         run: |
@@ -30,15 +27,13 @@ jobs:
           printf '%s\n' '#!/bin/sh' 'unset DBUS_SESSION_BUS_ADDRESS' 'unset XDG_RUNTIME_DIR' 'export XDG_CONFIG_HOME="$HOME/.config"' 'eval "$(dbus-launch --sh-syntax --exit-with-session)"' 'xfsettingsd > $HOME/xfce-session.log 2>&1 &' 'sleep 1' 'xfwm4 >> $HOME/xfce-session.log 2>&1 &' 'xfce4-panel >> $HOME/xfce-session.log 2>&1 &' 'xfdesktop >> $HOME/xfce-session.log 2>&1 &' 'wait' | sudo tee /home/RDP/.xsession > /dev/null
           sudo chmod +x /home/RDP/.xsession
           sudo chown RDP:RDP /home/RDP/.xsession
-          sudo -u RDP mkdir -p /home/RDP/.config/xfce4
-          sudo chown -R RDP:RDP /home/RDP/.config
+          sudo -u RDP mkdir -p /home/RDP/.config/xfce4 /home/RDP/Desktop
+          sudo chown -R RDP:RDP /home/RDP/.config /home/RDP/Desktop
           echo "RDP_CREDS=User: RDP | Password: $PASS" >> "$GITHUB_ENV"
           echo "$PASS" | sudo tee /tmp/rdp_pass > /dev/null
       - name: Configure and start xrdp
         run: |
           sudo sed -i 's/^max_bpp=.*/max_bpp=16/' /etc/xrdp/xrdp.ini
-          sudo sed -i 's/^bitmap_cache=.*/bitmap_cache=yes/' /etc/xrdp/xrdp.ini
-          sudo sed -i 's/^bitmap_compression=.*/bitmap_compression=yes/' /etc/xrdp/xrdp.ini
           sudo systemctl restart xrdp
           sleep 3
           ss -tlnp | grep 3389
@@ -64,32 +59,57 @@ jobs:
           B=https://raw.githubusercontent.com/iLondBlocks-t/apk-emulator-test/mc-deb-test
           curl -sL $B/mcprep_root.sh -o /tmp/mcprep_root.sh && sudo bash /tmp/mcprep_root.sh 2>&1 | tail -6
           curl -sL $B/mcprep_farm.sh -o /tmp/mcprep_farm.sh
-          sudo -u RDP -H bash /tmp/mcprep_farm.sh 2>&1 | tail -14
+          sudo -u RDP -H bash /tmp/mcprep_farm.sh 2>&1 | tail -12
           sudo curl -sL $B/mcboot.sh -o /usr/local/bin/mcboot-farm.sh
           sudo sed -i 's|versions/1.21.4/1.21.4.jar|versions/1.21.3/1.21.3.jar|g' /usr/local/bin/mcboot-farm.sh
           sudo sed -i 's|--version 1.21.4|--version 1.21.3|' /usr/local/bin/mcboot-farm.sh
           sudo sed -i 's|--username Lond|--username Quartezman21|' /usr/local/bin/mcboot-farm.sh
           sudo sed -i 's|--userType legacy|--server crack.restcraft.net --port 25566 --userType legacy|' /usr/local/bin/mcboot-farm.sh
           sudo chmod +x /usr/local/bin/mcboot-farm.sh
-          grep -nE 'gameJarPath|username|server|version 1' /usr/local/bin/mcboot-farm.sh
+          grep -nE 'gameJarPath|username|server' /usr/local/bin/mcboot-farm.sh
           ls -l /home/RDP/.minecraft/mods
-          sudo -u RDP mkdir -p /home/RDP/Desktop
           printf '[Desktop Entry]\nType=Application\nName=Minecraft Farm\nExec=/usr/local/bin/mcboot-farm.sh\nTerminal=false\nIcon=minecraft-launcher\n' | sudo tee /home/RDP/Desktop/Minecraft-Farm.desktop > /dev/null
           sudo chmod +x /home/RDP/Desktop/Minecraft-Farm.desktop
           sudo chown -R RDP:RDP /home/RDP/Desktop
           timeout 12 bash -c 'exec 3<>/dev/tcp/crack.restcraft.net/25566; head -c 24 <&3 | xxd | head -2' || echo "server probe failed"
           echo FARM-PREP-DONE
+      - name: Start virtual display
+        run: |
+          sudo -u RDP -H bash -c 'nohup Xvfb :99 -screen 0 1024x576x24 -nolisten tcp > /tmp/xvfb.log 2>&1 &'
+          sleep 3
+          sudo -u RDP -H bash -c 'DISPLAY=:99 xdpyinfo | head -5' || echo "xdpyinfo failed"
       - name: Smoke test mod load
         continue-on-error: true
         run: |
-          sudo -u RDP -H bash -c 'cd $HOME/mc-proof && (timeout 100 /usr/local/bin/mcboot-farm.sh > /tmp/boot.log 2>&1 || true)'
+          sudo -u RDP -H bash -c 'cd $HOME/mc-proof && DISPLAY=:99 nohup bash /usr/local/bin/mcboot-farm.sh > /tmp/boot.log 2>&1 &'
+          sleep 95
+          sudo -u RDP -H bash -c 'DISPLAY=:99 ffmpeg -y -loglevel error -f x11grab -video_size 1024x576 -i :99 -frames:v 1 /tmp/smoke.png' || true
+          sudo ls -l /tmp/smoke.png || true
           L=/home/RDP/.minecraft/logs/latest.log
           echo "--- log tail ---"
-          sudo tail -25 $L || true
-          echo "--- mods seen ---"
-          sudo grep -aiE 'baritone|litematica|malilib|printer' $L | head -20 || true
-          echo "--- errors ---"
-          sudo grep -aiE 'error|exception|failed to load|incompatible' $L | head -15 || true
+          sudo tail -20 $L || true
+          echo "--- mods ---"
+          sudo grep -aiE 'baritone|litematica|malilib|printer|sodium' $L | head -25 || true
+          echo "--- problems ---"
+          sudo grep -aiE 'error|exception|incompatible|failed' $L | head -20 || true
+          sudo pkill -f KnotClient || true
+          sudo cp /tmp/smoke.png /tmp/smoke-artifact.png 2>/dev/null || true
+      - name: Upload smoke shot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-shot
+          path: /tmp/smoke.png
+          retention-days: 1
+          if-no-files-found: ignore
+      - name: Start farm control service
+        run: |
+          sudo curl -sL https://raw.githubusercontent.com/iLondBlocks-t/Rdpv/main/scripts/farmctl.py -o /usr/local/bin/farmctl.py
+          sudo chmod 755 /usr/local/bin/farmctl.py
+          sudo -u RDP -H env GITHUB_TOKEN="${{ github.token }}" setsid nohup python3 /usr/local/bin/farmctl.py > /tmp/farmctl.out 2>&1 &
+          sleep 6
+          sudo tail -5 /tmp/farmctl.out || true
+          sudo -u RDP -H pgrep -af farmctl.py || echo "farmctl not running"
       - name: Maintain connection
         run: |
           HOLD="${{ github.event.inputs.hold_minutes || '360' }}"
@@ -97,6 +117,6 @@ jobs:
           echo "Address: $TAILSCALE_IP"
           echo "$RDP_CREDS"
           for i in $(seq 1 "$HOLD"); do
-            echo "[$(date -u +%H:%M:%S)] session alive ($i/$HOLD min)"
+            echo "[$(date -u +%H:%M:%S)] session alive ($i/$HOLD min) farmctl=$(pgrep -fc farmctl.py || true)"
             sleep 60
           done
