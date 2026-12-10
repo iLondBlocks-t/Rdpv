@@ -1,4 +1,2 @@
-#id 34
-SEND /shop -> sent
-SLEEP 3 -> slept 3
-SHOT shop1 -> shot shop1 129644 bytes
+#id 35
+SHOT -> shot last 88468 bytes
