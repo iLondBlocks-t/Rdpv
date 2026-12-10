@@ -1,5 +1,6 @@
-#id 210
-SH grep -ai 'position\|queue' /tmp/mc.log | tail -6 -> [11:55:42] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 263 of 376 for survival. Estimated wait: 50m 59s
-[11:55:52] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 262 of 375 for survival. Estimated wait: --
-[11:56:02] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 260 of 378 for survival. Estimated wait: --
-[11:56:12] [Render thread/INFO]: [System]
+#id 211
+SH grep -ai 'position\|queue\|joined the survival\|Teleport' -> [12:11:13] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 158 of 394 for survival. Estimated wait: 1h 19m
+[12:11:23] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 157 of 395 for survival. Estimated wait: --
+[12:11:34] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 155 of 392 for survival. Estimated wait: --
+[12:11:44] [Render thread/INFO]: [System] 
+SHOT q3 -> shot q3 99568 bytes
