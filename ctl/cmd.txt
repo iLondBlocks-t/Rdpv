@@ -1,2 +1,4 @@
-#id 275
-SH ls -l /tmp/mcpe014.apk 2>/dev/null; tail -3 /tmp/apk.log; echo ---DISPLAY---; ls /tmp/.X11-unix/; pgrep -a Xorg | head -3; pgrep -a Xvfb | head -3; echo ---FLATPAK-APP---; flatpak list --app --columns=application,version 2>/dev/null | head
+#id 276
+SH flatpak list --app --columns=application,version 2>/dev/null | head -5; echo ---; export DISPLAY=:10; export XAUTHORITY=/home/RDP/.Xauthority; nohup flatpak run io.mrarm.mcpelauncher > /tmp/mcpel.log 2>&1 & sleep 12; echo ---WIN---; xdotool search --name . getwindowname %@ 2>/dev/null | head -10; tail -8 /tmp/mcpel.log
+SLEEP 2
+SHOT bed1
