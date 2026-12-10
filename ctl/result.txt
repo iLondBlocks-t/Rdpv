@@ -1,13 +1,13 @@
-#id 228
-MOVE 360,118 -> move
-SLEEP 1 -> slept 1
-SHOT a1 -> shot a1 67050 bytes
-MOVE 360,190 -> move
-SLEEP 1 -> slept 1
-SHOT a2 -> shot a2 67531 bytes
+#id 229
 MOVE 458,225 -> move
 SLEEP 1 -> slept 1
-SHOT a3 -> shot a3 67917 bytes
-MOVE 590,118 -> move
+SHOT b1 -> shot b1 64327 bytes
+MOVE 393,153 -> move
 SLEEP 1 -> slept 1
-SHOT a4 -> shot a4 66338 bytes
+SHOT b2 -> shot b2 69253 bytes
+MOVE 360,225 -> move
+SLEEP 1 -> slept 1
+SHOT b3 -> shot b3 66797 bytes
+MOVE 458,153 -> move
+SLEEP 1 -> slept 1
+SHOT b4 -> shot b4 66516 bytes
