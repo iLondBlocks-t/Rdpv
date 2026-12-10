@@ -1,4 +1,5 @@
-#id 263
-KEY Escape
+#id 264
+SH xdotool mousemove 512 397 click 1; sleep 2; echo disc
 SLEEP 2
-SHOT pm1
+SHOT dc1
+SH grep -iE 'Disconnected|Stopping|kicked' /home/RDP/mc-proof/logs/latest.log | tail -3 | cut -c1-160
