@@ -1,9 +1,4 @@
-#id 262
-SH echo 'H4sIAEOvGmsC/+2WQQrCMBBFv9XapngG7+ARFAUXulJ0HWpogrG -> total 16
--rw-rw-r--+ 1 RDP RDP 224 Dec 10 13:44 farm.schematic
--rw-rw-r--+ 1 RDP RDP 194 Dec 10 13:55 farmd.schematic
--rw-rw-r--+ 1 RDP RDP 224 Dec 10 13:55 farml.schematic
--rw-rw-r--+ 1 RDP RDP 136 Dec 10 13:42 t1.schematic
-===
-[13:48:46] [Render thread/INFO]: [System] [CHAT] You have been kicked from the server.\n\nReason: Unfair advantage detected (Simulation)
-
+#id 263
+KEY Escape -> key Escape
+SLEEP 2 -> slept 2
+SHOT pm1 -> shot pm1 260115 bytes
