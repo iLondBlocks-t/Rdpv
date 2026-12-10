@@ -1,5 +1,7 @@
-#id 47
-SEND /rtp
-SLEEP 5
-SHOT rtp2
-SH wc -l < /tmp/mc.log > /tmp/off
+#id 48
+KEY 1
+SLEEP 1
+MOVE 512,300
+CLICK 512,300,3
+SLEEP 3
+SHOT comp1
