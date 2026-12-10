@@ -1,5 +1,11 @@
-#id 234
-SEND #mine stone 32
-SLEEP 50
-SHOT m1
-SH grep -ai 'baritone' /tmp/mc.log | tail -3
+#id 235
+CLICK 510,333
+SLEEP 10
+SHOT r1
+SEND /rtp
+SLEEP 7
+SHOT r2
+CLICK 512,205
+SLEEP 14
+SHOT r3
+SH grep -ai 'CHAT' /tmp/mc.log | tail -3
