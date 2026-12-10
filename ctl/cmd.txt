@@ -1,5 +1,6 @@
-#id 6
-SH pkill -f 'Knot[C]lient'; sleep 1; cd /home/RDP/mc-proof; DISPLAY=:99 setsid nohup bash /home/RDP/mcboot.sh > /tmp/mc.log 2>&1 < /dev/null & sleep 8; pgrep -af 'Knot[C]lient' | head -1; ls -l /tmp/mc.log | head -1
-SLEEP 55
+#id 7
+CLICK 512,497
+SLEEP 10
 SHOT
-SH tail -5 /tmp/mc.log; ls /home/RDP/.minecraft/logs 2>/dev/null | head -3
+SLEEP 12
+SHOT
