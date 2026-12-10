@@ -1,3 +1,6 @@
-#id 321
-SH IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*") -> STARTED
+#id 322
+SH cat /home/RDP/fnf.log; ls -l /home/RDP/fnf -> ls: cannot access 'funkin-linux.bin': No such file or directory
+funkin-linux.bin: cannot open `funkin-linux.bin' (No such file or directory)
+FNF-DL-DONE
+total 0
 
