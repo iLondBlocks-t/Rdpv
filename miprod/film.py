@@ -104,7 +104,7 @@ def build_world(b):
         "sunlight_color": "#FFD2A0", "ambient_color": "#5A6E8C", "night_color": "#20283C",
         "sky_color": "#9FB6D0", "sky_clouds_show": True, "sky_clouds_color": "#E8DCE0",
         "sky_clouds_speed": 0.4, "sky_clouds_height": 140.0,
-        "fog_show": True, "fog_distance": 1400.0, "fog_size": 900.0, "fog_height": 34.0,
+        "fog_show": False, "fog_distance": 4000.0, "fog_size": 3000.0, "fog_height": 900.0,
         "fog_color": "#B9C6D4", "fog_color_custom": True, "ground_show": False,
         "grass_color": "#6E7F4A", "foliage_color": "#5C6E3C", "water_color": "#2E4A5C",
         "wind": True, "wind_speed": 0.6, "wind_strength": 0.5, "wind_direction": 30.0})
