@@ -1,22 +1,2 @@
-#id 37
-KEY Escape -> key Escape
-SLEEP 1 -> slept 1
-SEND /sell -> sent
-SLEEP 2 -> slept 2
-SH echo "== /sell =="; sed -n "$(( $(cat /tmp/off) + 1 )),\$ -> == /sell ==
-
-SEND /sell hand -> sent
-SLEEP 2 -> slept 2
-SH echo "== /sell hand =="; sed -n "$(( $(cat /tmp/off) + 1  -> == /sell hand ==
-
-SEND /shop sell -> sent
-SLEEP 2 -> slept 2
-SH echo "== /shop sell =="; sed -n "$(( $(cat /tmp/off) + 1  -> == /shop sell ==
-This command is not available.
-
-SEND /worth -> sent
-SLEEP 2 -> slept 2
-SH echo "== /worth =="; sed -n "$(( $(cat /tmp/off) + 1 )),\ -> == /worth ==
-+itsalwaled died.
-+wqwqdsadassfs is no longer with us.
-
+#id 38
+SHOT s38 -> shot s38 101926 bytes
