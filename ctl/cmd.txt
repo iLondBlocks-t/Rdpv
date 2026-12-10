@@ -1,2 +1,2 @@
-#id 278
-SH export DISPLAY=:10; export XAUTHORITY=/home/RDP/.Xauthority; xwd -root -silent > /tmp/root.xwd 2>/dev/null && xwdtopnm /tmp/root.xwd 2>/dev/null | pnmtopng > /tmp/root.png 2>/dev/null; ls -l /tmp/root.png; cp /tmp/root.png /tmp/rootview.png; echo done; ps aux | grep -iE 'mcpel|qemu|emul|waydroid' | grep -v grep | cut -c1-150 | head -6
+#id 279
+SH ps aux | grep -iE 'mcpel|qemu|emul|waydroid|minecraft' | grep -v grep | cut -c1-140 | head -8; echo ---; ls ~/.var/app/io.mrarm.mcpelauncher/data 2>/dev/null | head; echo ---LOG---; tail -20 /tmp/mcpel.log
