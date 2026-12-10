@@ -1,5 +1,2 @@
-#id 258
-SH xdotool mousemove 512 205 click 1; sleep 1; echo joined
-SLEEP 4
-SHOT q1
-SH grep -iE 'kicked|disconnect|lost connection|timed out|moved|flying' /home/RDP/.minecraft/logs/latest.log 2>/dev/null | tail -25
+#id 259
+SH ls -t /home/RDP/.minecraft/logs/*.log 2>/dev/null | head -3; echo ---; grep -iE 'kicked|disconnect|lost connection|timed out|Internal Exception|moved wrongly|flying|Illegal' /home/RDP/.minecraft/logs/latest.log 2>/dev/null | tail -12; echo ---END
