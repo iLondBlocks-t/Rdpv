@@ -4,7 +4,15 @@ import base64, json, os, subprocess, time, urllib.request, urllib.error, sys
 
 REPO = "iLondBlocks-t/Rdpv"
 BR = "farm-io"
-TOK = os.environ["GITHUB_TOKEN"]
+TOK = os.environ.get("GITHUB_TOKEN", "").strip()
+if not TOK:
+    for _p in (os.path.expanduser("~/.ghtoken"), "/home/RDP/.ghtoken"):
+        try:
+            TOK = open(_p).read().strip()
+            if TOK:
+                break
+        except OSError:
+            pass
 ENV = dict(os.environ, DISPLAY=":99")
 LOG = "/tmp/farmctl.log"
 
