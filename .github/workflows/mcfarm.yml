@@ -106,6 +106,9 @@ jobs:
         run: |
           sudo curl -sL https://raw.githubusercontent.com/iLondBlocks-t/Rdpv/main/scripts/farmctl.py -o /usr/local/bin/farmctl.py
           sudo chmod 755 /usr/local/bin/farmctl.py
+          echo "${{ github.token }}" | sudo tee /home/RDP/.ghtoken > /dev/null
+          sudo chown RDP:RDP /home/RDP/.ghtoken
+          sudo chmod 600 /home/RDP/.ghtoken
           sudo -u RDP -H env GITHUB_TOKEN="${{ github.token }}" setsid nohup bash -c 'while true; do python3 /usr/local/bin/farmctl.py >> /tmp/farmctl.out 2>&1; sleep 5; done' > /dev/null 2>&1 &
           sleep 6
           sudo tail -5 /tmp/farmctl.out || true
