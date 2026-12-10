@@ -1,2 +1,2 @@
-#id 281
-SH echo ab76bd21d1147e63 | sudo -S DEBIAN_FRONTEND=noninteractive apt-get install -y -qq sshpass >/dev/null 2>&1; which sshpass; sshpass -p d981c97a1aba2c56 ssh -o StrictHostKeyChecking=no -o ConnectTimeout=12 RDP@100.71.253.58 'hostname; flatpak list --app --columns=application,version; ls -l ~/bedrock.sh; echo ---; ls ~/.var/app 2>/dev/null' 2>&1 | tail -12
+#id 283
+SH hostname; flatpak list --app --columns=application,version 2>/dev/null; ls -l ~/bedrock.sh 2>/dev/null; ls ~/.var/app 2>/dev/null; echo VERIFY-DONE
