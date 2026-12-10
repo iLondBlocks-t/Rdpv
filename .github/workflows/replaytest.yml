@@ -1,0 +1,21 @@
+name: replaytest
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: file url
+        required: true
+      expect:
+        description: expected bytes
+        required: true
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch exactly as the session will
+        run: |
+          mkdir -p /tmp/rr
+          curl -fsSL -o /tmp/rr/r.mcpr "${{ inputs.url }}" -w 'http=%{http_code} size=%{size_download}\n'
+          test "$(stat -c%s /tmp/rr/r.mcpr)" = "${{ inputs.expect }}"
+          python3 -c "import zipfile,json; z=zipfile.ZipFile('/tmp/rr/r.mcpr'); print('entries', len(z.namelist())); m=json.loads(z.read('metaData.json')); print('mcversion', m['mcversion'], 'duration', m['duration'])"
+          echo LINK-OK
