@@ -1,5 +1,7 @@
-#id 218
-CLICK 512,205
-SLEEP 14
-SHOT e3
-SH grep -ai 'CHAT\|teleport' /tmp/mc.log | tail -4
+#id 219
+KEY f3
+SLEEP 2
+SHOT f1
+KEY f3
+SLEEP 1
+SH grep -ai 'CHAT' /tmp/mc.log | tail -2
