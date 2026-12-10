@@ -1,5 +1,4 @@
-#id 258
-SH xdotool mousemove 512 205 click 1; sleep 1; echo joined -> joined
+#id 259
+SH ls -t /home/RDP/.minecraft/logs/*.log 2>/dev/null | head  -> ---
+---END
 
-SLEEP 4 -> slept 4
-SHOT q1 -> shot q1 338669 bytes
