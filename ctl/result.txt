@@ -1,7 +1,19 @@
-#id 275
-SH ls -l /tmp/mcpe014.apk 2>/dev/null; tail -3 /tmp/apk.log; -> -rw-rw-r-- 1 RDP RDP 22861346 Dec 10 15:56 /tmp/mcpe014.apk
-https://download1591.mediafire.com/4vkag0pxndjgX4K8wh3LiN0SOpaUoTHm5IebhBS_kNSLMQt73y1hYrmb_PIDv-u7ILqQZkxsrUc4ZQmdXumgpDfj3-zWYm1Z7dtBpfv2tjDlD2ORLveCV_gmczo-O1JKqcsyzEyeAQ8b2_andUGhkD8pfwdcZNvz0Ut-u-rw-rw-r-- 1 RDP RDP 22861346 Dec 10 15:56 /tmp/mcpe014.apk
----DISPLAY---
-X10
-X99
-9437 /usr/lib/xorg/Xorg :10 -auth .Xauthority -config xrdp
+#id 276
+SH flatpak list --app --columns=application,version 2>/dev/n -> io.mrarm.mcpelauncher	v1.8.8
+---
+---WIN---
+xfsettingsd
+xfce4-panel
+xfwm4
+xfdesktop
+Xfwm4
+xfsettingsd
+Xfdesktop Manager Selection
+wrapper-2.0
+wrapper-2.0
+xfdesktop
+
+(mcpelauncher-ui-qt:2): dbind-WARNING **: 15:59:15.409: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: org.freedesktop.DBus.Error.ServiceUnknown
+
+SLEEP 2 -> slept 2
+SHOT bed1 -> shot bed1 161275 bytes
