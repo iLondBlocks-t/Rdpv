@@ -1,6 +1,9 @@
-#id 7
-CLICK 512,497
-SLEEP 10
+#id 8
+KEY t
+SLEEP 1
+TYPE /register azertyui azertyui
+SLEEP 2
 SHOT
-SLEEP 12
+KEY Return
+SLEEP 5
 SHOT
