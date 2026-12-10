@@ -1,4 +1,9 @@
-#id 41
-KEY Escape
-SLEEP 1
-SH grep -a CHAT /tmp/mc.log | sed 's/.*\[CHAT\] //' | grep -av '»' | grep -aviE 'died|killed|no longer|unfortunate|joined the|left the|reached the goal|has made the advancement' | tail -45 | cut -c1-200
+#id 42
+SEND /shop
+SLEEP 4
+SHOT shop2
+CLICK 548,206
+SLEEP 3
+MOVE 388,206
+SLEEP 2
+SHOT food2
