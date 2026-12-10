@@ -111,19 +111,16 @@ def build_world(b):
     M.log("background:", json.dumps(bg)[:1000])
 
     M.log("== terrain")
-    nbt = assets.make_film_terrain(M.p("assets", "ridge.nbt"))
-    ter = b.call("import_scenery", {"path": nbt, "name": "Ridge"}, timeout=900)
-    tid = ter.get("id")
-    M.log("terrain:", json.dumps(ter)[:400])
-    M.log("terrain obj:", json.dumps(b.call("get_object", {"id": tid}))[:900])
+    ter_ids = []
+    for (tpath, (ox, oy)) in assets.make_film_terrain_tiles(M.p("assets")):
+        tr = b.call("import_scenery", {"path": tpath, "name": "ridge_%d_%d" % (ox, oy)}, timeout=900)
+        tid = tr.get("id")
+        b.call("set_values", {"id": tid, "frame": 0, "values": vec(ox, oy, 0)})
+        ter_ids.append(tid)
+    M.log("terrain tiles:", ter_ids)
     rui = b.call("import_scenery", {"path": assets.make_ruins(M.p("assets", "ruins.nbt")),
                                     "name": "Ruins"}, timeout=900)
     M.log("ruins:", json.dumps(rui)[:300])
-    try:
-        M.log("names:", json.dumps(b.call("list_names", {}))[:3000])
-    except Exception as e:
-        M.log("list_names:", e)
-
     M.log("== colossus")
     head = b.call("import_scenery", {"path": assets.voxel_statue_head(M.p("assets", "head.nbt")),
                                      "name": "ColossusHead"}, timeout=900)
@@ -165,7 +162,7 @@ def build_world(b):
     c = b.call("create_object", {"type": "camera", "name": "Cam"})
     cid = c.get("id")
     M.log("cam:", cid)
-    return dict(terrain=tid, head=hid, shoulders=sid, hero=heid, parts=parts,
+    return dict(terrain=ter_ids, head=hid, shoulders=sid, hero=heid, parts=parts,
                 eyes=eyes, camera=cid)
 
 
