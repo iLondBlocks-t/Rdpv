@@ -1,6 +1,12 @@
-#id 216
-SH grep -ai 'position\|queue\|Welcome to\|teleport\|survival -> [12:57:27] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 5 of 423 for survival. Estimated wait: 13s
-[12:57:38] [Render thread/INFO]: [System] [CHAT] [Queue] You are position 2 of 416 for survival. Estimated wait: 5s
-[12:57:48] [Render thread/INFO]: [System] [CHAT] [Queue] Sending you to survival...
-[12:58:01] [Render thread/INFO]: [System] [CHAT] \nSURVIVAL » Need help, found a bu
-SHOT q6 -> shot q6 337522 bytes
+#id 217
+SEND /balance -> sent
+SLEEP 8 -> slept 8
+SHOT e1 -> shot e1 313696 bytes
+SEND /rtp -> sent
+SLEEP 9 -> slept 9
+SHOT e2 -> shot e2 110272 bytes
+SH grep -ai 'CHAT' /tmp/mc.log | tail -6 -> [12:59:42] [Render thread/INFO]: [System] [CHAT] +zaki110022 is died by Nova_XA
+[12:59:43] [Render thread/INFO]: [System] [CHAT] +abdmlami555 » alg
+[12:59:44] [Render thread/INFO]: [System] [CHAT] VIP +XGigaXmc » كنت بنق 500 بس مدري الامور تمام
+[12:59:46] [Render thread/INFO]: [System] [CHAT] Rivo_iq964 is died by +MrRox_
+[12:59:52] [Render thread/INFO]: [System] [CHAT] VIP +Faris48 » baloo عملي ر
