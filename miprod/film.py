@@ -113,17 +113,28 @@ def build_world(b):
     M.log("== terrain")
     ter_ids = []
     for (tpath, (ox, oy)) in assets.make_film_terrain_tiles(M.p("assets")):
-        tr = b.call("import_scenery", {"path": tpath, "name": "ridge_%d_%d" % (ox, oy)}, timeout=900)
+        try:
+            tr = b.call("import_scenery", {"path": tpath, "name": "ridge_%d_%d" % (ox, oy)}, timeout=900)
+        except Exception as e:
+            M.log("terrain tile %s failed: %s" % (os.path.basename(tpath), e))
+            continue
         tid = tr.get("id")
         b.call("set_values", {"id": tid, "frame": 0, "values": vec(ox, oy, 0)})
         ter_ids.append(tid)
     M.log("terrain tiles:", ter_ids)
-    rui = b.call("import_scenery", {"path": assets.make_ruins(M.p("assets", "ruins.nbt")),
-                                    "name": "Ruins"}, timeout=900)
-    M.log("ruins:", json.dumps(rui)[:300])
+    try:
+        rui = b.call("import_scenery", {"path": assets.make_ruins(M.p("assets", "ruins.nbt")),
+                                        "name": "Ruins"}, timeout=900)
+        M.log("ruins:", json.dumps(rui)[:300])
+    except Exception as e:
+        M.log("ruins failed:", e)
     M.log("== colossus")
-    head = b.call("import_scenery", {"path": assets.voxel_statue_head(M.p("assets", "head.nbt")),
-                                     "name": "ColossusHead"}, timeout=900)
+    try:
+        head = b.call("import_scenery", {"path": assets.voxel_statue_head(M.p("assets", "head.nbt")),
+                                         "name": "ColossusHead"}, timeout=900)
+    except Exception as e:
+        M.log("HEAD IMPORT FAILED:", e)
+        raise
     hid = head.get("id")
     M.log("head:", json.dumps(head)[:300])
     sid = None
