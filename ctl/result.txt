@@ -1,8 +1,5 @@
 #id 298
-SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*') -> IP=100.86.227.115
-  27259   11502 bash -lc IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*'); echo IP=$IP; if [ "$IP" = "100.86.227.115" ]; then P=$$; for i in 1 2 3 4 5;
-  11502   11500 python3 /home/RDP/farmctl.py
-  11500       1 bash /home/RDP/sup.sh
-      1       0 /sbin/init
+SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*') -> IP=100.71.253.58
+NOT-OLD-BOX
 K298-DONE
 
