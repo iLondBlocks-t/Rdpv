@@ -1,2 +1,2 @@
-#id 9
-SH grep -a CHAT /tmp/mc.log | tail -14
+#id 10
+SH grep -a CHAT /tmp/mc.log | grep -aiE 'regist|login|password|already|success' | tail -6
