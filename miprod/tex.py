@@ -172,7 +172,10 @@ def main():
     M.log("=== tex start %s" % time.strftime("%H:%M:%S"))
     b, proc = M.launch()
     try:
-        b.call("project_new", {"name": "TextureTest", "folder": M.p("project"), "discard": True})
+        try:
+            b.call("project_new", {"name": "TextureTest", "folder": M.p("project"), "discard": True})
+        except Exception as e:
+            M.log("project_new:", e)
         b.call("set_project_settings", {"settings": {
             "tempo": 24, "video_width": 1920, "video_height": 1080,
             "render_preset": "balanced", "render_shadows": True, "render_ssao": True,
@@ -188,6 +191,10 @@ def main():
             "ground_show": True, "grass_color": "#7A8C4A", "foliage_color": "#5E7638",
             "wind": True, "wind_speed": 0.3, "wind_strength": 0.4, "wind_direction": 30.0})
         M.log("background set")
+        try:
+            M.log("blocks:", json.dumps(b.call("list_names", {"kind": "blocks"}))[:500])
+        except Exception as e:
+            M.log("list_names:", e)
 
         hs = hero_skin(M.p("assets", "hero2.png"))
         cs = colossus_skin(M.p("assets", "stone2.png"))
@@ -208,8 +215,8 @@ def main():
         M.log("colossus:", cid)
 
         wall = []
-        for i, blk in enumerate(("stone_bricks", "deepslate_tiles", "mossy_cobblestone",
-                                 "polished_andesite", "chiseled_deepslate")):
+        for i, blk in enumerate(("stone", "stone_bricks", "cobblestone",
+                                 "oak_planks", "iron_block")):
             e = b.call("create_object", {"type": "block", "name": "W%d" % i})
             eid = e.get("id")
             try:
@@ -232,14 +239,15 @@ def main():
 
         os.makedirs(M.p("stills"), exist_ok=True)
         shots = [
-            ("hero_closeup", (13.9, 41.55, 1.55), (12.0, 41.5, 0.35), 40.0),
+            ("hero_closeup", (13.7, 41.7, 1.35), (12.0, 41.55, 1.5), 40.0),
+            ("hero_front2", (13.7, 38.3, 1.35), (12.0, 40.45, 1.5), 40.0),
             ("block_wall", (21.4, 38.6, 2.6), (21.4, 40.0, 1.0), 45.0),
             ("colossus_mid", (20.0, 43.0, 2.4), (34.0, 30.0, 10.5), 46.0),
         ]
         for (name, cp, tg, fov) in shots:
             vals = dict(look(cp, tg, fov)); vals.update(GRADE)
             b.call("set_values", {"id": camid, "frame": 0, "values": vals})
-            b.call("set_view_camera", {"id": camid})
+            b.call("set_view_camera", {"camera": camid})
             b.call("set_frame", {"frame": 0})
             t0 = time.time()
             b.call("export_image", {"path": M.p("stills", name + ".png"), "overwrite": True,
