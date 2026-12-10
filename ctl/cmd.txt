@@ -1,7 +1,7 @@
-#id 253
-KEY t
+#id 254
+KEY e
 SLEEP 1
-TYPE /ah wood
-KEY Return
-SLEEP 3
-SHOT ahw
+SHOT turn1
+SH xdotool mousemove_relative -- 300 0; sleep 0.3; xdotool mousemove_relative -- 300 0; sleep 0.5; echo turn-done
+SLEEP 1
+SHOT turn2
