@@ -1,4 +1,2 @@
-#id 276
-SH flatpak list --app --columns=application,version 2>/dev/null | head -5; echo ---; export DISPLAY=:10; export XAUTHORITY=/home/RDP/.Xauthority; nohup flatpak run io.mrarm.mcpelauncher > /tmp/mcpel.log 2>&1 & sleep 12; echo ---WIN---; xdotool search --name . getwindowname %@ 2>/dev/null | head -10; tail -8 /tmp/mcpel.log
-SLEEP 2
-SHOT bed1
+#id 277
+SH export DISPLAY=:10; export XAUTHORITY=/home/RDP/.Xauthority; echo ---WINLIST---; xdotool search --onlyvisible --name '.*' 2>/dev/null | while read w; do echo "$w | $(xdotool getwindowname $w 2>/dev/null) | pid=$(xdotool getwindowpid $w 2>/dev/null) | geo=$(xdotool getwindowgeometry --shell $w 2>/dev/null | tr '\n' ' ')"; done | head -12; echo ---PS---; ps aux | grep -iE 'mcpel|minecraft|emul|qemu|waydroid|anbox' | grep -v grep | cut -c1-160 | head -8; echo ---DISPLAYS---; ps aux | grep -E 'Xvfb|Xorg' | grep -v grep | cut -c1-120
