@@ -94,7 +94,8 @@ def build_world(b):
         "video_height": 1080 if MODE == "movie" else 720,
         "render_preset": "balanced", "render_shadows": True, "render_ssao": True,
         "render_glow": True, "render_aa": True, "render_indirect": True,
-        "render_reflections": False, "render_samples": 24 if MODE == "movie" else 8}})
+        "render_reflections": False,
+        "render_samples": int(os.environ.get("MIPROD_SAMPLES", "8"))}})
     M.log("settings:", json.dumps(b.call("get_project_settings"))[:2200])
 
     M.log("== background")
