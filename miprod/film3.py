@@ -23,9 +23,9 @@ EYE_A = (32.5, 34.4, 18.6)
 EYE_B = (35.5, 34.4, 18.6)
 
 GRADE = {"cam_vignette": True, "cam_vignette_radius": 0.88, "cam_vignette_softness": 0.5,
-         "cam_vignette_strength": 0.26, "cam_grain": True, "cam_grain_strength": 0.03,
-         "cam_grain_size": 1.0, "cam_contrast": 1.14, "cam_saturation": 1.08,
-         "cam_brightness": 1.08, "cam_bloom": True, "cam_bloom_intensity": 0.08,
+         "cam_vignette_strength": 0.32, "cam_grain": True, "cam_grain_strength": 0.03,
+         "cam_grain_size": 1.0, "cam_contrast": 1.18, "cam_saturation": 1.04,
+         "cam_brightness": 1.05, "cam_bloom": True, "cam_bloom_intensity": 0.08,
          "cam_bloom_threshold": 0.78, "cam_bloom_radius": 4.0, "cam_bloom_ratio": 0.5,
          "cam_bloom_blend": "#FFFFFF"}
 DOF_ON = {"cam_dof": True, "cam_dof_range": 26.0, "cam_dof_blur_size": 3.0, "cam_dof_bias": 0.2}
@@ -110,7 +110,7 @@ def build_world(b):
         "sky_clouds_speed": 0.3, "sky_clouds_height": 2000.0, "sky_clouds_size": 1600.0,
         "fog_show": False, "fog_distance": 12000.0, "fog_size": 2000.0, "fog_height": 2000.0,
         "fog_color": "#C9BBAE", "fog_color_custom": True, "fog_sky": False,
-        "ground_show": True, "grass_color": "#7A8C4A", "foliage_color": "#5E7638",
+        "ground_show": True, "grass_color": "#6B7A40", "foliage_color": "#556632",
         "water_color": "#2E4A5C", "wind": True, "wind_speed": 0.3, "wind_strength": 0.4,
         "wind_direction": 30.0})
     M.log("background:", json.dumps(bg)[:400])
