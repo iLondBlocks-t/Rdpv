@@ -172,7 +172,7 @@ def main():
     M.log("=== tex start %s" % time.strftime("%H:%M:%S"))
     b, proc = M.launch()
     try:
-        b.call("project_new")
+        b.call("project_new", {"name": "TextureTest", "folder": M.p("project"), "discard": True})
         b.call("set_project_settings", {"settings": {
             "tempo": 24, "video_width": 1920, "video_height": 1080,
             "render_preset": "balanced", "render_shadows": True, "render_ssao": True,
