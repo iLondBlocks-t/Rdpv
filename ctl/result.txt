@@ -1,4 +1,10 @@
-#id 223
-SEND /shop -> sent
-SLEEP 7 -> slept 7
-SHOT k1 -> shot k1 25331 bytes
+#id 224
+MOVE 440,205 -> move
+SLEEP 1 -> slept 1
+SHOT u1 -> shot u1 28383 bytes
+MOVE 477,205 -> move
+SLEEP 1 -> slept 1
+SHOT u2 -> shot u2 29427 bytes
+MOVE 512,205 -> move
+SLEEP 1 -> slept 1
+SHOT u3 -> shot u3 31571 bytes
