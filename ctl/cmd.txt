@@ -1,2 +1,2 @@
-#id 259
-SH ls -t /home/RDP/.minecraft/logs/*.log 2>/dev/null | head -3; echo ---; grep -iE 'kicked|disconnect|lost connection|timed out|Internal Exception|moved wrongly|flying|Illegal' /home/RDP/.minecraft/logs/latest.log 2>/dev/null | tail -12; echo ---END
+#id 260
+SH find /home/RDP -maxdepth 4 -name 'latest.log' 2>/dev/null | head -5; echo ---; find /home/RDP -maxdepth 3 -type d -name logs 2>/dev/null | head -5; echo ---; ps aux | grep -i -m3 java | head -5
