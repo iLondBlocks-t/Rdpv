@@ -7,4 +7,4 @@ KEY Escape -> key Escape
 SLEEP 2 -> slept 2
 SEND /rtp -> sent
 SLEEP 6 -> slept 6
-SHOT rtp5 -> shot rtp5 197273 bytes
+SHOT rtp5 -> shot rtp5 196081 bytes
