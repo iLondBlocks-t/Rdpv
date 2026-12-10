@@ -1,7 +1,5 @@
-#id 249
-SHOT chop2
+#id 250
 KEY e
 SLEEP 1
-SHOT inv2
-KEY e
-SLEEP 1
+xdotool mousemove 437 425 click 3; sleep 0.3; xdotool mousemove 547 176 click 3; sleep 0.3; xdotool keydown shift; xdotool mousemove 657 194 click 1; xdotool keyup shift; sleep 0.4; xdotool mousemove 437 425 click 3; sleep 0.3; xdotool mousemove 547 176 click 3; sleep 0.3; xdotool keydown shift; xdotool mousemove 657 194 click 1; xdotool keyup shift; sleep 0.4; xdotool mousemove 437 425 click 3; sleep 0.3; xdotool mousemove 547 176 click 3; sleep 0.3; xdotool keydown shift; xdotool mousemove 657 194 click 1; xdotool keyup shift; sleep 0.5
+SHOT craft1
