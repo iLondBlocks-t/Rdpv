@@ -1,5 +1,7 @@
 #id 296
-SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*') -> IP=100.71.253.58
-NOT-OLD-BOX
-K296-DONE
-
+SH IP=$(ip -4 addr show tailscale0 | grep -o '100\.[0-9.]*') -> IP=100.86.227.115
+  26004       1       22:35 /usr/libexec/flatpak-session-helper
+  26009       1       22:34 server --sh -n /home/RDP/.cache/.flatpak-helper/pkcs11-flatpak-26004 --provider p11-kit-trust.so pkcs11:model=p11-kit-trust?write-protected=yes
+  26012       1       22:34 /usr/libexec/xdg-document-portal
+  26017       1       22:34 /usr/libexec/xdg-permission-store
+  26024   26012       2
