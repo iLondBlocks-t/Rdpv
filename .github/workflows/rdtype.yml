@@ -1,0 +1,81 @@
+name: rdtype
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: live session run id holding rdp-coords
+        required: true
+        default: "48420075564"
+      cmd:
+        description: shell line to type into a terminal in the session
+        required: true
+        default: "echo hi"
+      wait:
+        description: seconds after Enter before second screenshot
+        required: true
+        default: "25"
+      wait2:
+        description: seconds after that before third screenshot
+        required: true
+        default: "25"
+permissions:
+  actions: read
+  contents: read
+jobs:
+  drive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Install client tools
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive sudo apt-get install -y -qq freerdp3-x11 xdotool x11-apps netpbm imagemagick
+      - name: Join tailnet
+        uses: tailscale/github-action@v4
+        with:
+          authkey: ${{ secrets.TAILSCALE_AUTH_KEY }}
+          hostname: gh-type-${{ github.run_id }}
+      - name: Drive the live session
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CMD: ${{ github.event.inputs.cmd }}
+          WAIT: ${{ github.event.inputs.wait }}
+          WAIT2: ${{ github.event.inputs.wait2 }}
+        run: |
+          set +e
+          mkdir -p /tmp/out
+          tailscale ip -4 | tee /tmp/out/runner_ip.txt
+          gh run download ${{ github.event.inputs.run_id }} -n rdp-coords -D /tmp/coords -R ${{ github.repository }} || true
+          base64 -d /tmp/coords/coords.txt > /tmp/creds.txt || true
+          IP=$(sed -n 1p /tmp/creds.txt); PASS=$(sed -n 2p /tmp/creds.txt)
+          echo "target=$IP passlen=${#PASS}"
+          echo "::add-mask::$PASS"
+          export DISPLAY=:0
+          Xvfb :0 -screen 0 1920x1080x24 >/dev/null 2>&1 &
+          sleep 2
+          setsid xfreerdp3 /v:$IP:3389 /u:RDP /p:"$PASS" /cert:ignore /size:1920x1080 +clipboard /drive:share,/tmp/out /auto-reconnect > /tmp/xf.log 2>&1 < /dev/null &
+          sleep 18
+          W=$(xdotool search --class freerdp | tail -1); echo "win=$W"
+          [ -n "$W" ] && xdotool windowactivate --sync "$W"
+          sleep 2
+          xwd -root -silent 2>/dev/null | xwdtopnm 2>/dev/null | pnmtopng > t0.png || import -window root t0.png || true
+          xdotool key --clearmodifiers ctrl+alt+t; sleep 7
+          xdotool type --delay 20 "$CMD"; sleep 1; xdotool key Return
+          sleep "$WAIT"
+          xwd -root -silent 2>/dev/null | xwdtopnm 2>/dev/null | pnmtopng > t1.png || import -window root t1.png || true
+          sleep "$WAIT2"
+          xwd -root -silent 2>/dev/null | xwdtopnm 2>/dev/null | pnmtopng > t2.png || import -window root t2.png || true
+          tail -5 /tmp/xf.log
+          ls -la /tmp/out
+      - name: Upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rdtype-out
+          path: |
+            t0.png
+            t1.png
+            t2.png
+            /tmp/out
+          if-no-files-found: warn
