@@ -1,3 +1,8 @@
-#id 29
-SH grep -a CHAT /tmp/mc.log | tail -12 | cut -c1-170
-SHOT
+#id 30
+SEND /balance
+SLEEP 2
+SEND /worth diamond
+SLEEP 2
+SEND /baltop
+SLEEP 3
+SH grep -a CHAT /tmp/mc.log | tail -14 | cut -c1-200
