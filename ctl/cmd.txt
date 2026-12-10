@@ -1,5 +1,4 @@
-#id 204
-SH for w in $(xdotool search --name 'Minecraft'); do echo "$w [$(xdotool getwindowname $w)] $(xdotool getwindowgeometry $w | tr '\n' ' ')"; done; echo ACTIVE=$(xdotool getactivewindow getwindowname)
-SH W=$(xdotool search --name 'Minecraft'|head -1); xdotool windowactivate --sync $W; sleep 0.5; xdotool key --clearmodifiers Escape; sleep 0.8; xdotool key --clearmodifiers t; sleep 0.8; xdotool type --delay 50 --clearmodifiers '/server survival'; sleep 0.6; xdotool key Return; sleep 12; echo typed-and-waited
-SHOT s3
-SH tail -2 /tmp/mc.log
+#id 205
+SH echo ACTIVE=$(xdotool getactivewindow getwindowname 2>&1); echo FOCUS=$(xdotool getwindowfocus getwindowname 2>&1); echo XDO=$(xdotool search --name 'Minecraft' | tr '\n' ' ')
+SHOT s4
+SH tail -3 /tmp/mc.log
