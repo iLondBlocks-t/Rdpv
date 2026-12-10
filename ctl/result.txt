@@ -1,6 +1,6 @@
-#id 327
-SH IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*") -> ./Funkin: error while loading shared libraries: libvlc.so.5: cannot open shared object file: No such file or directory
-
-bash: line 1: import: command not found
-ls: cannot access '/home/RDP/fnf-shot.png': No such file or directory
+#id 328
+SH IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*") -> 
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+APT-EXIT=0
+0
 
