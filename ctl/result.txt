@@ -1,5 +1,10 @@
-#id 279
-SH ps aux | grep -iE 'mcpel|qemu|emul|waydroid|minecraft' |  -> RDP        10969  122  9.1 7844160 1497372 ?     Ssl  11:30 331:00 java -Xmx3G -Xms512m -Djava.library.path=/home/RDP/mc-proof/natives -Djna
-RDP        25986  0.0  0.0   3788  2308 ?        S    15:59   0:00 bwrap --args 69 -- mcpelauncher-ui-qt
-RDP        26033  0.0  0.0   3796  1576 ?        S    15:59   0:00 bwrap --args 69 -- mcpelauncher-ui-qt
-RDP        26034  0.6  1.7 1379680 287460 ?      
+#id 280
+SH export DISPLAY=:10; export XAUTHORITY=/home/RDP/.Xauthori -> WIN 16777221 Qt Selection Owner for Minecraft Linux Launcher UI
+WIN 16777232 Minecraft Linux Launcher UI
+WIN 16777230 Linux Minecraft Launcher
+---
+moved
+XGetWindowProperty[_NET_WM_DESKTOP] failed (code=1)
+
+SLEEP 1 -> slept 1
+SHOT bed2 -> shot bed2 170166 bytes
