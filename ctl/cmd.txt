@@ -1,4 +1,8 @@
-#id 205
-SH echo ACTIVE=$(xdotool getactivewindow getwindowname 2>&1); echo FOCUS=$(xdotool getwindowfocus getwindowname 2>&1); echo XDO=$(xdotool search --name 'Minecraft' | tr '\n' ' ')
-SHOT s4
-SH tail -3 /tmp/mc.log
+#id 206
+CLICK 510,204
+SLEEP 1
+SHOT s5a
+SEND /server survival
+SLEEP 12
+SHOT s5
+SH tail -4 /tmp/mc.log
