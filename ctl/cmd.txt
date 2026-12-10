@@ -1,6 +1,7 @@
-#id 44
-KEY Escape
-SLEEP 2
+#id 45
+CLICK 512,202
+SLEEP 3
+SHOT chk2
 SEND /shop
 SLEEP 4
-SHOT shop4
+SHOT shop5
