@@ -1,7 +1,12 @@
-#id 911
-SH cd /tmp; curl -fsSL -o Minecraft.tar.gz https://launcher. -> DL=0
--rw-r--r-- 1 RDP RDP 1102510 Dec 11 10:18 Minecraft.tar.gz
-/home/RDP/launcher/minecraft-launcher/minecraft-launcher
--rwxr-xr-x+ 1 RDP RDP 2939048 Sep 25  2024 /home/RDP/launcher/minecraft-launcher/minecraft-launcher
-K911-DONE
-
+#id 912
+SH mkdir -p ~/mc263/.minecraft/mods; cd ~/mc263/.minecraft/m -> PRE=4
+OK almanac-fabric-26.3-1.26.11.1.jar 438706
+OK BadOptimizations-3.0.2-26.1-4.jar 75769
+OK Clumps-fabric-26.3-26.3.2.jar 20154
+OK debugify-26.3.0.0.jar 355344
+HASHBAD ForgeConfigAPIPort-v26.3.1-mc26.3.x-Fabric.jar
+OK FpsReducer2-fabric-26.3-2.18.jar 136631
+OK ImmediatelyFast-Fabric-1.17.1%2B26.3.jar 99586
+HASHBAD Ksyxis-1.4.6.jar
+OK ScalableLux-fabric-mc26.3-0.3.0-alpha.0.7-all.jar 192490
+HAS
