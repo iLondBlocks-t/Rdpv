@@ -1,2 +1,2 @@
-#id 910
-SH cp -r ~/mc263/.minecraft/versions/26.3 ~/.minecraft/versions/ 2>&1; ls ~/.minecraft/versions; du -sh ~/.minecraft/versions/26.3; ls ~/.minecraft/mods | wc -l; echo K910-DONE
+#id 911
+SH cd /tmp; curl -fsSL -o Minecraft.tar.gz https://launcher.mojang.com/download/Minecraft.tar.gz; echo DL=$?; ls -l Minecraft.tar.gz; rm -rf ~/launcher; mkdir -p ~/launcher; tar -xzf Minecraft.tar.gz -C ~/launcher; find ~/launcher -maxdepth 3 -type f | head -8; chmod +x ~/launcher/minecraft-launcher/minecraft-launcher 2>/dev/null; ls -l ~/launcher/minecraft-launcher/minecraft-launcher 2>/dev/null; echo K911-DONE
