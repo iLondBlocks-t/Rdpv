@@ -1,9 +1,7 @@
-#id 910
-SH cp -r ~/mc263/.minecraft/versions/26.3 ~/.minecraft/versi -> 1.21.3
-26.3
-fabric-loader-0.20.1-1.21.3
-fabric-loader-0.20.1-26.3
-40M	/home/RDP/.minecraft/versions/26.3
-7
-K910-DONE
+#id 911
+SH cd /tmp; curl -fsSL -o Minecraft.tar.gz https://launcher. -> DL=0
+-rw-r--r-- 1 RDP RDP 1102510 Dec 11 10:18 Minecraft.tar.gz
+/home/RDP/launcher/minecraft-launcher/minecraft-launcher
+-rwxr-xr-x+ 1 RDP RDP 2939048 Sep 25  2024 /home/RDP/launcher/minecraft-launcher/minecraft-launcher
+K911-DONE
 
