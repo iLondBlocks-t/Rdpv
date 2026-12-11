@@ -1,16 +1,5 @@
-#id 904
-SH unzip -p ~/.minecraft/mods/replaymod.jar fabric.mod.json  -> {
-  "schemaVersion": 1,
-  "id": "replaymod",
-  "version": "1.21.2-2.6.23",
-  "name": "Replay Mod",
-  "description": "A Mod which allows you to record, replay and share your Minecraft experience.",
-  "authors": [
-    "CrushedPixel",
-    "johni0702"
-  ],
-  "contact": {
-    "homepage": "https://replaymod.com/",
-    "sources": "https://github.com/ReplayMod/ReplayMod"
-  },
-  "license": "GPL-3.0-or-late
+#id 905
+SH python3 -c 'import json,urllib.request as U;g=json.load(U -> G26 ['26.3', '26.3-rc-3', '26.3-rc-2', '26.3-rc-1', '26.3-pre-3', '26.3-pre-2', '26.3-pre-1', '26.3-snapshot-10']
+replaymod [('26.3-2.6.28', ['replaymod-26.3-2.6.28.jar'])]
+sodium [('mc26.3-0.9.4-fabric', ['sodium-fabric-0.9.4+mc26.3.jar']), ('mc26.3-0.9.4-neoforge', ['sodium-neoforge-0.9.4+mc26.3.jar'])]
+lithium [('mc26.3-0.26.6-fabric', ['lithium-fabric-0.26.6+mc26.3.jar']), ('mc26.3-0.26.6-neof
