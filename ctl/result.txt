@@ -1,14 +1,9 @@
-#id 901
-SH echo H=$HOME; ls -d ~/.minecraft ~/.minecraft/replay_reco -> H=/home/RDP
-ls: cannot access '/home/RDP/.minecraft/replay_recordings': No such file or directory
-/home/RDP/.minecraft
-baritone.jar
-fabric-api.jar
-litematica-printer.jar
-litematica.jar
-openjdk version "25.0.5.1" 2026-11-17 LTS
-OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
-1
-up 6 minutes
-K901-DONE
+#id 902
+SH mkdir -p ~/.minecraft/replay_recordings; ls -ld ~/.minecr -> drwxrwxr-x+ 2 RDP RDP 4096 Dec 11 10:01 /home/RDP/.minecraft/replay_recordings
+/usr/bin/base64
+/usr/bin/unzip
+/usr/bin/java
+1.21.3
+fabric-loader-0.20.1-1.21.3
+K902-DONE
 
