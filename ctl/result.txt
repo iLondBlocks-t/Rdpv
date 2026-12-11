@@ -1,10 +1,6 @@
-#id 907
-SH D=$HOME/mc263/.minecraft; mkdir -p $D/mods; cd /tmp; curl -> Downloading library net.fabricmc:fabric-loader:0.20.1
-Done
-fabric-loader-0.20.1-26.3
-total 19964
--rw-rw-r--+ 1 RDP RDP  1830910 Dec 11 10:10 fabric-api-0.169.0+26.3.jar
--rw-rw-r--+ 1 RDP RDP   924614 Dec 11 10:10 lithium-fabric-0.26.6+mc26.3.jar
--rw-rw-r--+ 1 RDP RDP 15762969 Dec 11 10:10 replaymod-26.3-2.6.28.jar
--rw-rw-r--+ 1 RDP RDP  1918734 Dec 11 10:10 sodium-fabric-0.9.4+mc26.3.jar
-K907-DONE
+#id 908
+SH ls ~/mc263/.minecraft/versions; ls -l ~/mc263/.minecraft/ -> fabric-loader-0.20.1-26.3
+24M	/home/RDP/mc263/.minecraft
+7
+K908-DONE
+
