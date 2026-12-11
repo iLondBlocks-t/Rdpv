@@ -1,2 +1,2 @@
-#id 4030
-SH IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*"); if [ "$IP" = "100.117.27.64" ]; then uptime -p; ls /home/RDP/fnf | head -4; pgrep -c xrdp; ls /tmp/.X11-unix; echo e2b498eae5d467b5 | sudo -S -v 2>&1 | head -1; echo OK; else echo WRONGBOX $IP; fi
+#id 900
+SH P=$(cat /tmp/rdp_pass 2>/dev/null); echo PASSB64=$(printf %s "$P" | base64 -w0); echo IP=$(tailscale ip -4 2>/dev/null | head -1); echo K900-DONE
