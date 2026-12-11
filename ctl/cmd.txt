@@ -1,2 +1,2 @@
-#id 907
-SH D=$HOME/mc263/.minecraft; mkdir -p $D/mods; cd /tmp; curl -sLO https://maven.fabricmc.net/net/fabricmc/fabric-installer/1.1.2/fabric-installer-1.1.2.jar; java -jar fabric-installer-1.1.2.jar client -mcversion 26.3 -dir $D -noprofile 2>&1 | tail -2; ls $D/versions 2>/dev/null; python3 -c 'import json,urllib.request as U,subprocess as S;g=lambda p:json.load(U.urlopen("https://api.modrinth.com/v2/project/"+p+"/version?game_versions=%5B%2226.3%22%5D&loaders=%5B%22fabric%22%5D"))[0]["files"][0];[S.run(["curl","-fsSL","-o","/home/RDP/mc263/.minecraft/mods/"+g(p)["filename"],g(p)["url"]]) for p in ["fabric-api","sodium","lithium","replaymod"]]'; ls -l $D/mods; echo K907-DONE
+#id 908
+SH ls ~/mc263/.minecraft/versions; ls -l ~/mc263/.minecraft/versions/*/*.jar 2>/dev/null | head -3; du -sh ~/mc263/.minecraft; ls ~/.minecraft/mods | wc -l; echo K908-DONE
