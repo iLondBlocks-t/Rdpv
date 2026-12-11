@@ -1,5 +1,14 @@
-#id 900
-SH P=$(cat /tmp/rdp_pass 2>/dev/null); echo PASSB64=$(printf -> PASSB64=NjkwMjJhYTlmNzZmNTZiNQ==
-IP=100.105.231.99
-K900-DONE
+#id 901
+SH echo H=$HOME; ls -d ~/.minecraft ~/.minecraft/replay_reco -> H=/home/RDP
+ls: cannot access '/home/RDP/.minecraft/replay_recordings': No such file or directory
+/home/RDP/.minecraft
+baritone.jar
+fabric-api.jar
+litematica-printer.jar
+litematica.jar
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+1
+up 6 minutes
+K901-DONE
 
