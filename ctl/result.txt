@@ -1,7 +1,7 @@
-#id 914
-SH cd ~/mc263/.minecraft/mods || exit 1; rm -f *%*.jar; EXP= -> JARS=37
-SC=3 x=y
-LAUNCHER=12152
-INST=[{"n":"","v":"latest-release"},{"n":"","v":"latest-snapshot"}]
-K914-DONE
+#id 915
+SH echo "ICON=$(find /usr/share/icons /usr/share/pixmaps -ma -> ICON=/usr/share/icons/Tango/scalable/categories/applications-games.svg
+DFOK
+XFCE=1
+DESKTOP=Minecraft-26.3-Fabric.desktop,Minecraft-Farm.desktop,
+K915-DONE
 
