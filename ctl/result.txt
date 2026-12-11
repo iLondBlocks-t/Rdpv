@@ -1,12 +1,10 @@
-#id 912
-SH mkdir -p ~/mc263/.minecraft/mods; cd ~/mc263/.minecraft/m -> PRE=4
-OK almanac-fabric-26.3-1.26.11.1.jar 438706
-OK BadOptimizations-3.0.2-26.1-4.jar 75769
-OK Clumps-fabric-26.3-26.3.2.jar 20154
-OK debugify-26.3.0.0.jar 355344
-HASHBAD ForgeConfigAPIPort-v26.3.1-mc26.3.x-Fabric.jar
-OK FpsReducer2-fabric-26.3-2.18.jar 136631
-OK ImmediatelyFast-Fabric-1.17.1%2B26.3.jar 99586
-HASHBAD Ksyxis-1.4.6.jar
-OK ScalableLux-fabric-mc26.3-0.3.0-alpha.0.7-all.jar 192490
-HAS
+#id 913
+SH cd ~/mc263/.minecraft/mods || exit 1; rm -f 'ImmediatelyF -> MODS ok=33 bad=0 jars=42
+SHORTCUT=ok icon=applications-games
+OLD1213=7 launcherproc=0
+LP=yes
+INST=8ae494c76d6d84b73c7f7f1e27cd8a17,e4c862f32be126f7f2aa4190c91f3ea1
+K913-DONE
+pgrep: pattern that searches for process name longer than 15 characters will result in zero matches
+Try `pgrep -f' option to match against the complete command line.
+
