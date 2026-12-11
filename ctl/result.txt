@@ -1,5 +1,16 @@
-#id 903
-SH U=$(python3 -c 'import json,urllib.request;d=json.load(ur -> GOT=1.21.2-2.6.23 https://cdn.modrinth.com/data/Nv2fQJo5/versions/kRKLQ6SQ/replaymod-1.21.2-2.6.23.jar
--rw-rw-r--+ 1 RDP RDP 14829538 Dec 11 10:03 /home/RDP/.minecraft/mods/replaymod.jar
-K903-DONE
-
+#id 904
+SH unzip -p ~/.minecraft/mods/replaymod.jar fabric.mod.json  -> {
+  "schemaVersion": 1,
+  "id": "replaymod",
+  "version": "1.21.2-2.6.23",
+  "name": "Replay Mod",
+  "description": "A Mod which allows you to record, replay and share your Minecraft experience.",
+  "authors": [
+    "CrushedPixel",
+    "johni0702"
+  ],
+  "contact": {
+    "homepage": "https://replaymod.com/",
+    "sources": "https://github.com/ReplayMod/ReplayMod"
+  },
+  "license": "GPL-3.0-or-late
