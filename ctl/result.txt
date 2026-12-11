@@ -1,10 +1,7 @@
-#id 913
-SH cd ~/mc263/.minecraft/mods || exit 1; rm -f 'ImmediatelyF -> MODS ok=33 bad=0 jars=42
-SHORTCUT=ok icon=applications-games
-OLD1213=7 launcherproc=0
-LP=yes
-INST=8ae494c76d6d84b73c7f7f1e27cd8a17,e4c862f32be126f7f2aa4190c91f3ea1
-K913-DONE
-pgrep: pattern that searches for process name longer than 15 characters will result in zero matches
-Try `pgrep -f' option to match against the complete command line.
+#id 914
+SH cd ~/mc263/.minecraft/mods || exit 1; rm -f *%*.jar; EXP= -> JARS=37
+SC=3 x=y
+LAUNCHER=12152
+INST=[{"n":"","v":"latest-release"},{"n":"","v":"latest-snapshot"}]
+K914-DONE
 
