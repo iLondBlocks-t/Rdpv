@@ -1,2 +1,2 @@
-#id 900
-SH P=$(cat /tmp/rdp_pass 2>/dev/null); echo PASSB64=$(printf %s "$P" | base64 -w0); echo IP=$(tailscale ip -4 2>/dev/null | head -1); echo K900-DONE
+#id 901
+SH echo H=$HOME; ls -d ~/.minecraft ~/.minecraft/replay_recordings 2>&1; ls ~/.minecraft/mods 2>/dev/null | head -4; java -version 2>&1 | head -2; ss -tln | grep -c 3389; uptime -p; echo K901-DONE
