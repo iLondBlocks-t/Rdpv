@@ -1,2 +1,2 @@
-#id 909
-SH cp -r ~/mc263/.minecraft/versions/fabric-loader-0.20.1-26.3 ~/.minecraft/versions/ 2>&1; ls ~/.minecraft/versions; python3 -c 'import json,os,urllib.request as U;H=os.path.expanduser("~/mc263/.minecraft");m=json.load(U.urlopen("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"));u=[v for v in m["versions"] if v["id"]=="26.3"][0]["url"];v=json.load(U.urlopen(u));os.makedirs(H+"/versions/26.3",exist_ok=True);open(H+"/versions/26.3/26.3.json","w").write(json.dumps(v));U.urlretrieve(v["downloads"]["client"]["url"],H+"/versions/26.3/26.3.jar");print("CLIENT",v["downloads"]["client"]["size"])'; ls -l ~/mc263/.minecraft/versions/26.3/; curl -s https://www.minecraft.net/en-us/download | grep -oE "https://[^\"]+\\.deb" | head -2; echo K909-DONE
+#id 910
+SH cp -r ~/mc263/.minecraft/versions/26.3 ~/.minecraft/versions/ 2>&1; ls ~/.minecraft/versions; du -sh ~/.minecraft/versions/26.3; ls ~/.minecraft/mods | wc -l; echo K910-DONE
