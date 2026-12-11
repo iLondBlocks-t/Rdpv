@@ -1,2 +1,2 @@
-#id 903
-SH U=$(python3 -c 'import json,urllib.request;d=json.load(urllib.request.urlopen("https://api.modrinth.com/v2/project/replaymod/version?game_versions=%5B%221.21.3%22%5D&loaders=%5B%22fabric%22%5D"));print(d[0]["version_number"]+" "+d[0]["files"][0]["url"])' 2>&1); echo GOT=$U; set -- $U; curl -fsSL -o ~/.minecraft/mods/replaymod.jar "$2" && ls -l ~/.minecraft/mods/replaymod.jar; echo K903-DONE
+#id 904
+SH unzip -p ~/.minecraft/mods/replaymod.jar fabric.mod.json | head -c 500; echo; ls -l ~/.minecraft/mods | tail -6; echo K904-DONE
