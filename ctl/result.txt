@@ -1,3 +1,5 @@
-#id 4030
-SH IP=$(ip -4 addr show tailscale0 | grep -o "100\.[0-9.]*") -> WRONGBOX 100.71.253.58
+#id 900
+SH P=$(cat /tmp/rdp_pass 2>/dev/null); echo PASSB64=$(printf -> PASSB64=NjkwMjJhYTlmNzZmNTZiNQ==
+IP=100.105.231.99
+K900-DONE
 
